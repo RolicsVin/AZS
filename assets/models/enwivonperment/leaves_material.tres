@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://brfmfqc4lgyla"]
+
+[resource]
+resource_name = "leaves_material"
+albedo_color = Color(0.44313726, 0.6117647, 0, 1)
