@@ -185,10 +185,16 @@ event_text = "Поздравляем! Ты закончил свою
 anim_name = "gold_cube"
 metadata/_custom_type_script = "uid://8nrd34x813vr"
 
+[sub_resource type="Resource" id="Resource_65ua2"]
+script = ExtResource("3_vtaks")
+name = "choise"
+metadata/_custom_type_script = "uid://xy3l37ktt48x"
+
 [sub_resource type="Resource" id="Resource_fsry6"]
 script = ExtResource("4_kvpfn")
 name = "start"
-replicas = Array[String](["", ""])
+replicas = Array[String](["Почтальон: Ой, здравствуйте! Здравствуйте! Извините, что без предупреждения! У меня тут небольшая проблема, буквально на пять минут!", "Игрок: Что случилось?", "Почтальон: Бензин закончился. Совсем. А у меня ещё полсумки писем, представляете? Люди ведь ждут! Там квитанции, документы, открытки... В общем, всё самое необходимое!", "Почтальон: Начальство, конечно, обещало выделить средства, но вы же понимаете... Бумаги, согласования, подписи. А письма сами себя не развезут.", "Почтальон поправляет фуражку.", "Почтальон: Не могли бы вы немного выручить? Я вам потом обязательно отплачу!"])
+next_choise = "choise"
 metadata/_custom_type_script = "uid://cqdq3s3etltn0"
 
 [sub_resource type="Resource" id="Resource_8tghg"]
@@ -236,6 +242,7 @@ social_networks = Array[String](["Почтальон
 Ладно, побежал! Всем хорошего дня!"])
 start_dialog = "start"
 dialogs = Array[ExtResource("4_kvpfn")]([SubResource("Resource_fsry6")])
+choises = Array[ExtResource("3_vtaks")]([SubResource("Resource_65ua2")])
 metadata/_custom_type_script = "uid://tic1p5mu7nxj"
 
 [sub_resource type="Animation" id="Animation_iywne"]
