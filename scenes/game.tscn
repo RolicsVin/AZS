@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://bjs4mlnnvenhf" path="res://scenes/panel.gd" id="4_lbhrr"]
 [ext_resource type="Script" uid="uid://bgmdgnweoav8o" path="res://core/classes/gameplay/area_button.gd" id="4_u5sy4"]
 [ext_resource type="ArrayMesh" uid="uid://64r1oy2xvitv" path="res://assets/models/cars/lada/Plane.res" id="5_458eo"]
+[ext_resource type="Resource" uid="uid://c7j8dpk7hg3j3" path="res://assets/res/petrovic(pochtalion).tres" id="5_g3qou"]
 [ext_resource type="ArrayMesh" uid="uid://dmp4o6tp37sub" path="res://assets/models/cars/lada/Cylinder_007.res" id="6_h3rex"]
 [ext_resource type="ArrayMesh" uid="uid://hqlwsycx7yy1" path="res://assets/models/cars/lada/Cylinder_004.res" id="7_fedci"]
 [ext_resource type="ArrayMesh" uid="uid://dl2oim4484hj8" path="res://assets/models/cars/lada/Cylinder_006.res" id="8_8qswn"]
@@ -29,20 +30,21 @@
 [ext_resource type="ArrayMesh" uid="uid://do4a8t47n6mit" path="res://assets/models/characters/sergey_borisych/base_mesh.res" id="15_ms3bu"]
 [ext_resource type="ArrayMesh" uid="uid://d33b6c5bkj8rn" path="res://assets/models/characters/sergey_borisych/base_mesh_001.res" id="16_7ixpq"]
 [ext_resource type="ArrayMesh" uid="uid://p2kmc5w4u8hc" path="res://assets/models/azs/Cube_097.res" id="16_pr1ej"]
-[ext_resource type="ArrayMesh" uid="uid://500sfsind4fq" path="res://assets/models/characters/tetya_glasha/Плоскость.res" id="17_3x28f"]
+[ext_resource type="ArrayMesh" uid="uid://c2jnpjogu65uv" path="res://assets/models/characters/tetya_glasha/Плоскость.res" id="17_3x28f"]
 [ext_resource type="ArrayMesh" uid="uid://cdufkd8djpj2a" path="res://assets/models/azs/Cube_093.res" id="17_05nbr"]
 [ext_resource type="ArrayMesh" uid="uid://xpw4arqfmhe6" path="res://assets/models/cars/bmw-m3/Cube_001.res" id="17_yd4ix"]
 [ext_resource type="ArrayMesh" uid="uid://dcnf3j5oxvxsk" path="res://assets/models/azs/Cube_095.res" id="18_0sl42"]
 [ext_resource type="ArrayMesh" uid="uid://bimsqmju8dpin" path="res://assets/models/cars/bmw-m3/Cylinder_002.res" id="18_66xif"]
-[ext_resource type="ArrayMesh" uid="uid://cyt82gwuoxc7g" path="res://assets/models/characters/tetya_glasha/Плоскость_002.res" id="18_l6q63"]
+[ext_resource type="ArrayMesh" uid="uid://cnys73wastk86" path="res://assets/models/characters/tetya_glasha/Плоскость_002.res" id="18_l6q63"]
 [ext_resource type="ArrayMesh" uid="uid://cuf581bqfntwe" path="res://assets/models/cars/bmw-m3/Cylinder_003.res" id="19_bnuda"]
-[ext_resource type="ArrayMesh" uid="uid://b05yglsnkm601" path="res://assets/models/characters/tetya_glasha/base_mesh.res" id="19_mmvbu"]
+[ext_resource type="ArrayMesh" uid="uid://dhaiie84e80sb" path="res://assets/models/characters/tetya_glasha/base_mesh.res" id="19_mmvbu"]
 [ext_resource type="ArrayMesh" uid="uid://dmifkc37xodbq" path="res://assets/models/azs/Cube_098.res" id="19_oaba0"]
 [ext_resource type="ArrayMesh" uid="uid://oen774x1xxrg" path="res://assets/models/cars/bmw-m3/Circle_005.res" id="20_0rmfi"]
 [ext_resource type="ArrayMesh" uid="uid://cdv8jorw3qnqs" path="res://assets/models/azs/Cube_105.res" id="20_458eo"]
-[ext_resource type="ArrayMesh" uid="uid://d2jcbrhfocsqx" path="res://assets/models/characters/tetya_glasha/base_mesh_002.res" id="20_weeiq"]
+[ext_resource type="ArrayMesh" uid="uid://2rlb7cspnfm4" path="res://assets/models/characters/tetya_glasha/base_mesh_002.res" id="20_weeiq"]
 [ext_resource type="ArrayMesh" uid="uid://yieatx58bae" path="res://assets/models/azs/Cube_107.res" id="21_h3rex"]
-[ext_resource type="ArrayMesh" uid="uid://cj08gfkfsj5bm" path="res://assets/models/characters/tetya_glasha/base_mesh_001.res" id="21_uxocx"]
+[ext_resource type="Resource" uid="uid://c3akg18vklqt0" path="res://assets/res/valera_zkh.tres" id="21_mowrl"]
+[ext_resource type="ArrayMesh" uid="uid://brv54k62qqlro" path="res://assets/models/characters/tetya_glasha/base_mesh_001.res" id="21_uxocx"]
 [ext_resource type="ArrayMesh" uid="uid://b3ew6x7fy6fr0" path="res://assets/models/cars/bmw-m3/Circle_011.res" id="21_xbak0"]
 [ext_resource type="ArrayMesh" uid="uid://s6n78tl1hil1" path="res://assets/models/cars/bmw-m3/Circle_007.res" id="22_3x28f"]
 [ext_resource type="ArrayMesh" uid="uid://bsrp0ik340yjk" path="res://assets/models/azs/Cube_108.res" id="22_fedci"]
@@ -78,16 +80,16 @@
 [ext_resource type="ArrayMesh" uid="uid://dy5t6o4ol0qy6" path="res://assets/models/azs/Cube_099.res" id="39_3x28f"]
 [ext_resource type="ArrayMesh" uid="uid://cxmr7oi5aqk14" path="res://assets/models/characters/pochtalion/base_mesh_001.res" id="39_vgxg3"]
 [ext_resource type="ArrayMesh" uid="uid://cxqax1cm31fet" path="res://assets/models/cars/lada-vesta/Cube_001.res" id="41_4nbsr"]
-[ext_resource type="ArrayMesh" uid="uid://6oh3fg1cv6kn" path="res://assets/models/characters/valera_zkh/Плоскость.res" id="41_84hbc"]
-[ext_resource type="ArrayMesh" uid="uid://dcd4wdxfxenhv" path="res://assets/models/characters/valera_zkh/Плоскость_002.res" id="42_15b3c"]
+[ext_resource type="ArrayMesh" uid="uid://1wm74xtihlpw" path="res://assets/models/characters/valera_zkh/Плоскость.res" id="41_84hbc"]
+[ext_resource type="ArrayMesh" uid="uid://cjbu275kh0sse" path="res://assets/models/characters/valera_zkh/Плоскость_002.res" id="42_15b3c"]
 [ext_resource type="ArrayMesh" uid="uid://bv2gxhr3ipds0" path="res://assets/models/cars/lada-vesta/Cylinder_006.res" id="42_fkywm"]
 [ext_resource type="ArrayMesh" uid="uid://bllk6l0kyvwju" path="res://assets/models/cars/lada-vesta/Cylinder.res" id="43_dku7i"]
-[ext_resource type="ArrayMesh" uid="uid://5sv0m4tib273" path="res://assets/models/characters/valera_zkh/Цилиндр.res" id="43_veukt"]
+[ext_resource type="ArrayMesh" uid="uid://bjh07qdc7rqhy" path="res://assets/models/characters/valera_zkh/Цилиндр.res" id="43_veukt"]
 [ext_resource type="Script" uid="uid://mjs7w2yxouse" path="res://scenes/ui_2.gd" id="44_0sl42"]
-[ext_resource type="ArrayMesh" uid="uid://dtjdkbt7b6au4" path="res://assets/models/characters/valera_zkh/base_mesh.res" id="44_nbjts"]
+[ext_resource type="ArrayMesh" uid="uid://c2mmtchv8a3xr" path="res://assets/models/characters/valera_zkh/base_mesh.res" id="44_nbjts"]
 [ext_resource type="ArrayMesh" uid="uid://b3ksm6fovtkn7" path="res://assets/models/cars/lada-vesta/Cylinder_005.res" id="44_veaf0"]
 [ext_resource type="ArrayMesh" uid="uid://b427djqba4mv4" path="res://assets/models/cars/lada-vesta/Cylinder_004.res" id="45_flw08"]
-[ext_resource type="ArrayMesh" uid="uid://dxwk1uhv8u6wh" path="res://assets/models/characters/valera_zkh/base_mesh_001.res" id="45_i1hsc"]
+[ext_resource type="ArrayMesh" uid="uid://cbraosqvtspat" path="res://assets/models/characters/valera_zkh/base_mesh_001.res" id="45_i1hsc"]
 [ext_resource type="Script" uid="uid://b651cb7y0xadp" path="res://scenes/pause.gd" id="46_fedci"]
 [ext_resource type="FontFile" uid="uid://cmpsdumo2fb2i" path="res://assets/fonts/FredokaOneCyrillic-Regular.ttf" id="47_8qswn"]
 [ext_resource type="ArrayMesh" uid="uid://b2yn7xxow8q63" path="res://assets/models/cars/bmw-m5-f90/Cube_002.res" id="51_ounyb"]
@@ -184,90 +186,6 @@ event_text = "Поздравляем! Ты закончил свою
 мы даём тебе подарок: Золотой куб"
 anim_name = "gold_cube"
 metadata/_custom_type_script = "uid://8nrd34x813vr"
-
-[sub_resource type="Resource" id="Resource_65ua2"]
-script = ExtResource("3_vtaks")
-name = "choise"
-choises = Dictionary[String, String]({
-"Ладно, помогу. Люди не должны оставаться без писем": "good",
-"Мне плевать на твои письма. Ищи бензин в другом месте": "agro"
-})
-metadata/_custom_type_script = "uid://xy3l37ktt48x"
-
-[sub_resource type="Resource" id="Resource_fsry6"]
-script = ExtResource("4_kvpfn")
-name = "start"
-replicas = Array[String](["Почтальон: Ой, здравствуйте! Здравствуйте! Извините, что без предупреждения! У меня тут небольшая проблема, буквально на пять минут!", "Игрок: Что случилось?", "Почтальон: Бензин закончился. Совсем. А у меня ещё полсумки писем, представляете? Люди ведь ждут! Там квитанции, документы, открытки... В общем, всё самое необходимое!", "Почтальон: Начальство, конечно, обещало выделить средства, но вы же понимаете... Бумаги, согласования, подписи. А письма сами себя не развезут.", "Почтальон поправляет фуражку.", "Почтальон: Не могли бы вы немного выручить? Я вам потом обязательно отплачу!"])
-next_choise = "choise"
-metadata/_custom_type_script = "uid://cqdq3s3etltn0"
-
-[sub_resource type="Resource" id="Resource_mowrl"]
-script = ExtResource("4_kvpfn")
-name = "good"
-replicas = Array[String](["Почтальон: Правда?! Вот спасибо! Вы даже не представляете, как меня выручили!", "Почтальон начинает копаться в своей сумке.", "Почтальон: Так, что бы вам подарить... А! Вот! У меня тут давно лежит одна статуэтка. Совершенно новая! Ну... почти новая. Возьмите, пожалуйста, в знак благодарности!"])
-metadata/_custom_type_script = "uid://cqdq3s3etltn0"
-
-[sub_resource type="Resource" id="Resource_g3qou"]
-script = ExtResource("4_kvpfn")
-name = "agro"
-replicas = Array[String](["Почтальон: Ой... Да я понимаю, понимаю! Не нужно так сердиться. Простите, что побеспокоил. Ну, буду пробовать дальше. Хотя, конечно, не знаю, как...", "Он виновато кивает и начинает собирать бумаги."])
-metadata/_custom_type_script = "uid://cqdq3s3etltn0"
-
-[sub_resource type="Resource" id="Resource_vvi2r"]
-script = ExtResource("4_kvpfn")
-name = "pass"
-replicas = Array[String](["Почтальон: Да я и сам не знаю! Вы совершенно правы. Просто... Люди-то здесь ни при чём. Вот, например, бабушка Нина уже неделю ждёт письмо от внучки. А у меня оно лежит.", "Почтальон: Может, всё-таки немного поможете? Я постараюсь не злоупотреблять!"])
-metadata/_custom_type_script = "uid://cqdq3s3etltn0"
-
-[sub_resource type="Resource" id="Resource_8tghg"]
-script = ExtResource("3_p57ef")
-resume = "Немного обо мне
-
-Здравствуйте! Простите, что тороплюсь,
-у меня сегодня просто ужас сколько дел!
-Меня зовут... Впрочем, неважно, вы меня
-наверняка уже видели. Я тут местный
-почтальон, работаю на районе уже много лет.
-
-Знаете, через мои руки проходит столько писем,
-что я, наверное, знаю о местных жителях больше,
-чем они сами о себе. Конечно, чужие письма я не
-читаю! Ну... почти никогда.
-
-Работа у меня, сами понимаете, ответственная.
-Люди ждут посылки, квитанции, важные документы.
-А без бензина далеко не уедешь. Начальство, конечно,
-обещало разобраться с финансированием, но пока что
-всё приходится решать самостоятельно.
-
-Ой, да что это я! Не буду вас задерживать. Если вдруг
-понадобится что-нибудь передать — обращайтесь.
-Я тут практически всех знаю!
-
-И да, простите за беспокойство!"
-social_networks = Array[String](["Почтальон
-
-
-
-12 дней назад · Публичная запись
-
-Сегодня опять перепутал два письма. Хорошо, что вовремя заметил! Одно было для врача, другое для нашего сантехника. Хотя, если честно, доктору, наверное, даже полезнее было бы получить квитанцию за воду.
-
-Простите, если кто-то сегодня получил письмо чуть позже обычного! Завтра всё наверстаю!", "Почтальон
-
-5 дней назад · Публичная запись
-
-Встретил сегодня нашего работника ЖКХ. Опять жаловался на начальника. Говорит, что собирается увольняться уже третий год. Ну, дай бог ему здоровья!
-
-Кстати, видел его недавно с доктором. О чём-то очень оживлённо беседовали. Наверное, опять по работе. Хотя доктор был в спортивных штанах... Странно.
-
-Ладно, побежал! Всем хорошего дня!
-
-"])
-start_dialog = "start"
-dialogs = Array[ExtResource("4_kvpfn")]([SubResource("Resource_fsry6"), SubResource("Resource_mowrl"), SubResource("Resource_g3qou"), SubResource("Resource_vvi2r")])
-choises = Array[ExtResource("3_vtaks")]([SubResource("Resource_65ua2")])
-metadata/_custom_type_script = "uid://tic1p5mu7nxj"
 
 [sub_resource type="Animation" id="Animation_iywne"]
 resource_name = "accept"
@@ -429,69 +347,6 @@ _data = {
 &"Арматура|sitting": ExtResource("10_fedci"),
 &"Арматура|speak": ExtResource("11_8qswn")
 }
-
-[sub_resource type="Resource" id="Resource_jhtfx"]
-script = ExtResource("3_vtaks")
-name = "choise"
-choises = Dictionary[String, String]({
-"(Агрессивно) Может, вместо шашлыков наконец займёшься работой?": "agro",
-"(Дружелюбный) Ладно, отдыхать тоже надо. Помогу тебе": "friendly",
-"(Пассивный) А если твой начальник узнает, что ты опять сбежал?": "good"
-})
-metadata/_custom_type_script = "uid://xy3l37ktt48x"
-
-[sub_resource type="Resource" id="Resource_o3ulk"]
-script = ExtResource("4_kvpfn")
-name = "start"
-replicas = Array[String](["Работник ЖКХ: Доров начальник. ", "Работник ЖКХ: разговор есть", "Игрок: Слушаю.", "Работник ЖКХ: Ситуация такая. У меня сегодня выходной... Ну, должен был быть. А эти идиоты на работе опять придумали какую-то проверку.", "Работник ЖКХ: Мне бы немного бензина, чтобы доехать до места. Там мужики уже шашлыки готовят, мясо купили, мангал поставили. А я тут сижу!", "Игрок: И что мне с этого?", "Работник ЖКХ: Ну, во-первых, я человек хороший. Во-вторых, машину могу у тебя оставить. Она тут постоит, пока я пешком схожу. А в-третьих, да пошла эта работа", "Работник ЖКХ: Слыхал, ты почтальону помог. Молодец! Хоть кто-то у нас нормальный остался. Он, правда, потом полчаса всем рассказывал, какой ты замечательный. Я бы на его месте столько не благодарил."])
-next_choise = "choise"
-metadata/_custom_type_script = "uid://cqdq3s3etltn0"
-
-[sub_resource type="Resource" id="Resource_r2n6p"]
-script = ExtResource("4_kvpfn")
-name = "start1"
-replicas = Array[String](["Работник ЖКХ: Доров начальник. ", "Работник ЖКХ: разговор есть", "Игрок: Слушаю.", "Работник ЖКХ: Ситуация такая. У меня сегодня выходной... Ну, должен был быть. А эти идиоты на работе опять придумали какую-то проверку.", "Работник ЖКХ: Мне бы немного бензина, чтобы доехать до места. Там мужики уже шашлыки готовят, мясо купили, мангал поставили. А я тут сижу!", "Игрок: И что мне с этого?", "Работник ЖКХ: Ну, во-первых, я человек хороший. Во-вторых, машину могу у тебя оставить. Она тут постоит, пока я пешком схожу. А в-третьих, да пошла эта работа", "Работник ЖКХ: Почтальону, говорят, отказал? Ну... Я его понимаю, конечно. Но ты тоже не обязан всем подряд помогать. Хотя мне бы сейчас очень"])
-next_choise = "choise"
-metadata/_custom_type_script = "uid://cqdq3s3etltn0"
-
-[sub_resource type="Resource" id="Resource_deyyv"]
-script = ExtResource("4_kvpfn")
-name = "good"
-replicas = Array[String](["Работник ЖКХ: Да он и так всё знает! У нас с ним уже отношения такие... Он делает вид, что платит мне зарплату, я делаю вид, что работаю.", "Ну так что? Немного бензина найдётся? Я ведь не на край света еду."])
-metadata/_custom_type_script = "uid://cqdq3s3etltn0"
-
-[sub_resource type="Resource" id="Resource_vnd7u"]
-script = ExtResource("4_kvpfn")
-name = "agro"
-replicas = Array[String](["Работник ЖКХ: Ой, да начинается! Ты мне ещё про трудовую дисциплину расскажи. Я двадцать лет на этих трубах горбачусь! Думаешь, легко?", "Работник ЖКХ: Ладно, понял. Не буду мешать. Пойду страдать дальше.", "Скотина..."])
-metadata/_custom_type_script = "uid://cqdq3s3etltn0"
-
-[sub_resource type="Resource" id="Resource_fccuv"]
-script = ExtResource("4_kvpfn")
-name = "friendly"
-replicas = Array[String](["Работник ЖКХ: О! Вот это я понимаю, человек! Золотой ты человек!", "Работник ЖКХ: Слушай, если когда-нибудь труба потечёт или батарея перестанет греть — звони. Что-нибудь придумаем. Я ведь не только ныть умею!"])
-metadata/_custom_type_script = "uid://cqdq3s3etltn0"
-
-[sub_resource type="Resource" id="Resource_kpl5h"]
-script = ExtResource("8_oaba0")
-flag_name = "Почтальон"
-dialog_name = "start"
-metadata/_custom_type_script = "uid://cahwygdnwiud5"
-
-[sub_resource type="Resource" id="Resource_nej56"]
-script = ExtResource("8_oaba0")
-flag_name = "Почтальон"
-expected_value = false
-dialog_name = "start1"
-metadata/_custom_type_script = "uid://cahwygdnwiud5"
-
-[sub_resource type="Resource" id="Resource_eky20"]
-script = ExtResource("3_p57ef")
-start_dialog = "start"
-start_dialog_rules = Array[ExtResource("8_oaba0")]([SubResource("Resource_kpl5h"), SubResource("Resource_nej56")])
-dialogs = Array[ExtResource("4_kvpfn")]([SubResource("Resource_o3ulk"), SubResource("Resource_r2n6p"), SubResource("Resource_deyyv"), SubResource("Resource_vnd7u"), SubResource("Resource_fccuv")])
-choises = Array[ExtResource("3_vtaks")]([SubResource("Resource_jhtfx")])
-metadata/_custom_type_script = "uid://tic1p5mu7nxj"
 
 [sub_resource type="Skin" id="Skin_sxqbi"]
 resource_name = "Skin"
@@ -1759,7 +1614,7 @@ metadata/_custom_type_script = "uid://rfq1ncy2ix6k"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006052017, 0, -5.583511)
 visible = false
 script = ExtResource("3_lnu2h")
-character = SubResource("Resource_8tghg")
+character = ExtResource("5_g3qou")
 anim = NodePath("AnimationPlayer")
 metadata/_custom_type_script = "uid://gcg38oqbhffp"
 
@@ -2036,7 +1891,7 @@ libraries/ = SubResource("AnimationLibrary_qxs4e")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006052017, 0, -5.583511)
 visible = false
 script = ExtResource("3_lnu2h")
-character = SubResource("Resource_eky20")
+character = ExtResource("21_mowrl")
 anim = NodePath("AnimationPlayer")
 metadata/_custom_type_script = "uid://gcg38oqbhffp"
 
@@ -3614,30 +3469,25 @@ script = ExtResource("3_iywne")
 [node name="Label3D" type="Label3D" parent="Resume" unique_id=246045015]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10980798, -0.0039560795, 0.051884502)
 pixel_size = 0.0003
-text = "Немного обо мне
+text = "О себе, значит
 
-Здравствуйте! Простите, что тороплюсь,
-у меня сегодня просто ужас сколько дел!
-Меня зовут... Впрочем, неважно, вы меня
-наверняка уже видели. Я тут местный
-почтальон, работаю на районе уже много лет.
+Ну, мужик я простой. Работаю в ЖКХ, уже лет двадцать, наверное.
+Работа, конечно, дрянь. То трубы прорвало, то подъезд засрали, то
+начальник опять чего-нибудь придумал. А виноват, как всегда, я.
 
-Знаете, через мои руки проходит столько писем,
-что я, наверное, знаю о местных жителях больше,
-чем они сами о себе. Конечно, чужие письма я не
-читаю! Ну... почти никогда.
+Хотя, если честно, жаловаться особо не на что. Зарплата приходит,
+дома тепло, жена не пилит... Ну, почти не пилит.
 
-Работа у меня, сами понимаете, ответственная.
-Люди ждут посылки, квитанции, важные документы.
-А без бензина далеко не уедешь. Начальство, конечно,
-обещало разобраться с финансированием, но пока что
-всё приходится решать самостоятельно.
+Вообще, я считаю, что человеку много не надо. Нормальные выходные,
+хорошая компания, мясо на мангале и чтобы никто не звонил по
+рабочим вопросам. Вот это жизнь!
 
-Ой, да что это я! Не буду вас задерживать. Если вдруг
-понадобится что-нибудь передать — обращайтесь.
-Я тут практически всех знаю!
+Кстати, скоро у нас с мужиками шашлыки намечаются. Давно
+планировали, а тут ещё эта история с бензином. Может, поможете
+с одной бумажкой? А машину я у вас оставлю, никуда она не денется.
+Пешком дойду, не барин.
 
-И да, простите за беспокойство!"
+Ладно, не буду грузить. И так жизнь тяжёлая."
 font = ExtResource("47_8qswn")
 font_size = 34
 outline_size = 5
@@ -4431,7 +4281,7 @@ position_point = NodePath("../CameraHoldPoints/HoldPoint2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03702569, 1.0806606, -1.4133594)
 
 [node name="HoldPoint2" type="Node3D" parent="CameraHoldPoints" unique_id=1686289279]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.11424273, 0.99140334, -2.0433693)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.20192787, 0.99140334, -2.0433693)
 
 [node name="UI" type="Control" parent="." unique_id=197028051]
 layout_mode = 3
