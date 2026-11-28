@@ -433,7 +433,8 @@ _data = {
 [sub_resource type="Resource" id="Resource_o3ulk"]
 script = ExtResource("4_kvpfn")
 name = "start"
-replicas = Array[String](["Привет"])
+replicas = Array[String](["Работник ЖКХ: Доров начальник. ", "Работник ЖКХ: разговор есть", "Игрок: Слушаю."])
+next_choise = "choise"
 metadata/_custom_type_script = "uid://cqdq3s3etltn0"
 
 [sub_resource type="Resource" id="Resource_eky20"]
@@ -1689,6 +1690,7 @@ shadow_enabled = true
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="Light" unique_id=283854786]
 transform = Transform3D(0.7071068, 0.61237246, 0.35355344, 0, -0.5000001, 0.8660254, 0.7071068, -0.61237246, -0.35355344, 1.030425, 0.76670915, -2.3468277)
+light_color = Color(0.7090091, 0.60277504, 0.39857456, 1)
 shadow_enabled = true
 
 [node name="Work" type="Node3D" parent="." unique_id=622417747]
