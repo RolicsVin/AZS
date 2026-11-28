@@ -29,20 +29,20 @@
 [ext_resource type="ArrayMesh" uid="uid://do4a8t47n6mit" path="res://assets/models/characters/sergey_borisych/base_mesh.res" id="15_ms3bu"]
 [ext_resource type="ArrayMesh" uid="uid://d33b6c5bkj8rn" path="res://assets/models/characters/sergey_borisych/base_mesh_001.res" id="16_7ixpq"]
 [ext_resource type="ArrayMesh" uid="uid://p2kmc5w4u8hc" path="res://assets/models/azs/Cube_097.res" id="16_pr1ej"]
-[ext_resource type="ArrayMesh" uid="uid://c2jnpjogu65uv" path="res://assets/models/characters/tetya_glasha/Плоскость.res" id="17_3x28f"]
+[ext_resource type="ArrayMesh" uid="uid://500sfsind4fq" path="res://assets/models/characters/tetya_glasha/Плоскость.res" id="17_3x28f"]
 [ext_resource type="ArrayMesh" uid="uid://cdufkd8djpj2a" path="res://assets/models/azs/Cube_093.res" id="17_05nbr"]
 [ext_resource type="ArrayMesh" uid="uid://xpw4arqfmhe6" path="res://assets/models/cars/bmw-m3/Cube_001.res" id="17_yd4ix"]
 [ext_resource type="ArrayMesh" uid="uid://dcnf3j5oxvxsk" path="res://assets/models/azs/Cube_095.res" id="18_0sl42"]
 [ext_resource type="ArrayMesh" uid="uid://bimsqmju8dpin" path="res://assets/models/cars/bmw-m3/Cylinder_002.res" id="18_66xif"]
-[ext_resource type="ArrayMesh" uid="uid://cnys73wastk86" path="res://assets/models/characters/tetya_glasha/Плоскость_002.res" id="18_l6q63"]
+[ext_resource type="ArrayMesh" uid="uid://cyt82gwuoxc7g" path="res://assets/models/characters/tetya_glasha/Плоскость_002.res" id="18_l6q63"]
 [ext_resource type="ArrayMesh" uid="uid://cuf581bqfntwe" path="res://assets/models/cars/bmw-m3/Cylinder_003.res" id="19_bnuda"]
-[ext_resource type="ArrayMesh" uid="uid://dhaiie84e80sb" path="res://assets/models/characters/tetya_glasha/base_mesh.res" id="19_mmvbu"]
+[ext_resource type="ArrayMesh" uid="uid://b05yglsnkm601" path="res://assets/models/characters/tetya_glasha/base_mesh.res" id="19_mmvbu"]
 [ext_resource type="ArrayMesh" uid="uid://dmifkc37xodbq" path="res://assets/models/azs/Cube_098.res" id="19_oaba0"]
 [ext_resource type="ArrayMesh" uid="uid://oen774x1xxrg" path="res://assets/models/cars/bmw-m3/Circle_005.res" id="20_0rmfi"]
 [ext_resource type="ArrayMesh" uid="uid://cdv8jorw3qnqs" path="res://assets/models/azs/Cube_105.res" id="20_458eo"]
-[ext_resource type="ArrayMesh" uid="uid://2rlb7cspnfm4" path="res://assets/models/characters/tetya_glasha/base_mesh_002.res" id="20_weeiq"]
+[ext_resource type="ArrayMesh" uid="uid://d2jcbrhfocsqx" path="res://assets/models/characters/tetya_glasha/base_mesh_002.res" id="20_weeiq"]
 [ext_resource type="ArrayMesh" uid="uid://yieatx58bae" path="res://assets/models/azs/Cube_107.res" id="21_h3rex"]
-[ext_resource type="ArrayMesh" uid="uid://brv54k62qqlro" path="res://assets/models/characters/tetya_glasha/base_mesh_001.res" id="21_uxocx"]
+[ext_resource type="ArrayMesh" uid="uid://cj08gfkfsj5bm" path="res://assets/models/characters/tetya_glasha/base_mesh_001.res" id="21_uxocx"]
 [ext_resource type="ArrayMesh" uid="uid://b3ew6x7fy6fr0" path="res://assets/models/cars/bmw-m3/Circle_011.res" id="21_xbak0"]
 [ext_resource type="ArrayMesh" uid="uid://s6n78tl1hil1" path="res://assets/models/cars/bmw-m3/Circle_007.res" id="22_3x28f"]
 [ext_resource type="ArrayMesh" uid="uid://bsrp0ik340yjk" path="res://assets/models/azs/Cube_108.res" id="22_fedci"]
@@ -78,19 +78,18 @@
 [ext_resource type="ArrayMesh" uid="uid://dy5t6o4ol0qy6" path="res://assets/models/azs/Cube_099.res" id="39_3x28f"]
 [ext_resource type="ArrayMesh" uid="uid://cxmr7oi5aqk14" path="res://assets/models/characters/pochtalion/base_mesh_001.res" id="39_vgxg3"]
 [ext_resource type="ArrayMesh" uid="uid://cxqax1cm31fet" path="res://assets/models/cars/lada-vesta/Cube_001.res" id="41_4nbsr"]
-[ext_resource type="ArrayMesh" uid="uid://1wm74xtihlpw" path="res://assets/models/characters/valera_zkh/Плоскость.res" id="41_84hbc"]
-[ext_resource type="ArrayMesh" uid="uid://cjbu275kh0sse" path="res://assets/models/characters/valera_zkh/Плоскость_002.res" id="42_15b3c"]
+[ext_resource type="ArrayMesh" uid="uid://6oh3fg1cv6kn" path="res://assets/models/characters/valera_zkh/Плоскость.res" id="41_84hbc"]
+[ext_resource type="ArrayMesh" uid="uid://dcd4wdxfxenhv" path="res://assets/models/characters/valera_zkh/Плоскость_002.res" id="42_15b3c"]
 [ext_resource type="ArrayMesh" uid="uid://bv2gxhr3ipds0" path="res://assets/models/cars/lada-vesta/Cylinder_006.res" id="42_fkywm"]
 [ext_resource type="ArrayMesh" uid="uid://bllk6l0kyvwju" path="res://assets/models/cars/lada-vesta/Cylinder.res" id="43_dku7i"]
-[ext_resource type="ArrayMesh" uid="uid://bjh07qdc7rqhy" path="res://assets/models/characters/valera_zkh/Цилиндр.res" id="43_veukt"]
+[ext_resource type="ArrayMesh" uid="uid://5sv0m4tib273" path="res://assets/models/characters/valera_zkh/Цилиндр.res" id="43_veukt"]
 [ext_resource type="Script" uid="uid://mjs7w2yxouse" path="res://scenes/ui_2.gd" id="44_0sl42"]
-[ext_resource type="ArrayMesh" uid="uid://c2mmtchv8a3xr" path="res://assets/models/characters/valera_zkh/base_mesh.res" id="44_nbjts"]
+[ext_resource type="ArrayMesh" uid="uid://dtjdkbt7b6au4" path="res://assets/models/characters/valera_zkh/base_mesh.res" id="44_nbjts"]
 [ext_resource type="ArrayMesh" uid="uid://b3ksm6fovtkn7" path="res://assets/models/cars/lada-vesta/Cylinder_005.res" id="44_veaf0"]
 [ext_resource type="ArrayMesh" uid="uid://b427djqba4mv4" path="res://assets/models/cars/lada-vesta/Cylinder_004.res" id="45_flw08"]
-[ext_resource type="ArrayMesh" uid="uid://cbraosqvtspat" path="res://assets/models/characters/valera_zkh/base_mesh_001.res" id="45_i1hsc"]
+[ext_resource type="ArrayMesh" uid="uid://dxwk1uhv8u6wh" path="res://assets/models/characters/valera_zkh/base_mesh_001.res" id="45_i1hsc"]
 [ext_resource type="Script" uid="uid://b651cb7y0xadp" path="res://scenes/pause.gd" id="46_fedci"]
 [ext_resource type="FontFile" uid="uid://cmpsdumo2fb2i" path="res://assets/fonts/FredokaOneCyrillic-Regular.ttf" id="47_8qswn"]
-[ext_resource type="Shader" uid="uid://c6ofcilc2yv4p" path="res://assets/shaders/new_shader.gdshader" id="51_i4re6"]
 [ext_resource type="ArrayMesh" uid="uid://b2yn7xxow8q63" path="res://assets/models/cars/bmw-m5-f90/Cube_002.res" id="51_ounyb"]
 [ext_resource type="ArrayMesh" uid="uid://c22mvq4hg6g80" path="res://assets/models/cars/bmw-m5-f90/Circle_003.res" id="52_iekjf"]
 [ext_resource type="ArrayMesh" uid="uid://dpdeogufu21gn" path="res://assets/models/cars/bmw-m5-f90/Circle_001.res" id="53_okmmv"]
@@ -116,16 +115,17 @@
 [ext_resource type="ArrayMesh" uid="uid://cegsq4u5k4jvy" path="res://assets/models/sci-fi-tablet/Tablet_low.res" id="108_7kwaa"]
 [ext_resource type="ArrayMesh" uid="uid://bynqqo10cfbpf" path="res://assets/models/sci-fi-tablet/Screen_low.res" id="109_jye5l"]
 [ext_resource type="ArrayMesh" uid="uid://b1ldjqu0xo3i5" path="res://assets/models/enwivonperment/oak_mesh.res" id="110_65ua2"]
-[ext_resource type="ArrayMesh" uid="uid://dd46ei7wud1xr" path="res://assets/models/enwivonperment/Икосфера.res" id="111_mowrl"]
+[ext_resource type="ArrayMesh" uid="uid://ccddcq75nvr02" path="res://assets/models/enwivonperment/Икосфера.res" id="111_mowrl"]
 [ext_resource type="ArrayMesh" uid="uid://dipy5kifxqgwq" path="res://assets/models/enwivonperment/oak_mesh_001.res" id="112_g3qou"]
 [ext_resource type="ArrayMesh" uid="uid://vbhjr1sfljet" path="res://assets/models/enwivonperment/Икосфера_001.res" id="113_vvi2r"]
 [ext_resource type="ArrayMesh" uid="uid://oy2uyd8yejmv" path="res://assets/models/enwivonperment/Икосфера_002.res" id="114_r2n6p"]
-[ext_resource type="ArrayMesh" uid="uid://ddke2djdytyhu" path="res://assets/models/enwivonperment/Икосфера_003.res" id="115_deyyv"]
+[ext_resource type="ArrayMesh" uid="uid://bao1t3a5gty61" path="res://assets/models/enwivonperment/Икосфера_003.res" id="115_deyyv"]
 [ext_resource type="ArrayMesh" uid="uid://c0824it0ty74a" path="res://assets/models/enwivonperment/oak_mesh_002.res" id="116_vnd7u"]
 [ext_resource type="ArrayMesh" uid="uid://ddvdu12e38dal" path="res://assets/models/enwivonperment/leaves_mesh_002.res" id="117_fccuv"]
 [ext_resource type="ArrayMesh" uid="uid://ca5hso6u2if3k" path="res://assets/models/enwivonperment/oak_mesh_003.res" id="118_kpl5h"]
 [ext_resource type="ArrayMesh" uid="uid://cy1cticatbnro" path="res://assets/models/enwivonperment/Икосфера_004.res" id="119_nej56"]
 [ext_resource type="ArrayMesh" uid="uid://jrxldxkxixi0" path="res://assets/models/enwivonperment/Икосфера_005.res" id="120_vgiqa"]
+[ext_resource type="Shader" uid="uid://rdspqi6enqer" path="res://assets/shaders/1.gdshader" id="128_65ua2"]
 [ext_resource type="Resource" path="res://assets/events/donation.tres" id="donation_event"]
 [ext_resource type="Script" uid="uid://rfq1ncy2ix6k" path="res://core/classes/resources/work.gd" id="work_script"]
 
@@ -1000,7 +1000,7 @@ _data = {
 &"Take 001": SubResource("Animation_tgihs")
 }
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_ux1sp"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_g3qou"]
 _surfaces = [{
 "aabb": AABB(-0.009510579, -0.01, -0.01, 0.019021157, 0.02, 0.02),
 "format": 34359742465,
@@ -1029,9 +1029,9 @@ _surfaces = [{
 "vertex_data": PackedByteArray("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")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_ux1sp")
+shadow_mesh = SubResource("ArrayMesh_g3qou")
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_6ugei"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_vvi2r"]
 _surfaces = [{
 "aabb": AABB(-0.009510579, -0.01, -0.01, 0.019021157, 0.02, 0.02),
 "format": 34359742465,
@@ -1061,7 +1061,7 @@ _surfaces = [{
 "vertex_data": PackedByteArray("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")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_6ugei")
+shadow_mesh = SubResource("ArrayMesh_vvi2r")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oq1mk"]
 size = Vector3(1.4253235, 0.6828613, 0.20532227)
@@ -1643,9 +1643,10 @@ corner_radius_bottom_left = 20
 font = ExtResource("47_8qswn")
 font_size = 23
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_i4re6"]
-shader = ExtResource("51_i4re6")
-shader_parameter/escala_pixel = 15.0
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_65ua2"]
+shader = ExtResource("128_65ua2")
+shader_parameter/block_size = 6
+shader_parameter/color_levels = 12
 
 [node name="Game" type="Node3D" unique_id=383884584 node_paths=PackedStringArray("works", "ui", "resume", "web", "event_panel", "dialog", "back_button", "anim", "transition_overlay")]
 script = ExtResource("1_uwrxv")
@@ -4712,7 +4713,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_hnexy")
 text = "выйти"
 
 [node name="ColorRect" type="ColorRect" parent="Pause" unique_id=1866740310]
-material = SubResource("ShaderMaterial_i4re6")
+material = SubResource("ShaderMaterial_65ua2")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

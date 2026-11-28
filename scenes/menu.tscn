@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dg03p4ulwdij3"]
+[gd_scene format=4 uid="uid://dg03p4ulwdij3"]
 
 [ext_resource type="Script" uid="uid://dx8dioudnth1k" path="res://core/classes/ui/buttons.gd" id="1_vjb58"]
 [ext_resource type="Script" uid="uid://bqqq216ui6c7n" path="res://scenes/play.gd" id="2_mhnvy"]
@@ -32,6 +32,17 @@
 [ext_resource type="ArrayMesh" uid="uid://bm7a2fwvpu1ml" path="res://assets/models/azs/Cube_102.res" id="29_al2sc"]
 [ext_resource type="ArrayMesh" uid="uid://dy5t6o4ol0qy6" path="res://assets/models/azs/Cube_099.res" id="30_ygt0d"]
 [ext_resource type="Script" uid="uid://bkvkwqkc8smpp" path="res://scenes/camera_3d_menu.gd" id="32_b5gwo"]
+[ext_resource type="ArrayMesh" uid="uid://b1ldjqu0xo3i5" path="res://assets/models/enwivonperment/oak_mesh.res" id="33_jamij"]
+[ext_resource type="ArrayMesh" uid="uid://ccddcq75nvr02" path="res://assets/models/enwivonperment/Икосфера.res" id="34_nsg6j"]
+[ext_resource type="ArrayMesh" uid="uid://dipy5kifxqgwq" path="res://assets/models/enwivonperment/oak_mesh_001.res" id="35_qwtqu"]
+[ext_resource type="ArrayMesh" uid="uid://vbhjr1sfljet" path="res://assets/models/enwivonperment/Икосфера_001.res" id="36_dg0of"]
+[ext_resource type="ArrayMesh" uid="uid://oy2uyd8yejmv" path="res://assets/models/enwivonperment/Икосфера_002.res" id="37_21umf"]
+[ext_resource type="ArrayMesh" uid="uid://bao1t3a5gty61" path="res://assets/models/enwivonperment/Икосфера_003.res" id="38_bugl6"]
+[ext_resource type="ArrayMesh" uid="uid://c0824it0ty74a" path="res://assets/models/enwivonperment/oak_mesh_002.res" id="39_leckd"]
+[ext_resource type="ArrayMesh" uid="uid://ddvdu12e38dal" path="res://assets/models/enwivonperment/leaves_mesh_002.res" id="40_tg78l"]
+[ext_resource type="ArrayMesh" uid="uid://ca5hso6u2if3k" path="res://assets/models/enwivonperment/oak_mesh_003.res" id="41_055ta"]
+[ext_resource type="ArrayMesh" uid="uid://cy1cticatbnro" path="res://assets/models/enwivonperment/Икосфера_004.res" id="42_6jp1x"]
+[ext_resource type="ArrayMesh" uid="uid://jrxldxkxixi0" path="res://assets/models/enwivonperment/Икосфера_005.res" id="43_dslam"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mhnvy"]
 size = Vector3(0.49526978, 0.17318726, 0.39075613)
@@ -73,19 +84,71 @@ albedo_color = Color(0.61981034, 0.68230593, 0.42204976, 1)
 [sub_resource type="PlaneMesh" id="PlaneMesh_a04p5"]
 material = SubResource("StandardMaterial3D_05nbr")
 
+[sub_resource type="ArrayMesh" id="ArrayMesh_ux1sp"]
+_surfaces = [{
+"aabb": AABB(-0.009510579, -0.01, -0.01, 0.019021157, 0.02, 0.02),
+"format": 34359742465,
+"index_count": 240,
+"index_data": PackedByteArray("AAABAAIAAwACAAEABAAAAAIAAwAFAAIABQAEAAIABgAFAAMABwAAAAQACAAEAAUACQAHAAQACAAJAAQACgAIAAUABgAKAAUACwAJAAgADAAIAAoACwAIAAwADQAMAAoADQAKAAYADgALAAwADwAMAA0ADwAOAAwACwAQAAkAEAAHAAkADgARAAsAEQAQAAsAEgAOAA8AEgARAA4AEwAPAA0AEgAPABQAFAAPABMAEwANABUADQAGABUAFAATABYAFgATABUAFQAGABcAFwAGAAMAFgAVABgAGAAVABcAFwADABkAGAAXABkAAwABABkAGgAWABgAFAAWABsAGwAWABoAHAAUABsAHAASABQAGAAZAB0AGgAYAB0AHQAZAB4AGQABAB4AHwAaAB0AGwAaAB8AIAAdAB4AHwAdACAAIQAeAAEAIAAeACEAIQABAAAAIgAhAAAABwAiAAAAIAAhACMAIwAhACIAJAAiAAcAJAAjACIAJAAHABAAJQAgACMAJQAfACAAJgAjACQAJgAlACMAJwAkABAAJwAmACQAEQAnABAAKAAfACUAKAAlACYAGwAfACgAHAAbACgAKQAnABEAKQAmACcAKAAmACkAHAAoACkAKQARABIAHAApABIA"),
+"name": "leaves_material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 42,
+"vertex_data": PackedByteArray("Cu/UuqTWo7sIXwu8p16LO4ODSrsGXwu8AAAAAAAAAAAK1yO8p16LO4ODSjsGXwu8aUWsuwAAAADrXgu8Cu/UuqTWozsIXwu8EkYsO2iMBDwSRqy7g4Hhu8jWo7vzRay7g4Hhu8jWozvzRay79IoSvAAAAAAqi5K7NyI1u9FeCzyFi5K7QtIbvLeDSjsAAAAACJvAu5+MBDwAAAAAAAAAAArXIzwAAAAAlBztuwlFrDt+i5I7EkYsu2iMBDwSRqw7QtIbvLeDSrsAAAAAwl4LvAAAAADtRaw7p16Lu4ODSjsGXws8NyI1O9FeCzyFi5I7Cu/UOqTWozsIXws8CJvAO5+MBDwAAAAAg4HhO8jWozvzRaw7lBztOwlFrDt+i5K7QtIbPLeDSjsAAAAAwl4LPAAAAADtRay79IoSPAAAAAAqi5I7aUWsOwAAAADrXgs8AAAAAAAAAAAK1yM8QtIbPLeDSrsAAAAAlBztOwlFrLt+i5K7g4HhO8jWo7vzRaw7CJvAO5+MBLwAAAAAEkYsO2iMBLwSRqy7NyI1u9FeC7yFi5K7AAAAAArXI7wAAAAACJvAu5+MBLwAAAAANyI1O9FeC7yFi5I7EkYsu2iMBLwSRqw7lBztuwlFrLt+i5I7Cu/UOqTWo7sIXws8p16Lu4ODSrsGXws8")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_moj2y"]
+resource_name = "Икосфера_005"
+_surfaces = [{
+"aabb": AABB(-0.009510579, -0.01, -0.01, 0.019021157, 0.02, 0.02),
+"attribute_data": PackedByteArray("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"),
+"format": 34359742487,
+"index_count": 240,
+"index_data": PackedByteArray("AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAGAAZABoAGwAcAB0AHgAfACAAIQAiACMAJAAlACYAJwAoACkAKgArACwALQAuAC8AMAAxADIAMwA0ADUANgA3ADgAOQA6ADsAPAA9AD4APwBAAEEAQgBDAEQARQBGAEcASABJAEoASwBMAE0ATgBPAFAAUQBSAFMAVABVAFYAVwBYAFkAWgBbAFwAXQBeAF8AYABhAGIAYwBkAGUAZgBnAGgAaQBqAGsAbABtAG4AbwBwAHEAcgBzAHQAdQB2AHcAeAB5AHoAewB8AH0AfgB/AIAAgQCCAIMAhACFAIYAhwCIAIkAigCLAIwAjQCOAI8AkACRAJIAkwCUAJUAlgCXAJgAmQCaAJsAnACdAJ4AnwCgAKEAogCjAKQApQCmAKcAqACpAKoAqwCsAK0ArgCvALAAsQCyALMAtAC1ALYAtwC4ALkAugC7ALwAvQC+AL8AwADBAMIAwwDEAMUAxgDHAMgAyQDKAMsAzADNAM4AzwDQANEA0gDTANQA1QDWANcA2ADZANoA2wDcAN0A3gDfAOAA4QDiAOMA5ADlAOYA5wDoAOkA6gDrAOwA7QDuAO8A"),
+"name": "leaves_material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 240,
+"vertex_data": PackedByteArray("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")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ux1sp")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m4url"]
-albedo_color = Color(0.44235373, 0.27548793, 0.08068857, 1)
+albedo_color = Color(0.59832126, 0.6948018, 0.3448218, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_b5gwo"]
-material = SubResource("StandardMaterial3D_m4url")
-size = Vector3(0.41625977, 1, 0.4025879)
+[sub_resource type="ArrayMesh" id="ArrayMesh_6ugei"]
+_surfaces = [{
+"aabb": AABB(-0.009510579, -0.01, -0.01, 0.019021157, 0.02, 0.02),
+"format": 34359742465,
+"index_count": 240,
+"index_data": PackedByteArray("AAABAAIAAwACAAEABAAAAAIAAwAFAAIABQAEAAIABgAFAAMABwAAAAQACAAEAAUACQAHAAQACAAJAAQACgAIAAUABgAKAAUACwAJAAgADAAIAAoACwAIAAwADQAMAAoADQAKAAYADgALAAwADwAMAA0ADwAOAAwACwAQAAkAEAAHAAkADgARAAsAEQAQAAsAEgAOAA8AEgARAA4AEwAPAA0AEgAPABQAFAAPABMAEwANABUADQAGABUAFAATABYAFgATABUAFQAGABcAFwAGAAMAFgAVABgAGAAVABcAFwADABkAGAAXABkAAwABABkAGgAWABgAFAAWABsAGwAWABoAHAAUABsAHAASABQAGAAZAB0AGgAYAB0AHQAZAB4AGQABAB4AHwAaAB0AGwAaAB8AIAAdAB4AHwAdACAAIQAeAAEAIAAeACEAIQABAAAAIgAhAAAABwAiAAAAIAAhACMAIwAhACIAJAAiAAcAJAAjACIAJAAHABAAJQAgACMAJQAfACAAJgAjACQAJgAlACMAJwAkABAAJwAmACQAEQAnABAAKAAfACUAKAAlACYAGwAfACgAHAAbACgAKQAnABEAKQAmACcAKAAmACkAHAAoACkAKQARABIAHAApABIA"),
+"name": "leaves_material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 42,
+"vertex_data": PackedByteArray("Cu/UuqTWo7sIXwu8p16LO4ODSrsGXwu8AAAAAAAAAAAK1yO8p16LO4ODSjsGXwu8aUWsuwAAAADrXgu8Cu/UuqTWozsIXwu8EkYsO2iMBDwSRqy7g4Hhu8jWo7vzRay7g4Hhu8jWozvzRay79IoSvAAAAAAqi5K7NyI1u9FeCzyFi5K7QtIbvLeDSjsAAAAACJvAu5+MBDwAAAAAAAAAAArXIzwAAAAAlBztuwlFrDt+i5I7EkYsu2iMBDwSRqw7QtIbvLeDSrsAAAAAwl4LvAAAAADtRaw7p16Lu4ODSjsGXws8NyI1O9FeCzyFi5I7Cu/UOqTWozsIXws8CJvAO5+MBDwAAAAAg4HhO8jWozvzRaw7lBztOwlFrDt+i5K7QtIbPLeDSjsAAAAAwl4LPAAAAADtRay79IoSPAAAAAAqi5I7aUWsOwAAAADrXgs8AAAAAAAAAAAK1yM8QtIbPLeDSrsAAAAAlBztOwlFrLt+i5K7g4HhO8jWo7vzRaw7CJvAO5+MBLwAAAAAEkYsO2iMBLwSRqy7NyI1u9FeC7yFi5K7AAAAAArXI7wAAAAACJvAu5+MBLwAAAAANyI1O9FeC7yFi5I7EkYsu2iMBLwSRqw7lBztuwlFrLt+i5I7Cu/UOqTWo7sIXws8p16Lu4ODSrsGXws8")
+}]
+blend_shape_mode = 0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ool0"]
-albedo_color = Color(0.4412696, 0.61115396, 0, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_0ndyk"]
-material = SubResource("StandardMaterial3D_8ool0")
-size = Vector3(1.4316406, 3.5540466, 1.4567871)
+[sub_resource type="ArrayMesh" id="ArrayMesh_al2sc"]
+resource_name = "Икосфера"
+_surfaces = [{
+"aabb": AABB(-0.009510579, -0.01, -0.01, 0.019021157, 0.02, 0.02),
+"attribute_data": PackedByteArray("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"),
+"format": 34359742487,
+"index_count": 240,
+"index_data": PackedByteArray("AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAGAAZABoAGwAcAB0AHgAfACAAIQAiACMAJAAlACYAJwAoACkAKgArACwALQAuAC8AMAAxADIAMwA0ADUANgA3ADgAOQA6ADsAPAA9AD4APwBAAEEAQgBDAEQARQBGAEcASABJAEoASwBMAE0ATgBPAFAAUQBSAFMAVABVAFYAVwBYAFkAWgBbAFwAXQBeAF8AYABhAGIAYwBkAGUAZgBnAGgAaQBqAGsAbABtAG4AbwBwAHEAcgBzAHQAdQB2AHcAeAB5AHoAewB8AH0AfgB/AIAAgQCCAIMAhACFAIYAhwCIAIkAigCLAIwAjQCOAI8AkACRAJIAkwCUAJUAlgCXAJgAmQCaAJsAnACdAJ4AnwCgAKEAogCjAKQApQCmAKcAqACpAKoAqwCsAK0ArgCvALAAsQCyALMAtAC1ALYAtwC4ALkAugC7ALwAvQC+AL8AwADBAMIAwwDEAMUAxgDHAMgAyQDKAMsAzADNAM4AzwDQANEA0gDTANQA1QDWANcA2ADZANoA2wDcAN0A3gDfAOAA4QDiAOMA5ADlAOYA5wDoAOkA6gDrAOwA7QDuAO8A"),
+"material": SubResource("StandardMaterial3D_m4url"),
+"name": "leaves_material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 240,
+"vertex_data": PackedByteArray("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")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_6ugei")
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0qewb"]
 sky_top_color = Color(0.4296553, 0.6243575, 0.8699786, 1)
@@ -394,192 +457,756 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.0
 transform = Transform3D(73.015, 0, 0, 0, 73.015, 0, 0, 0, 73.015, 0, -0.020544052, -69.44011)
 mesh = SubResource("PlaneMesh_a04p5")
 
-[node name="Tree" type="Marker3D" parent="Map" unique_id=1238147157]
-transform = Transform3D(1.47, 0, 0, 0, 1.47, 0, 0, 0, 1.47, 2.333702, 0, -30.874002)
+[node name="trees" type="Node3D" parent="Map" unique_id=656412853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2586317, 0.109770775, -30.453)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Tree" unique_id=2006999913]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41620737, 0)
-mesh = SubResource("BoxMesh_b5gwo")
+[node name="oak" type="MeshInstance3D" parent="Map/trees" unique_id=711508739]
+transform = Transform3D(23.973, 0, 0, 0, -1.0478931e-06, 23.973, 0, -23.973, -1.0478931e-06, 0, 0, 0)
+mesh = ExtResource("33_jamij")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Map/Tree" unique_id=1091068387]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.310821, 0)
-mesh = SubResource("BoxMesh_0ndyk")
+[node name="Икосфера" type="MeshInstance3D" parent="Map/trees/oak" unique_id=410027438]
+transform = Transform3D(6.79946, 0, 0, 0, 6.79946, 0, 0, 0, 6.79946, 0, 0, 0.15120006)
+mesh = ExtResource("34_nsg6j")
 
-[node name="Tree2" type="Marker3D" parent="Map" unique_id=105509646]
-transform = Transform3D(1.925, 0, 0, 0, 1.925, 0, 0, 0, 1.925, -6.6457024, 0, -26.921705)
+[node name="oak14" type="MeshInstance3D" parent="Map/trees" unique_id=1889473314]
+transform = Transform3D(23.973, 0, 0, 0, -1.0478931e-06, 23.973, 0, -23.973, -1.0478931e-06, 21.495796, 0, 5.6827946)
+mesh = ExtResource("33_jamij")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Tree2" unique_id=528843902]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41620737, 0)
-mesh = SubResource("BoxMesh_b5gwo")
+[node name="Икосфера" type="MeshInstance3D" parent="Map/trees/oak14" unique_id=2111586698]
+transform = Transform3D(6.79946, 0, 0, 0, 6.79946, 0, 0, 0, 6.79946, 0, 0, 0.15120006)
+mesh = ExtResource("34_nsg6j")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Map/Tree2" unique_id=485817778]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.310821, 0)
-mesh = SubResource("BoxMesh_0ndyk")
+[node name="oak15" type="MeshInstance3D" parent="Map/trees" unique_id=2123291234]
+transform = Transform3D(23.973, 0, 0, 0, -1.0478931e-06, 23.973, 0, -23.973, -1.0478931e-06, 25.366684, 0, -4.529764)
+mesh = ExtResource("33_jamij")
 
-[node name="Tree3" type="Marker3D" parent="Map" unique_id=2071095628]
-transform = Transform3D(1.925, 0, 0, 0, 1.925, 0, 0, 0, 1.925, -3.388011, 0, -33.59626)
+[node name="Икосфера" type="MeshInstance3D" parent="Map/trees/oak15" unique_id=766526360]
+transform = Transform3D(6.79946, 0, 0, 0, 6.79946, 0, 0, 0, 6.79946, 0, 0, 0.15120006)
+mesh = ExtResource("34_nsg6j")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Tree3" unique_id=1602148575]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41620737, 0)
-mesh = SubResource("BoxMesh_b5gwo")
+[node name="oak16" type="MeshInstance3D" parent="Map/trees" unique_id=621241867]
+transform = Transform3D(23.973, 0, 0, 0, -1.0478931e-06, 23.973, 0, -23.973, -1.0478931e-06, 27.01387, 0, -14.742327)
+mesh = ExtResource("33_jamij")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Map/Tree3" unique_id=1607491083]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.310821, 0)
-mesh = SubResource("BoxMesh_0ndyk")
+[node name="Икосфера" type="MeshInstance3D" parent="Map/trees/oak16" unique_id=1855414668]
+transform = Transform3D(6.79946, 0, 0, 0, 6.79946, 0, 0, 0, 6.79946, 0, 0, 0.15120006)
+mesh = ExtResource("34_nsg6j")
 
-[node name="Tree4" type="Marker3D" parent="Map" unique_id=1250554167]
-transform = Transform3D(1.925, 0, 0, 0, 1.925, 0, 0, 0, 1.925, 5.433936, 0, -27.129356)
+[node name="oak2" type="MeshInstance3D" parent="Map/trees" unique_id=1736254455]
+transform = Transform3D(32.813, 0, 0, 0, -1.4343018e-06, 32.813, 0, -32.813, -1.4343018e-06, 7.756101, 0, 3.6643982)
+mesh = ExtResource("33_jamij")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Tree4" unique_id=1882475883]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41620737, 0)
-mesh = SubResource("BoxMesh_b5gwo")
+[node name="Икосфера" type="MeshInstance3D" parent="Map/trees/oak2" unique_id=2054378866]
+transform = Transform3D(6.79946, 0, 0, 0, 6.79946, 0, 0, 0, 6.79946, 0, 0, 0.15120006)
+mesh = ExtResource("34_nsg6j")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Map/Tree4" unique_id=1628700194]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.310821, 0)
-mesh = SubResource("BoxMesh_0ndyk")
+[node name="oak3" type="MeshInstance3D" parent="Map/trees" unique_id=398895035]
+transform = Transform3D(32.813, 0, 0, 0, -1.4343018e-06, 32.813, 0, -32.813, -1.4343018e-06, 15.320943, 1.9073486e-06, -1.0189381)
+mesh = ExtResource("33_jamij")
 
-[node name="Tree5" type="Marker3D" parent="Map" unique_id=346657402]
-transform = Transform3D(1.925, 0, 0, 0, 1.925, 0, 0, 0, 1.925, 12.624864, 0, -32.636436)
+[node name="Икосфера" type="MeshInstance3D" parent="Map/trees/oak3" unique_id=1862143319]
+transform = Transform3D(6.79946, 0, 0, 0, 6.79946, 0, 0, 0, 6.79946, 0, 0, 0.15120006)
+mesh = ExtResource("34_nsg6j")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Tree5" unique_id=716957234]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41620737, 0)
-mesh = SubResource("BoxMesh_b5gwo")
+[node name="oak6" type="MeshInstance3D" parent="Map/trees" unique_id=135597545]
+transform = Transform3D(32.813, 0, 0, 0, -1.4343018e-06, 32.813, 0, -32.813, -1.4343018e-06, 14.01066, 0, -11.136511)
+mesh = ExtResource("33_jamij")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Map/Tree5" unique_id=1436755737]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.310821, 0)
-mesh = SubResource("BoxMesh_0ndyk")
+[node name="Икосфера" type="MeshInstance3D" parent="Map/trees/oak6" unique_id=497381524]
+transform = Transform3D(6.79946, 0, 0, 0, 6.79946, 0, 0, 0, 6.79946, 0, 0, 0.15120006)
+mesh = ExtResource("34_nsg6j")
 
-[node name="Tree6" type="Marker3D" parent="Map" unique_id=600119448]
-transform = Transform3D(1.925, 0, 0, 0, 1.925, 0, 0, 0, 1.925, 6.230901, 0, -40.965885)
+[node name="oak7" type="MeshInstance3D" parent="Map/trees" unique_id=597000974]
+transform = Transform3D(32.813, 0, 0, 0, -1.4343018e-06, 32.813, 0, -32.813, -1.4343018e-06, 2.524561, 0, -18.20585)
+mesh = ExtResource("33_jamij")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Tree6" unique_id=169262005]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41620737, 0)
-mesh = SubResource("BoxMesh_b5gwo")
+[node name="Икосфера" type="MeshInstance3D" parent="Map/trees/oak7" unique_id=55586227]
+transform = Transform3D(6.79946, 0, 0, 0, 6.79946, 0, 0, 0, 6.79946, 0, 0, 0.15120006)
+mesh = ExtResource("34_nsg6j")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Map/Tree6" unique_id=2043057281]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.310821, 0)
-mesh = SubResource("BoxMesh_0ndyk")
+[node name="oak8" type="MeshInstance3D" parent="Map/trees" unique_id=2103547638]
+transform = Transform3D(32.813, 0, 0, 0, -1.4343018e-06, 32.813, 0, -32.813, -1.4343018e-06, -2.1757307, 0, -12.9797535)
+mesh = ExtResource("33_jamij")
 
-[node name="Tree7" type="Marker3D" parent="Map" unique_id=575561922]
-transform = Transform3D(1.925, 0, 0, 0, 1.925, 0, 0, 0, 1.925, 1.7462454, 0, -36.63957)
+[node name="Икосфера" type="MeshInstance3D" parent="Map/trees/oak8" unique_id=1635966619]
+transform = Transform3D(6.79946, 0, 0, 0, 6.79946, 0, 0, 0, 6.79946, 0, 0, 0.15120006)
+mesh = ExtResource("34_nsg6j")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Tree7" unique_id=200770532]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41620737, 0)
-mesh = SubResource("BoxMesh_b5gwo")
+[node name="oak9" type="MeshInstance3D" parent="Map/trees" unique_id=948679646]
+transform = Transform3D(32.813, 0, 0, 0, -1.4343018e-06, 32.813, 0, -32.813, -1.4343018e-06, -10.913725, 0, -13.703066)
+mesh = ExtResource("33_jamij")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Map/Tree7" unique_id=792635165]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.310821, 0)
-mesh = SubResource("BoxMesh_0ndyk")
+[node name="Икосфера" type="MeshInstance3D" parent="Map/trees/oak9" unique_id=985561940]
+transform = Transform3D(6.79946, 0, 0, 0, 6.79946, 0, 0, 0, 6.79946, 0, 0, 0.15120006)
+mesh = ExtResource("34_nsg6j")
 
-[node name="Tree8" type="Marker3D" parent="Map" unique_id=485926872]
-transform = Transform3D(1.925, 0, 0, 0, 1.925, 0, 0, 0, 1.925, -10.54666, 0, -42.560726)
+[node name="oak10" type="MeshInstance3D" parent="Map/trees" unique_id=118939218]
+transform = Transform3D(32.813, 0, 0, 0, -1.4343018e-06, 32.813, 0, -32.813, -1.4343018e-06, -20.01099, 0, -8.699015)
+mesh = ExtResource("33_jamij")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Tree8" unique_id=242853869]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41620737, 0)
-mesh = SubResource("BoxMesh_b5gwo")
+[node name="Икосфера" type="MeshInstance3D" parent="Map/trees/oak10" unique_id=978589373]
+transform = Transform3D(6.79946, 0, 0, 0, 6.79946, 0, 0, 0, 6.79946, 0, 0, 0.15120006)
+mesh = ExtResource("34_nsg6j")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Map/Tree8" unique_id=2096195616]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.310821, 0)
-mesh = SubResource("BoxMesh_0ndyk")
+[node name="oak11" type="MeshInstance3D" parent="Map/trees" unique_id=1108958758]
+transform = Transform3D(32.813, 0, 0, 0, -1.4343018e-06, 32.813, 0, -32.813, -1.4343018e-06, -23.216198, 0, 2.4026928)
+mesh = ExtResource("33_jamij")
 
-[node name="Tree9" type="Marker3D" parent="Map" unique_id=1265078400]
-transform = Transform3D(1.795, 0, 0, 0, 1.795, 0, 0, 0, 1.795, -11.863997, 0, -33.70378)
+[node name="Икосфера" type="MeshInstance3D" parent="Map/trees/oak11" unique_id=1420871382]
+transform = Transform3D(6.79946, 0, 0, 0, 6.79946, 0, 0, 0, 6.79946, 0, 0, 0.15120006)
+mesh = ExtResource("34_nsg6j")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Tree9" unique_id=1550417363]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41620737, 0)
-mesh = SubResource("BoxMesh_b5gwo")
+[node name="oak12" type="MeshInstance3D" parent="Map/trees" unique_id=1209046294]
+transform = Transform3D(32.813, 0, 0, 0, -1.4343018e-06, 32.813, 0, -32.813, -1.4343018e-06, 27.16064, 0, -0.69491386)
+mesh = ExtResource("33_jamij")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Map/Tree9" unique_id=827915993]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.310821, 0)
-mesh = SubResource("BoxMesh_0ndyk")
+[node name="Икосфера" type="MeshInstance3D" parent="Map/trees/oak12" unique_id=335533830]
+transform = Transform3D(6.79946, 0, 0, 0, 6.79946, 0, 0, 0, 6.79946, 0, 0, 0.15120006)
+mesh = ExtResource("34_nsg6j")
 
-[node name="Tree10" type="Marker3D" parent="Map" unique_id=2075671985]
-transform = Transform3D(1.42, 0, 0, 0, 1.42, 0, 0, 0, 1.42, -0.54915524, 0, -47.163803)
+[node name="oak13" type="MeshInstance3D" parent="Map/trees" unique_id=2082356011]
+transform = Transform3D(32.813, 0, 0, 0, -1.4343018e-06, 32.813, 0, -32.813, -1.4343018e-06, 34.259747, 0, -12.085882)
+mesh = ExtResource("33_jamij")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Tree10" unique_id=1460832768]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41620737, 0)
-mesh = SubResource("BoxMesh_b5gwo")
+[node name="Икосфера" type="MeshInstance3D" parent="Map/trees/oak13" unique_id=416092989]
+transform = Transform3D(6.79946, 0, 0, 0, 6.79946, 0, 0, 0, 6.79946, 0, 0, 0.15120006)
+mesh = ExtResource("34_nsg6j")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Map/Tree10" unique_id=203208032]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.310821, 0)
-mesh = SubResource("BoxMesh_0ndyk")
+[node name="oak4" type="MeshInstance3D" parent="Map/trees" unique_id=1578677278]
+transform = Transform3D(32.813, 0, 0, 0, -1.4343018e-06, 32.813, 0, -32.813, -1.4343018e-06, -12.312581, 1.9073486e-06, -3.9293919)
+mesh = ExtResource("33_jamij")
 
-[node name="Tree11" type="Marker3D" parent="Map" unique_id=1196780616]
-transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1.35, -19.962425, 0, -47.163803)
+[node name="Икосфера" type="MeshInstance3D" parent="Map/trees/oak4" unique_id=1251204722]
+transform = Transform3D(6.79946, 0, 0, 0, 6.79946, 0, 0, 0, 6.79946, 0, 0, 0.15120006)
+mesh = ExtResource("34_nsg6j")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Tree11" unique_id=64444730]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41620737, 0)
-mesh = SubResource("BoxMesh_b5gwo")
+[node name="oak5" type="MeshInstance3D" parent="Map/trees" unique_id=1451316141]
+transform = Transform3D(32.813, 0, 0, 0, -1.4343018e-06, 32.813, 0, -32.813, -1.4343018e-06, 8.725244, 1.9073486e-06, -14.589121)
+mesh = ExtResource("33_jamij")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Map/Tree11" unique_id=1822884119]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.310821, 0)
-mesh = SubResource("BoxMesh_0ndyk")
+[node name="Икосфера" type="MeshInstance3D" parent="Map/trees/oak5" unique_id=1914451887]
+transform = Transform3D(6.79946, 0, 0, 0, 6.79946, 0, 0, 0, 6.79946, 0, 0, 0.15120006)
+mesh = ExtResource("34_nsg6j")
 
-[node name="Tree12" type="Marker3D" parent="Map" unique_id=1451753529]
-transform = Transform3D(1.465, 0, 0, 0, 1.465, 0, 0, 0, 1.465, -20.413862, 0, -41.48697)
+[node name="oak_001" type="MeshInstance3D" parent="Map/trees" unique_id=711209287]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, -4.6642284, 0, 2.6487026)
+mesh = ExtResource("35_qwtqu")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Tree12" unique_id=516916251]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41620737, 0)
-mesh = SubResource("BoxMesh_b5gwo")
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_001" unique_id=404749186]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Map/Tree12" unique_id=131246968]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.310821, 0)
-mesh = SubResource("BoxMesh_0ndyk")
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_001" unique_id=1778541188]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
 
-[node name="Tree13" type="Marker3D" parent="Map" unique_id=106132474]
-transform = Transform3D(1.925, 0, 0, 0, 1.925, 0, 0, 0, 1.925, 22.609468, 0, -35.573414)
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_001" unique_id=1922410060]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Tree13" unique_id=1841597752]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41620737, 0)
-mesh = SubResource("BoxMesh_b5gwo")
+[node name="oak_009" type="MeshInstance3D" parent="Map/trees" unique_id=811069105]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, -16.996017, 0, 0.0022068024)
+mesh = ExtResource("35_qwtqu")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Map/Tree13" unique_id=1963915008]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.310821, 0)
-mesh = SubResource("BoxMesh_0ndyk")
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_009" unique_id=954611839]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
 
-[node name="Tree14" type="Marker3D" parent="Map" unique_id=990960312]
-transform = Transform3D(1.54, 0, 0, 0, 1.54, 0, 0, 0, 1.54, 22.609468, 0, -44.866844)
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_009" unique_id=182730357]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Tree14" unique_id=1470629690]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41620737, 0)
-mesh = SubResource("BoxMesh_b5gwo")
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_009" unique_id=1111547880]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Map/Tree14" unique_id=964248725]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.310821, 0)
-mesh = SubResource("BoxMesh_0ndyk")
+[node name="oak_010" type="MeshInstance3D" parent="Map/trees" unique_id=1486166028]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, -22.087029, 0, -5.6183567)
+mesh = ExtResource("35_qwtqu")
 
-[node name="Tree15" type="Marker3D" parent="Map" unique_id=1962409332]
-transform = Transform3D(1.925, 0, 0, 0, 1.925, 0, 0, 0, 1.925, 14.674574, 0, -39.908882)
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_010" unique_id=610027218]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Tree15" unique_id=853704021]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41620737, 0)
-mesh = SubResource("BoxMesh_b5gwo")
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_010" unique_id=1359171724]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Map/Tree15" unique_id=1237920162]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.310821, 0)
-mesh = SubResource("BoxMesh_0ndyk")
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_010" unique_id=1374280497]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
 
-[node name="Tree16" type="Marker3D" parent="Map" unique_id=1357081355]
-transform = Transform3D(1.23, 0, 0, 0, 1.23, 0, 0, 0, 1.23, 28.209066, 0, -39.908882)
+[node name="oak_016" type="MeshInstance3D" parent="Map/trees" unique_id=1040840064]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, -5.846757, 0, -8.0897045)
+mesh = ExtResource("35_qwtqu")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Tree16" unique_id=1676287886]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41620737, 0)
-mesh = SubResource("BoxMesh_b5gwo")
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_016" unique_id=75993312]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Map/Tree16" unique_id=1072463748]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.310821, 0)
-mesh = SubResource("BoxMesh_0ndyk")
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_016" unique_id=812953457]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
 
-[node name="Tree17" type="Marker3D" parent="Map" unique_id=7429765]
-transform = Transform3D(1.495, 0, 0, 0, 1.495, 0, 0, 0, 1.495, 14.641668, 0, -49.941406)
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_016" unique_id=180701183]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Tree17" unique_id=374190376]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41620737, 0)
-mesh = SubResource("BoxMesh_b5gwo")
+[node name="oak_017" type="MeshInstance3D" parent="Map/trees" unique_id=1630239009]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, 16.607185, 0, -17.833864)
+mesh = ExtResource("35_qwtqu")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Map/Tree17" unique_id=842676973]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.310821, 0)
-mesh = SubResource("BoxMesh_0ndyk")
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_017" unique_id=969347443]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_017" unique_id=1424133106]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_017" unique_id=1136483202]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_018" type="MeshInstance3D" parent="Map/trees" unique_id=1240534809]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, 33.482952, 0, 0.66592216)
+mesh = ExtResource("35_qwtqu")
+
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_018" unique_id=981487292]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_018" unique_id=584511208]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_018" unique_id=1905797932]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_019" type="MeshInstance3D" parent="Map/trees" unique_id=867967940]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, 30.799774, 0, -8.725191)
+mesh = ExtResource("35_qwtqu")
+
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_019" unique_id=2053982734]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_019" unique_id=858036509]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_019" unique_id=1813947368]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_020" type="MeshInstance3D" parent="Map/trees" unique_id=725470398]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, -12.060426, 0, 2.5723896)
+mesh = ExtResource("35_qwtqu")
+
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_020" unique_id=1257154324]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_020" unique_id=1456261360]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_020" unique_id=616988953]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_021" type="MeshInstance3D" parent="Map/trees" unique_id=1849875975]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, -14.602384, 0, -8.583971)
+mesh = ExtResource("35_qwtqu")
+
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_021" unique_id=223374810]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_021" unique_id=516785738]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_021" unique_id=59592889]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_022" type="MeshInstance3D" parent="Map/trees" unique_id=1190889693]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, -15.909831, -0.2445383, -13.771509)
+mesh = ExtResource("35_qwtqu")
+
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_022" unique_id=1539229709]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_022" unique_id=846861942]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_022" unique_id=310891452]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_023" type="MeshInstance3D" parent="Map/trees" unique_id=912054594]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, -9.279895, -0.2445383, -16.708254)
+mesh = ExtResource("35_qwtqu")
+
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_023" unique_id=1580447148]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_023" unique_id=114730923]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_023" unique_id=1433262719]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_024" type="MeshInstance3D" parent="Map/trees" unique_id=1099221716]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, -3.495387, -0.2445383, -18.310118)
+mesh = ExtResource("35_qwtqu")
+
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_024" unique_id=941304274]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_024" unique_id=1378078684]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_024" unique_id=129785802]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_025" type="MeshInstance3D" parent="Map/trees" unique_id=347024984]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, 9.319516, -0.2445383, -20.000975)
+mesh = ExtResource("35_qwtqu")
+
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_025" unique_id=774860908]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_025" unique_id=437909477]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_025" unique_id=1309026197]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_026" type="MeshInstance3D" parent="Map/trees" unique_id=96143342]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, 21.377983, -0.2445383, -17.954153)
+mesh = ExtResource("35_qwtqu")
+
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_026" unique_id=2045795009]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_026" unique_id=83182671]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_026" unique_id=1006635316]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_027" type="MeshInstance3D" parent="Map/trees" unique_id=235061276]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, 15.949447, -0.2445383, -22.84873)
+mesh = ExtResource("35_qwtqu")
+
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_027" unique_id=1644151923]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_027" unique_id=1784940620]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_027" unique_id=193334325]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_028" type="MeshInstance3D" parent="Map/trees" unique_id=509490459]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, 33.347458, -0.2445383, -16.84175)
+mesh = ExtResource("35_qwtqu")
+
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_028" unique_id=2075770316]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_028" unique_id=526361102]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_028" unique_id=583147002]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_029" type="MeshInstance3D" parent="Map/trees" unique_id=655643059]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, 41.138496, -0.2445383, -9.430761)
+mesh = ExtResource("35_qwtqu")
+
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_029" unique_id=2065120682]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_029" unique_id=2070663601]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_029" unique_id=1236384395]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_030" type="MeshInstance3D" parent="Map/trees" unique_id=1026064724]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, -30.120995, -0.2445383, -11.236002)
+mesh = ExtResource("35_qwtqu")
+
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_030" unique_id=136299252]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_030" unique_id=1823791620]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_030" unique_id=13422031]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_011" type="MeshInstance3D" parent="Map/trees" unique_id=2139826254]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, -2.5666246, 0, -3.5885944)
+mesh = ExtResource("35_qwtqu")
+
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_011" unique_id=1026351976]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_011" unique_id=567554965]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_011" unique_id=1825849355]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_012" type="MeshInstance3D" parent="Map/trees" unique_id=168095802]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, 9.448373, 0, -10.549562)
+mesh = ExtResource("35_qwtqu")
+
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_012" unique_id=1760864853]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_012" unique_id=665621348]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_012" unique_id=1132061734]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_013" type="MeshInstance3D" parent="Map/trees" unique_id=1444101655]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, 22.564167, 0, -9.402811)
+mesh = ExtResource("35_qwtqu")
+
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_013" unique_id=240277328]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_013" unique_id=8097151]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_013" unique_id=205336401]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_014" type="MeshInstance3D" parent="Map/trees" unique_id=2125104100]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, 22.317055, 0, -0.61135864)
+mesh = ExtResource("35_qwtqu")
+
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_014" unique_id=16428830]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_014" unique_id=195626904]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_014" unique_id=77977243]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_015" type="MeshInstance3D" parent="Map/trees" unique_id=754877825]
+transform = Transform3D(15.9369335, 15.4879265, 6.769988e-07, 0, -9.713982e-07, 22.223, 15.4879265, -15.9369335, -6.966255e-07, 27.133064, 0, 7.852007)
+mesh = ExtResource("35_qwtqu")
+
+[node name="Икосфера_001" type="MeshInstance3D" parent="Map/trees/oak_015" unique_id=1658051867]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.041214094, -0.0725368, 0.1297687)
+mesh = ExtResource("36_dg0of")
+
+[node name="Икосфера_002" type="MeshInstance3D" parent="Map/trees/oak_015" unique_id=1434000506]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, -0.036268402, 0.037916936, 0.1347144)
+mesh = ExtResource("37_21umf")
+
+[node name="Икосфера_003" type="MeshInstance3D" parent="Map/trees/oak_015" unique_id=1757412370]
+transform = Transform3D(6.7994595, 0, 0, 0, 6.7994595, 0, 0, 0, 6.7994595, 0.0078306785, 0.013600635, 0.15202431)
+mesh = ExtResource("38_bugl6")
+
+[node name="oak_002" type="MeshInstance3D" parent="Map/trees" unique_id=1929112443]
+transform = Transform3D(30.763, 0, 0, 0, -1.3446935e-06, 30.763, 0, -30.763, -1.3446935e-06, 5.2525835, 0, 1.045044)
+mesh = ExtResource("39_leckd")
+
+[node name="leaves_002" type="MeshInstance3D" parent="Map/trees/oak_002" unique_id=1573305169]
+transform = Transform3D(1.6336589, 0, 0, 0, 1.6336589, 0, 0, 0, 1.6336589, 0, 9.536743e-09, 0.03162549)
+mesh = ExtResource("40_tg78l")
+
+[node name="oak_004" type="MeshInstance3D" parent="Map/trees" unique_id=686402567]
+transform = Transform3D(30.203, 0, 0, 0, -1.320215e-06, 30.203, 0, -30.203, -1.320215e-06, -1.3499155, 0, 6.103527)
+mesh = ExtResource("39_leckd")
+
+[node name="leaves_002" type="MeshInstance3D" parent="Map/trees/oak_004" unique_id=939993444]
+transform = Transform3D(1.6336589, 0, 0, 0, 1.6336589, 0, 0, 0, 1.6336589, 0, 9.536743e-09, 0.03162549)
+mesh = ExtResource("40_tg78l")
+
+[node name="oak_005" type="MeshInstance3D" parent="Map/trees" unique_id=601216395]
+transform = Transform3D(42.84829, 0, 0, 0, -5.107914e-06, 42.848286, 0, -42.848286, -5.107914e-06, 16.21455, 0, 6.063408)
+mesh = ExtResource("39_leckd")
+
+[node name="leaves_002" type="MeshInstance3D" parent="Map/trees/oak_005" unique_id=1166599220]
+transform = Transform3D(1.6336589, 0, 0, 0, 1.6336589, 0, 0, 0, 1.6336589, 0, 9.536743e-09, 0.03162549)
+mesh = ExtResource("40_tg78l")
+
+[node name="oak_006" type="MeshInstance3D" parent="Map/trees" unique_id=1262585021]
+transform = Transform3D(25.188, 0, 0, 0, -1.1010025e-06, 25.188, 0, -25.188, -1.1010025e-06, -12.482885, 0, 6.286316)
+mesh = ExtResource("39_leckd")
+
+[node name="leaves_002" type="MeshInstance3D" parent="Map/trees/oak_006" unique_id=575914230]
+transform = Transform3D(1.6336589, 0, 0, 0, 1.6336589, 0, 0, 0, 1.6336589, 0, 9.536743e-09, 0.03162549)
+mesh = ExtResource("40_tg78l")
+
+[node name="oak_003" type="MeshInstance3D" parent="Map/trees" unique_id=1054742109]
+transform = Transform3D(42.84829, 0, 0, 0, -5.107914e-06, 42.848286, 0, -42.848286, -5.107914e-06, 0.6427183, 0, -7.672617)
+mesh = ExtResource("41_055ta")
+
+[node name="Икосфера_004" type="MeshInstance3D" parent="Map/trees/oak_003" unique_id=2077589176]
+transform = Transform3D(4.7733145, 0, 0, 0, 4.7733145, 0, 0, 0, 13.001474, 3.63712e-17, 0.00025714876, 0.16380133)
+mesh = ExtResource("42_6jp1x")
+
+[node name="oak_007" type="MeshInstance3D" parent="Map/trees" unique_id=1636741518]
+transform = Transform3D(42.84829, 0, 0, 0, -5.107914e-06, 42.848286, 0, -42.848286, -5.107914e-06, -6.975271, 0, -3.413042)
+mesh = ExtResource("41_055ta")
+
+[node name="Икосфера_004" type="MeshInstance3D" parent="Map/trees/oak_007" unique_id=1868983063]
+transform = Transform3D(4.7733145, 0, 0, 0, 4.7733145, 0, 0, 0, 13.001474, 3.63712e-17, 0.00025714876, 0.16380133)
+mesh = ExtResource("42_6jp1x")
+
+[node name="oak_008" type="MeshInstance3D" parent="Map/trees" unique_id=1938416464]
+transform = Transform3D(42.84829, 0, 0, 0, -5.107914e-06, 42.848286, 0, -42.848286, -5.107914e-06, 13.961233, 0, 0.41113663)
+mesh = ExtResource("41_055ta")
+
+[node name="Икосфера_004" type="MeshInstance3D" parent="Map/trees/oak_008" unique_id=1071487796]
+transform = Transform3D(4.7733145, 0, 0, 0, 4.7733145, 0, 0, 0, 13.001474, 3.63712e-17, 0.00025714876, 0.16380133)
+mesh = ExtResource("42_6jp1x")
+
+[node name="Икосфера_006" type="MeshInstance3D" parent="Map/trees" unique_id=1202715232]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, 4.13494, 0.51582557, 6.2188396)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_007" type="MeshInstance3D" parent="Map/trees" unique_id=894429586]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, 2.3155043, -0.038241565, 4.8749733)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_021" type="MeshInstance3D" parent="Map/trees" unique_id=1741486203]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, 17.933668, -0.038241565, 3.2731113)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_022" type="MeshInstance3D" parent="Map/trees" unique_id=773484908]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, 24.697086, -0.038241565, 3.2731113)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_023" type="MeshInstance3D" parent="Map/trees" unique_id=1717200749]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, 18.868084, -0.038241565, -4.958681)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_024" type="MeshInstance3D" parent="Map/trees" unique_id=1143532588]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, 27.900814, -0.038241565, -8.651865)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_025" type="MeshInstance3D" parent="Map/trees" unique_id=1304960389]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, 19.624523, -0.038241565, -14.258383)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_026" type="MeshInstance3D" parent="Map/trees" unique_id=411077507]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, 32.19308, -0.038241565, -4.443613)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_027" type="MeshInstance3D" parent="Map/trees" unique_id=2028302467]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, -26.06007, -0.038241565, 10.17263)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_028" type="MeshInstance3D" parent="Map/trees" unique_id=1961519513]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, -18.504814, -0.038241565, 6.9245777)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_029" type="MeshInstance3D" parent="Map/trees" unique_id=1934241992]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, -28.037148, -0.038241565, -0.56007004)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_030" type="MeshInstance3D" parent="Map/trees" unique_id=2069476074]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, -17.375053, -0.038241565, -5.643976)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_031" type="MeshInstance3D" parent="Map/trees" unique_id=328115194]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, -26.977997, -0.038241565, -15.1057)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_016" type="MeshInstance3D" parent="Map/trees" unique_id=1857881005]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, -3.4646034, -0.038241565, -3.1368275)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_017" type="MeshInstance3D" parent="Map/trees" unique_id=1214885955]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, 5.3588963, -0.038241565, -8.216803)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_008" type="MeshInstance3D" parent="Map/trees" unique_id=831180776]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, -4.8293314, 0.36534625, 8.131931)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_009" type="MeshInstance3D" parent="Map/trees" unique_id=1388987303]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, -7.3658953, 0.51582557, 6.3384953)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_018" type="MeshInstance3D" parent="Map/trees" unique_id=1513571562]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, 1.822794, 0.51582557, -2.0892887)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_019" type="MeshInstance3D" parent="Map/trees" unique_id=959870804]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, 11.659229, 0.51582557, -4.9525967)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_032" type="MeshInstance3D" parent="Map/trees" unique_id=1802502451]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, 4.1889467, -0.05411023, -23.149817)
+mesh = SubResource("ArrayMesh_moj2y")
+
+[node name="Икосфера_033" type="MeshInstance3D" parent="Map/trees" unique_id=1033838631]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, 5.865426, -0.05411023, -4.8882236)
+mesh = SubResource("ArrayMesh_moj2y")
+
+[node name="Икосфера_034" type="MeshInstance3D" parent="Map/trees" unique_id=310287153]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, 24.127018, -0.05411023, -6.325201)
+mesh = SubResource("ArrayMesh_moj2y")
+
+[node name="Икосфера_035" type="MeshInstance3D" parent="Map/trees" unique_id=1893455432]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, -9.282727, -0.05411023, 0.02145195)
+mesh = SubResource("ArrayMesh_moj2y")
+
+[node name="Икосфера_036" type="MeshInstance3D" parent="Map/trees" unique_id=815909829]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, -21.257545, -0.05411023, -2.553133)
+mesh = SubResource("ArrayMesh_moj2y")
+
+[node name="Икосфера_037" type="MeshInstance3D" parent="Map/trees" unique_id=976866554]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, -16.467617, -0.05411023, -17.401907)
+mesh = SubResource("ArrayMesh_moj2y")
+
+[node name="Икосфера_038" type="MeshInstance3D" parent="Map/trees" unique_id=909114583]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, -3.810256, -0.05411023, 0.040164948)
+mesh = SubResource("ArrayMesh_moj2y")
+
+[node name="Икосфера_039" type="MeshInstance3D" parent="Map/trees" unique_id=1798809873]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, 16.481861, -0.05411023, 0.62872505)
+mesh = SubResource("ArrayMesh_moj2y")
+
+[node name="Икосфера_020" type="MeshInstance3D" parent="Map/trees" unique_id=22778444]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, -11.038597, 0.51582557, -8.649672)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_010" type="MeshInstance3D" parent="Map/trees" unique_id=1111683879]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, -4.3465915, -0.0040280223, 5.8919735)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_011" type="MeshInstance3D" parent="Map/trees" unique_id=1837562961]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, -1.6229725, 0.5158275, 2.8305435)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_012" type="MeshInstance3D" parent="Map/trees" unique_id=346411814]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, 8.791756, 0.5158275, 6.939001)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_013" type="MeshInstance3D" parent="Map/trees" unique_id=408332444]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, 17.98003, 0.5158275, -0.44836235)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_014" type="MeshInstance3D" parent="Map/trees" unique_id=100524074]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, 12.159612, 0.5158275, 2.079504)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера_015" type="MeshInstance3D" parent="Map/trees" unique_id=120370568]
+transform = Transform3D(96.15, 0, 0, 0, -4.20285e-06, 96.15, 0, -96.15, -4.20285e-06, -12.2063055, 0.5158275, -1.4034424)
+mesh = ExtResource("43_dslam")
+
+[node name="Икосфера2" type="MeshInstance3D" parent="Map/trees" unique_id=912508074]
+transform = Transform3D(300, 0, 0, 0, -1.3113417e-05, 300, 0, -300, -1.3113417e-05, 0.13576722, -0.0003604889, -25.761126)
+mesh = SubResource("ArrayMesh_al2sc")
+
+[node name="Икосфера3" type="MeshInstance3D" parent="Map/trees" unique_id=956092566]
+transform = Transform3D(300, 0, 0, 0, -1.3113417e-05, 300, 0, -300, -1.3113417e-05, 9.994791, -0.0003604889, -29.095098)
+mesh = SubResource("ArrayMesh_al2sc")
+
+[node name="Икосфера4" type="MeshInstance3D" parent="Map/trees" unique_id=1252234999]
+transform = Transform3D(300, 0, 0, 0, -1.3113417e-05, 300, 0, -300, -1.3113417e-05, 14.471846, -0.0003604889, -28.142534)
+mesh = SubResource("ArrayMesh_al2sc")
+
+[node name="Икосфера5" type="MeshInstance3D" parent="Map/trees" unique_id=225927429]
+transform = Transform3D(300, 0, 0, 0, -1.3113417e-05, 300, 0, -300, -1.3113417e-05, 25.33107, -0.0003604889, -25.332472)
+mesh = SubResource("ArrayMesh_al2sc")
+
+[node name="Икосфера6" type="MeshInstance3D" parent="Map/trees" unique_id=1727319903]
+transform = Transform3D(300, 0, 0, 0, -1.3113417e-05, 300, 0, -300, -1.3113417e-05, 34.80907, -0.0003604889, -23.04632)
+mesh = SubResource("ArrayMesh_al2sc")
+
+[node name="Икосфера7" type="MeshInstance3D" parent="Map/trees" unique_id=1355583615]
+transform = Transform3D(300, 0, 0, 0, -1.3113417e-05, 300, 0, -300, -1.3113417e-05, -8.498227, -0.0003604889, -25.162558)
+mesh = SubResource("ArrayMesh_al2sc")
+
+[node name="Икосфера8" type="MeshInstance3D" parent="Map/trees" unique_id=619073054]
+transform = Transform3D(300, 0, 0, 0, -1.3113417e-05, 300, 0, -300, -1.3113417e-05, -17.718983, -0.0003604889, -22.97074)
+mesh = SubResource("ArrayMesh_al2sc")
+
+[node name="Икосфера9" type="MeshInstance3D" parent="Map/trees" unique_id=1966902320]
+transform = Transform3D(300, 0, 0, 0, -1.3113417e-05, 300, 0, -300, -1.3113417e-05, -23.16074, -0.0003604889, -19.342901)
+mesh = SubResource("ArrayMesh_al2sc")
+
+[node name="Икосфера10" type="MeshInstance3D" parent="Map/trees" unique_id=1363081319]
+transform = Transform3D(300, 0, 0, 0, -1.3113417e-05, 300, 0, -300, -1.3113417e-05, -28.753654, -0.0003604889, -19.796381)
+mesh = SubResource("ArrayMesh_al2sc")
+
+[node name="Икосфера11" type="MeshInstance3D" parent="Map/trees" unique_id=674803178]
+transform = Transform3D(300, 0, 0, 0, -1.3113417e-05, 300, 0, -300, -1.3113417e-05, -22.707256, -0.0003604889, -23.42422)
+mesh = SubResource("ArrayMesh_al2sc")
+
+[node name="Икосфера12" type="MeshInstance3D" parent="Map/trees" unique_id=613679081]
+transform = Transform3D(300, 0, 0, 0, -1.3113417e-05, 300, 0, -300, -1.3113417e-05, -13.108612, -0.0003604889, -25.3893)
+mesh = SubResource("ArrayMesh_al2sc")
+
+[node name="Икосфера13" type="MeshInstance3D" parent="Map/trees" unique_id=1733591894]
+transform = Transform3D(300, 0, 0, 0, -1.3113417e-05, 300, 0, -300, -1.3113417e-05, -4.190174, -0.0003604889, -29.243876)
+mesh = SubResource("ArrayMesh_al2sc")
+
+[node name="Икосфера14" type="MeshInstance3D" parent="Map/trees" unique_id=1830744572]
+transform = Transform3D(300, 0, 0, 0, -1.3113417e-05, 300, 0, -300, -1.3113417e-05, 3.745716, -0.0003604889, -31.662436)
+mesh = SubResource("ArrayMesh_al2sc")
+
+[node name="Икосфера15" type="MeshInstance3D" parent="Map/trees" unique_id=781055979]
+transform = Transform3D(300, 0, 0, 0, -1.3113417e-05, 300, 0, -300, -1.3113417e-05, 20.146553, -0.0003604889, -31.662436)
+mesh = SubResource("ArrayMesh_al2sc")
+
+[node name="Икосфера16" type="MeshInstance3D" parent="Map/trees" unique_id=1967899761]
+transform = Transform3D(300, 0, 0, 0, -1.3113417e-05, 300, 0, -300, -1.3113417e-05, 31.634712, -0.0003604889, -30.075258)
+mesh = SubResource("ArrayMesh_al2sc")
 
 [node name="Light" type="Node3D" parent="." unique_id=1661165494]
 
