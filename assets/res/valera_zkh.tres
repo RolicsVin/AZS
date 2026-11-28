@@ -38,7 +38,7 @@ metadata/_custom_type_script = "uid://cqdq3s3etltn0"
 [sub_resource type="Resource" id="Resource_vnd7u"]
 script = ExtResource("3_opt36")
 name = "agro"
-replicas = Array[String](["Работник ЖКХ: Ой, да начинается! Ты мне ещё про трудовую дисциплину расскажи. Я двадцать лет на этих трубах горбачусь! Думаешь, легко?", "Работник ЖКХ: Ладно, понял. Не буду мешать. Пойду страдать дальше.", "Скотина..."])
+replicas = Array[String](["Работник ЖКХ: Ой, да начинается! Ты мне ещё про трудовую дисциплину расскажи. Я двадцать лет на этих трубах горбачусь! Думаешь, легко?", "Работник ЖКХ: Ладно, понял. Не буду мешать. Пойду страдать дальше."])
 metadata/_custom_type_script = "uid://cqdq3s3etltn0"
 
 [sub_resource type="Resource" id="Resource_fccuv"]
