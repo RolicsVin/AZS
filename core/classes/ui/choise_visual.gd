@@ -120,19 +120,32 @@ func _process(_delta: float) -> void:
 		return
 
 	var mouse_position := get_viewport().get_mouse_position()
-	var center := get_viewport_rect().size * 0.5
-	var direction := mouse_position - center
-
-	if direction.length_squared() < 1.0:
-		return
 
 	if chooser != null:
 		chooser.rotation = (mouse_position - chooser.get_global_transform_with_canvas().origin).angle()
 
-	# Нулевой сектор направлен вправо; остальные равномерно распределены по окружности.
+	# Берём центр и параметры именно того контейнера, в котором расположены варианты.
+	var center := _container.get_global_rect().get_center()
+	var direction := get_global_mouse_position() - center
+
+	# Небольшая мёртвая зона в центре предотвращает случайное переключение.
+	if direction.length_squared() < 144.0:
+		return
+
+	var start_angle_degrees := 0.0
+	var rotation_offset_degrees := 0.0
+	var direction_sign := 1.0
+
+	if _container is CircularContainer:
+		start_angle_degrees = _container.start_angle
+		rotation_offset_degrees = _container.rotation_offset
+		direction_sign = 1.0 if _container.clockwise else -1.0
+
+	# Сектор первого варианта совпадает с его реальным положением в CircularContainer.
 	var sector_size := TAU / float(_labels.size())
-	var angle := fposmod(direction.angle(), TAU)
-	var selected_index := int(floor((angle + sector_size * 0.5) / sector_size)) % _labels.size()
+	var start_angle := deg_to_rad(start_angle_degrees + rotation_offset_degrees)
+	var relative_angle := fposmod((direction.angle() - start_angle) * direction_sign, TAU)
+	var selected_index := int(floor((relative_angle + sector_size * 0.5) / sector_size)) % _labels.size()
 	set_selected(selected_index)
 
 
