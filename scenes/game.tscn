@@ -188,11 +188,44 @@ metadata/_custom_type_script = "uid://8nrd34x813vr"
 [sub_resource type="Resource" id="Resource_fsry6"]
 script = ExtResource("4_kvpfn")
 name = "start"
-replicas = Array[String](["Привет"])
+replicas = Array[String](["", ""])
 metadata/_custom_type_script = "uid://cqdq3s3etltn0"
 
 [sub_resource type="Resource" id="Resource_8tghg"]
 script = ExtResource("3_p57ef")
+resume = "Немного обо мне
+
+Здравствуйте! Простите, что тороплюсь,
+у меня сегодня просто ужас сколько дел!
+Меня зовут... Впрочем, неважно, вы меня
+наверняка уже видели. Я тут местный
+почтальон, работаю на районе уже много лет.
+
+Знаете, через мои руки проходит столько писем,
+что я, наверное, знаю о местных жителях больше,
+чем они сами о себе. Конечно, чужие письма я не
+читаю! Ну... почти никогда.
+
+Работа у меня, сами понимаете, ответственная.
+Люди ждут посылки, квитанции, важные документы.
+А без бензина далеко не уедешь. Начальство, конечно,
+обещало разобраться с финансированием, но пока что
+всё приходится решать самостоятельно.
+
+Ой, да что это я! Не буду вас задерживать. Если вдруг
+понадобится что-нибудь передать — обращайтесь.
+Я тут практически всех знаю!
+
+И да, простите за беспокойство!"
+social_networks = Array[String](["Почтальон
+
+
+
+12 дней назад · Публичная запись
+
+Сегодня опять перепутал два письма. Хорошо, что вовремя заметил! Одно было для врача, другое для нашего сантехника. Хотя, если честно, доктору, наверное, даже полезнее было бы получить квитанцию за воду.
+
+Простите, если кто-то сегодня получил письмо чуть позже обычного! Завтра всё наверстаю!", ""])
 start_dialog = "start"
 dialogs = Array[ExtResource("4_kvpfn")]([SubResource("Resource_fsry6")])
 metadata/_custom_type_script = "uid://tic1p5mu7nxj"
@@ -908,7 +941,7 @@ roughness = 0.67
 material = SubResource("StandardMaterial3D_fqxyq")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_w1h7m"]
-size = Vector3(0.29003906, 0.055664063, 0.24609375)
+size = Vector3(0.4416504, 0.055664063, 0.24609375)
 
 [sub_resource type="BoxMesh" id="BoxMesh_oq1mk"]
 size = Vector3(0.3828125, 0.10449219, 0.36523438)
@@ -3416,7 +3449,6 @@ mesh = ExtResource("39_3x28f")
 [node name="Label3D" type="Label3D" parent="AZSModel" unique_id=1963109522]
 transform = Transform3D(-0.72537446, 0, -0.6883545, 0, 1, 0, 0.6883545, 0, -0.72537446, 3.5564072, 2.9454715, -21.78095)
 pixel_size = 0.0013
-text = "Почитать об этом человеке"
 font = ExtResource("47_8qswn")
 font_size = 40
 
@@ -3463,7 +3495,7 @@ mesh = SubResource("BoxMesh_oq1mk")
 surface_material_override/0 = SubResource("StandardMaterial3D_pr1ej")
 
 [node name="SocialNetworks" type="Area3D" parent="Buttons" unique_id=1920646718]
-transform = Transform3D(0.74322265, -0.666, -0.06374991, 0, -0.09528509, 0.99545, -0.6690442, -0.73984104, -0.07081808, -0.77374846, 0.7090092, -2.2432544)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.12147084, 0.48607916, -2.1953263)
 script = ExtResource("4_u5sy4")
 metadata/_custom_type_script = "uid://bgmdgnweoav8o"
 
@@ -3477,11 +3509,33 @@ script = ExtResource("3_iywne")
 
 [node name="Label3D" type="Label3D" parent="Resume" unique_id=246045015]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10980798, -0.0039560795, 0.051884502)
-pixel_size = 0.0004
-text = "Это резюме
-человека"
+pixel_size = 0.0003
+text = "Немного обо мне
+
+Здравствуйте! Простите, что тороплюсь,
+у меня сегодня просто ужас сколько дел!
+Меня зовут... Впрочем, неважно, вы меня
+наверняка уже видели. Я тут местный
+почтальон, работаю на районе уже много лет.
+
+Знаете, через мои руки проходит столько писем,
+что я, наверное, знаю о местных жителях больше,
+чем они сами о себе. Конечно, чужие письма я не
+читаю! Ну... почти никогда.
+
+Работа у меня, сами понимаете, ответственная.
+Люди ждут посылки, квитанции, важные документы.
+А без бензина далеко не уедешь. Начальство, конечно,
+обещало разобраться с финансированием, но пока что
+всё приходится решать самостоятельно.
+
+Ой, да что это я! Не буду вас задерживать. Если вдруг
+понадобится что-нибудь передать — обращайтесь.
+Я тут практически всех знаю!
+
+И да, простите за беспокойство!"
 font = ExtResource("47_8qswn")
-font_size = 40
+font_size = 34
 outline_size = 5
 
 [node name="Tablet" type="Node3D" parent="Resume" unique_id=1536485769]
@@ -4273,7 +4327,7 @@ position_point = NodePath("../CameraHoldPoints/HoldPoint2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03702569, 1.0806606, -1.4133594)
 
 [node name="HoldPoint2" type="Node3D" parent="CameraHoldPoints" unique_id=1686289279]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.03702569, 0.99140334, -2.2254038)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.11424273, 0.99140334, -2.0433693)
 
 [node name="UI" type="Control" parent="." unique_id=197028051]
 layout_mode = 3
