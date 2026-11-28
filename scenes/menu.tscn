@@ -597,6 +597,10 @@ visible = false
 light_color = Color(0.9077261, 0.72885305, 0.55710304, 1)
 shadow_enabled = true
 
+[node name="SpotLight3D2" type="SpotLight3D" parent="Light" unique_id=214366655]
+transform = Transform3D(0.7071068, 0.61237246, 0.35355344, 0, -0.5000001, 0.8660254, 0.7071068, -0.61237246, -0.35355344, 1.030425, 0.76670915, -2.3468277)
+shadow_enabled = true
+
 [connection signal="pressed" from="Buttons/Play" to="Buttons" method="play"]
 [connection signal="pressed" from="Buttons/Play2" to="Buttons" method="settings"]
 [connection signal="pressed" from="Buttons/Play3" to="Buttons" method="quit"]

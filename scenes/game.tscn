@@ -29,20 +29,20 @@
 [ext_resource type="ArrayMesh" uid="uid://do4a8t47n6mit" path="res://assets/models/characters/sergey_borisych/base_mesh.res" id="15_ms3bu"]
 [ext_resource type="ArrayMesh" uid="uid://d33b6c5bkj8rn" path="res://assets/models/characters/sergey_borisych/base_mesh_001.res" id="16_7ixpq"]
 [ext_resource type="ArrayMesh" uid="uid://p2kmc5w4u8hc" path="res://assets/models/azs/Cube_097.res" id="16_pr1ej"]
-[ext_resource type="ArrayMesh" uid="uid://c2jnpjogu65uv" path="res://assets/models/characters/tetya_glasha/Плоскость.res" id="17_3x28f"]
+[ext_resource type="ArrayMesh" uid="uid://500sfsind4fq" path="res://assets/models/characters/tetya_glasha/Плоскость.res" id="17_3x28f"]
 [ext_resource type="ArrayMesh" uid="uid://cdufkd8djpj2a" path="res://assets/models/azs/Cube_093.res" id="17_05nbr"]
 [ext_resource type="ArrayMesh" uid="uid://xpw4arqfmhe6" path="res://assets/models/cars/bmw-m3/Cube_001.res" id="17_yd4ix"]
 [ext_resource type="ArrayMesh" uid="uid://dcnf3j5oxvxsk" path="res://assets/models/azs/Cube_095.res" id="18_0sl42"]
 [ext_resource type="ArrayMesh" uid="uid://bimsqmju8dpin" path="res://assets/models/cars/bmw-m3/Cylinder_002.res" id="18_66xif"]
-[ext_resource type="ArrayMesh" uid="uid://cnys73wastk86" path="res://assets/models/characters/tetya_glasha/Плоскость_002.res" id="18_l6q63"]
+[ext_resource type="ArrayMesh" uid="uid://cyt82gwuoxc7g" path="res://assets/models/characters/tetya_glasha/Плоскость_002.res" id="18_l6q63"]
 [ext_resource type="ArrayMesh" uid="uid://cuf581bqfntwe" path="res://assets/models/cars/bmw-m3/Cylinder_003.res" id="19_bnuda"]
-[ext_resource type="ArrayMesh" uid="uid://dhaiie84e80sb" path="res://assets/models/characters/tetya_glasha/base_mesh.res" id="19_mmvbu"]
+[ext_resource type="ArrayMesh" uid="uid://b05yglsnkm601" path="res://assets/models/characters/tetya_glasha/base_mesh.res" id="19_mmvbu"]
 [ext_resource type="ArrayMesh" uid="uid://dmifkc37xodbq" path="res://assets/models/azs/Cube_098.res" id="19_oaba0"]
 [ext_resource type="ArrayMesh" uid="uid://oen774x1xxrg" path="res://assets/models/cars/bmw-m3/Circle_005.res" id="20_0rmfi"]
 [ext_resource type="ArrayMesh" uid="uid://cdv8jorw3qnqs" path="res://assets/models/azs/Cube_105.res" id="20_458eo"]
-[ext_resource type="ArrayMesh" uid="uid://2rlb7cspnfm4" path="res://assets/models/characters/tetya_glasha/base_mesh_002.res" id="20_weeiq"]
+[ext_resource type="ArrayMesh" uid="uid://d2jcbrhfocsqx" path="res://assets/models/characters/tetya_glasha/base_mesh_002.res" id="20_weeiq"]
 [ext_resource type="ArrayMesh" uid="uid://yieatx58bae" path="res://assets/models/azs/Cube_107.res" id="21_h3rex"]
-[ext_resource type="ArrayMesh" uid="uid://brv54k62qqlro" path="res://assets/models/characters/tetya_glasha/base_mesh_001.res" id="21_uxocx"]
+[ext_resource type="ArrayMesh" uid="uid://cj08gfkfsj5bm" path="res://assets/models/characters/tetya_glasha/base_mesh_001.res" id="21_uxocx"]
 [ext_resource type="ArrayMesh" uid="uid://b3ew6x7fy6fr0" path="res://assets/models/cars/bmw-m3/Circle_011.res" id="21_xbak0"]
 [ext_resource type="ArrayMesh" uid="uid://s6n78tl1hil1" path="res://assets/models/cars/bmw-m3/Circle_007.res" id="22_3x28f"]
 [ext_resource type="ArrayMesh" uid="uid://bsrp0ik340yjk" path="res://assets/models/azs/Cube_108.res" id="22_fedci"]
@@ -78,16 +78,16 @@
 [ext_resource type="ArrayMesh" uid="uid://dy5t6o4ol0qy6" path="res://assets/models/azs/Cube_099.res" id="39_3x28f"]
 [ext_resource type="ArrayMesh" uid="uid://cxmr7oi5aqk14" path="res://assets/models/characters/pochtalion/base_mesh_001.res" id="39_vgxg3"]
 [ext_resource type="ArrayMesh" uid="uid://cxqax1cm31fet" path="res://assets/models/cars/lada-vesta/Cube_001.res" id="41_4nbsr"]
-[ext_resource type="ArrayMesh" uid="uid://1wm74xtihlpw" path="res://assets/models/characters/valera_zkh/Плоскость.res" id="41_84hbc"]
-[ext_resource type="ArrayMesh" uid="uid://cjbu275kh0sse" path="res://assets/models/characters/valera_zkh/Плоскость_002.res" id="42_15b3c"]
+[ext_resource type="ArrayMesh" uid="uid://6oh3fg1cv6kn" path="res://assets/models/characters/valera_zkh/Плоскость.res" id="41_84hbc"]
+[ext_resource type="ArrayMesh" uid="uid://dcd4wdxfxenhv" path="res://assets/models/characters/valera_zkh/Плоскость_002.res" id="42_15b3c"]
 [ext_resource type="ArrayMesh" uid="uid://bv2gxhr3ipds0" path="res://assets/models/cars/lada-vesta/Cylinder_006.res" id="42_fkywm"]
 [ext_resource type="ArrayMesh" uid="uid://bllk6l0kyvwju" path="res://assets/models/cars/lada-vesta/Cylinder.res" id="43_dku7i"]
-[ext_resource type="ArrayMesh" uid="uid://bjh07qdc7rqhy" path="res://assets/models/characters/valera_zkh/Цилиндр.res" id="43_veukt"]
+[ext_resource type="ArrayMesh" uid="uid://5sv0m4tib273" path="res://assets/models/characters/valera_zkh/Цилиндр.res" id="43_veukt"]
 [ext_resource type="Script" uid="uid://mjs7w2yxouse" path="res://scenes/ui_2.gd" id="44_0sl42"]
-[ext_resource type="ArrayMesh" uid="uid://c2mmtchv8a3xr" path="res://assets/models/characters/valera_zkh/base_mesh.res" id="44_nbjts"]
+[ext_resource type="ArrayMesh" uid="uid://dtjdkbt7b6au4" path="res://assets/models/characters/valera_zkh/base_mesh.res" id="44_nbjts"]
 [ext_resource type="ArrayMesh" uid="uid://b3ksm6fovtkn7" path="res://assets/models/cars/lada-vesta/Cylinder_005.res" id="44_veaf0"]
 [ext_resource type="ArrayMesh" uid="uid://b427djqba4mv4" path="res://assets/models/cars/lada-vesta/Cylinder_004.res" id="45_flw08"]
-[ext_resource type="ArrayMesh" uid="uid://cbraosqvtspat" path="res://assets/models/characters/valera_zkh/base_mesh_001.res" id="45_i1hsc"]
+[ext_resource type="ArrayMesh" uid="uid://dxwk1uhv8u6wh" path="res://assets/models/characters/valera_zkh/base_mesh_001.res" id="45_i1hsc"]
 [ext_resource type="Script" uid="uid://b651cb7y0xadp" path="res://scenes/pause.gd" id="46_fedci"]
 [ext_resource type="FontFile" uid="uid://cmpsdumo2fb2i" path="res://assets/fonts/FredokaOneCyrillic-Regular.ttf" id="47_8qswn"]
 [ext_resource type="Shader" uid="uid://c6ofcilc2yv4p" path="res://assets/shaders/new_shader.gdshader" id="51_i4re6"]
@@ -231,15 +231,7 @@ social_networks = Array[String](["Почтальон
 
 Сегодня опять перепутал два письма. Хорошо, что вовремя заметил! Одно было для врача, другое для нашего сантехника. Хотя, если честно, доктору, наверное, даже полезнее было бы получить квитанцию за воду.
 
-Простите, если кто-то сегодня получил письмо чуть позже обычного! Завтра всё наверстаю!", "Почтальон
-
-5 дней назад · Публичная запись
-
-Встретил сегодня нашего работника ЖКХ. Опять жаловался на начальника. Говорит, что собирается увольняться уже третий год. Ну, дай бог ему здоровья!
-
-Кстати, видел его недавно с доктором. О чём-то очень оживлённо беседовали. Наверное, опять по работе. Хотя доктор был в спортивных штанах... Странно.
-
-Ладно, побежал! Всем хорошего дня!"])
+Простите, если кто-то сегодня получил письмо чуть позже обычного! Завтра всё наверстаю!", ""])
 start_dialog = "start"
 dialogs = Array[ExtResource("4_kvpfn")]([SubResource("Resource_fsry6")])
 choises = Array[ExtResource("3_vtaks")]([SubResource("Resource_65ua2")])
@@ -950,7 +942,7 @@ material = SubResource("StandardMaterial3D_m4url")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fqxyq"]
 albedo_color = Color(0.8067549, 0.64078087, 0, 1)
 metallic = 1.0
-roughness = 0.67
+roughness = 0.37
 
 [sub_resource type="BoxMesh" id="BoxMesh_hf7dp"]
 material = SubResource("StandardMaterial3D_fqxyq")
@@ -1658,6 +1650,10 @@ shadow_bias = 0.02
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1.7640347, -2.2866378)
 visible = false
 light_color = Color(0.9077261, 0.72885305, 0.55710304, 1)
+shadow_enabled = true
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="Light" unique_id=283854786]
+transform = Transform3D(0.7071068, 0.61237246, 0.35355344, 0, -0.5000001, 0.8660254, 0.7071068, -0.61237246, -0.35355344, 1.030425, 0.76670915, -2.3468277)
 shadow_enabled = true
 
 [node name="Work" type="Node3D" parent="." unique_id=622417747]
