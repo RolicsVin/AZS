@@ -1668,6 +1668,8 @@ dialog = NodePath("UI/Dialog")
 back_button = NodePath("UI/Control/Panel/BackButton")
 anim = NodePath("AnimationPlayer")
 transition_overlay = NodePath("TransitionLayer/TransitionOverlay")
+money_ending_threshold = 20
+respect_ending_threshold = 20
 
 [node name="Light" type="Node3D" parent="." unique_id=653589676]
 
