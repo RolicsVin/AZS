@@ -4486,6 +4486,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_pr1ej")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="choise_visual" type="Control" parent="UI/Dialog" unique_id=456860733]
 anchors_preset = 0
