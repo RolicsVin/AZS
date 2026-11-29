@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://uh54ypokhle3"]
 
-[node name="EndingRespect" type="Control"]
+[node name="EndingRespect" type="Control" unique_id=902172283]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -8,7 +8,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1397113542]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,7 +17,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.035, 0.04, 0.05, 1)
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=681055265]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,17 +25,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=162096414]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Title" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1982665861]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Уважение жителей"
 horizontal_alignment = 1
 
-[node name="Description" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="Description" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1834209430]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Вы заслужили доверие и уважение людей, даже если не достигли финансовой цели."
