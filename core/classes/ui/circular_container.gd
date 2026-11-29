@@ -1,10 +1,9 @@
-## Размещает свои дочерние узлы по кругу.
-@tool
-class_name CircularContainer extends Container
+extends Container
+class_name CircularContainer
 
-## Радиус окружности.
-@export_range(0.0, 2000.0, 1.0, "or_greater")
-var radius: float = 100.0:
+## Радиус расположения подписей.
+@export_range(0.0, 1000.0, 1.0)
+var radius: float = 150.0:
 	set(value):
 		radius = value
 		queue_sort()
@@ -23,16 +22,15 @@ var start_angle: float = -90.0:
 		start_angle = value
 		queue_sort()
 
-## Дополнительное вращение всей окружности.
+## Смещение всех подписей по окружности.
 @export_range(-360.0, 360.0, 1.0)
 var rotation_offset: float = 0.0:
 	set(value):
 		rotation_offset = value
 		queue_sort()
 
-## Распределять элементы по часовой стрелке.
-@export
-var clockwise: bool = true:
+## Направление расположения вариантов.
+@export var clockwise: bool = true:
 	set(value):
 		clockwise = value
 		queue_sort()
@@ -40,39 +38,41 @@ var clockwise: bool = true:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_SORT_CHILDREN:
-		_arrange_children()
+		_sort_children()
 
 
-func _arrange_children() -> void:
+func _sort_children() -> void:
 	var children: Array[Control] = []
 
 	for child in get_children():
-		if child is Control and not child.top_level:
+		if child is Control and not child.is_set_as_top_level():
 			children.append(child)
 
 	var count := children.size()
+
 	if count == 0:
 		return
 
-	var center := size / 2.0
+	var center := size * 0.5
 	var direction := 1.0 if clockwise else -1.0
 
 	for i in range(count):
 		var child := children[i]
-		# Container должен учитывать реальный размер текста, а не размер
-		# Control до первого прохода сортировки.
+
+		# Учитываем реальный размер подписи.
 		child.size = child.get_combined_minimum_size()
 
 		var angle := deg_to_rad(
 			start_angle + rotation_offset +
 			direction * (360.0 / count) * i
 		)
+
 		var radial_direction := Vector2(cos(angle), sin(angle))
 		var anchor := center + radial_direction * radius
 
-		# Подпись целиком располагается снаружи окружности:
-		# справа от неё для правых секторов и слева для левых.
+		# Подпись располагается снаружи окружности.
 		var label_x := anchor.x + label_gap
+
 		if radial_direction.x < 0.0:
 			label_x = anchor.x - label_gap - child.size.x
 

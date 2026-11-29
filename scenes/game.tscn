@@ -130,32 +130,6 @@
 [ext_resource type="Resource" path="res://assets/events/donation.tres" id="donation_event"]
 [ext_resource type="Script" uid="uid://rfq1ncy2ix6k" path="res://core/classes/resources/work.gd" id="work_script"]
 
-[ext_resource type="ArrayMesh" uid="uid://1wm74xtihlpw" path="res://assets/models/characters/valera_zkh/Плоскость.res" id="merged_41_84hbc"]
-
-[ext_resource type="ArrayMesh" uid="uid://cjbu275kh0sse" path="res://assets/models/characters/valera_zkh/Плоскость_002.res" id="merged_42_15b3c"]
-
-[ext_resource type="ArrayMesh" uid="uid://bjh07qdc7rqhy" path="res://assets/models/characters/valera_zkh/Цилиндр.res" id="merged_43_veukt"]
-
-[ext_resource type="ArrayMesh" uid="uid://c2mmtchv8a3xr" path="res://assets/models/characters/valera_zkh/base_mesh.res" id="merged_44_nbjts"]
-
-[ext_resource type="ArrayMesh" uid="uid://cbraosqvtspat" path="res://assets/models/characters/valera_zkh/base_mesh_001.res" id="merged_45_i1hsc"]
-
-[ext_resource type="ArrayMesh" uid="uid://c2jnpjogu65uv" path="res://assets/models/characters/tetya_glasha/Плоскость.res" id="merged_17_3x28f"]
-
-[ext_resource type="ArrayMesh" uid="uid://cnys73wastk86" path="res://assets/models/characters/tetya_glasha/Плоскость_002.res" id="merged_18_l6q63"]
-
-[ext_resource type="ArrayMesh" uid="uid://dhaiie84e80sb" path="res://assets/models/characters/tetya_glasha/base_mesh.res" id="merged_19_mmvbu"]
-
-[ext_resource type="ArrayMesh" uid="uid://2rlb7cspnfm4" path="res://assets/models/characters/tetya_glasha/base_mesh_002.res" id="merged_20_weeiq"]
-
-[ext_resource type="ArrayMesh" uid="uid://brv54k62qqlro" path="res://assets/models/characters/tetya_glasha/base_mesh_001.res" id="merged_21_uxocx"]
-
-
-[ext_resource type="Resource" uid="uid://c7j8dpk7hg3j3" path="res://assets/res/petrovic(pochtalion).tres" id="5_g3qou"]
-
-[ext_resource type="Resource" uid="uid://c3akg18vklqt0" path="res://assets/res/valera_zkh.tres" id="21_mowrl"]
-
-
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uwrxv"]
 sky_top_color = Color(0.4296553, 0.6243575, 0.8699786, 1)
 sky_horizon_color = Color(0.5509047, 0.68050736, 0.85318047, 1)
@@ -1879,42 +1853,6 @@ bg_color = Color(0.61589974, 0.43518737, 0.19736207, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vgiqa"]
 bg_color = Color(0.75686276, 0.54509807, 0.27058825, 1)
 
-[sub_resource type="Resource" id="merged_Resource_0sl42"]
-script = ExtResource("3_pr1ej")
-event_text = "Слева есть планшет - нажав на него
-можно почитать недавнии посты
-этого человека."
-metadata/_custom_type_script = "uid://8nrd34x813vr"
-
-
-
-[sub_resource type="Resource" id="merged_Resource_vvi2r"]
-script = ExtResource("3_p57ef")
-metadata/_custom_type_script = "uid://tic1p5mu7nxj"
-
-
-[sub_resource type="Resource" id="Resource_rvhxa"]
-script = ExtResource("3_p57ef")
-start_dialog = "start"
-dialogs = Array[ExtResource("4_kvpfn")]([SubResource("Resource_rekj2")])
-choises = Array[ExtResource("3_vtaks")]([SubResource("merged_Resource_vgiqa")])
-metadata/_custom_type_script = "uid://tic1p5mu7nxj"
-
-
-[sub_resource type="Resource" id="Resource_rekj2"]
-script = ExtResource("4_kvpfn")
-name = "start"
-replicas = Array[String](["ПРивет"])
-metadata/_custom_type_script = "uid://cqdq3s3etltn0"
-
-
-[sub_resource type="Resource" id="merged_Resource_vgiqa"]
-script = ExtResource("3_vtaks")
-name = "name"
-metadata/_custom_type_script = "uid://xy3l37ktt48x"
-
-
-
 [node name="Game" type="Node3D" unique_id=383884584 node_paths=PackedStringArray("works", "ui", "resume", "web", "event_panel", "dialog", "back_button", "anim", "transition_overlay")]
 script = ExtResource("1_uwrxv")
 works = [NodePath("Work"), NodePath("Work2")]
@@ -1953,62 +1891,62 @@ shadow_enabled = true
 [node name="Work" type="Node3D" parent="." unique_id=622417747]
 script = ExtResource("work_script")
 anim_name = "day"
-sequence = [SubResource("Resource_8ool0"), SubResource("Resource_pr1ej"), SubResource("Resource_05nbr"), NodePath("Car3"), SubResource("Resource_oaba0"), SubResource("merged_Resource_0sl42"), NodePath("Car4"), SubResource("Resource_458eo"), NodePath("Car2")]
+sequence = [SubResource("Resource_8ool0"), SubResource("Resource_pr1ej"), SubResource("Resource_05nbr"), NodePath("Car"), SubResource("Resource_oaba0"), SubResource("Resource_0sl42"), NodePath("Car2"), SubResource("Resource_458eo"), NodePath("Car3")]
 metadata/_custom_type_script = "uid://rfq1ncy2ix6k"
 
-[node name="Car" type="Node3D" parent="Work2" unique_id=463594966 node_paths=PackedStringArray("anim")]
+[node name="Car" type="Node3D" parent="Work" unique_id=463594966 node_paths=PackedStringArray("anim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006052017, 0, -5.583511)
 visible = false
 script = ExtResource("3_lnu2h")
-character = ExtResource("21_mowrl")
+character = SubResource("Resource_8tghg")
 anim = NodePath("AnimationPlayer")
 metadata/_custom_type_script = "uid://gcg38oqbhffp"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Work2/Car" unique_id=816815593]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Work/Car" unique_id=816815593]
 libraries/ = SubResource("AnimationLibrary_iywne")
 autoplay = &"ready"
 
-[node name="Marker3D" type="Marker3D" parent="Work2/Car" unique_id=841914095]
+[node name="Marker3D" type="Marker3D" parent="Work/Car" unique_id=841914095]
 gizmo_extents = 3.66
 
-[node name="lada" type="Node3D" parent="Work2/Car" unique_id=2073763187]
+[node name="lada" type="Node3D" parent="Work/Car" unique_id=2073763187]
 transform = Transform3D(-3.7722927e-08, 0, 0.863, 0, 0.863, 0, -0.863, 0, -3.7722927e-08, 5.8075134e-08, 0, 1.3286042)
 
-[node name="2107" type="MeshInstance3D" parent="Work2/Car/lada" unique_id=943760024]
+[node name="2107" type="MeshInstance3D" parent="Work/Car/lada" unique_id=943760024]
 transform = Transform3D(100, 0, 0, 0, 100, 7.54979e-06, 0, -7.54979e-06, 100, 0, 0, 0)
 mesh = ExtResource("5_458eo")
 
-[node name="BL" type="Node3D" parent="Work2/Car/lada/2107" unique_id=440949452]
+[node name="BL" type="Node3D" parent="Work/Car/lada/2107" unique_id=440949452]
 transform = Transform3D(1, 0, 0, 0, -2.3841858e-07, 0.99999994, 0, -0.99999994, -2.3841858e-07, 0.007530498, 0.002910213, -0.010069553)
 
-[node name="BL" type="MeshInstance3D" parent="Work2/Car/lada/2107/BL" unique_id=1677861540]
+[node name="BL" type="MeshInstance3D" parent="Work/Car/lada/2107/BL" unique_id=1677861540]
 mesh = ExtResource("6_h3rex")
 
-[node name="BR" type="Node3D" parent="Work2/Car/lada/2107" unique_id=101355566]
+[node name="BR" type="Node3D" parent="Work/Car/lada/2107" unique_id=101355566]
 transform = Transform3D(1, 0, 0, 0, -2.3841858e-07, 0.99999994, 0, -0.99999994, -2.3841858e-07, -0.007530521, 0.002910213, -0.010069553)
 
-[node name="BR" type="MeshInstance3D" parent="Work2/Car/lada/2107/BR" unique_id=1191685227]
+[node name="BR" type="MeshInstance3D" parent="Work/Car/lada/2107/BR" unique_id=1191685227]
 mesh = ExtResource("7_fedci")
 
-[node name="FL" type="Node3D" parent="Work2/Car/lada/2107" unique_id=475269063]
+[node name="FL" type="Node3D" parent="Work/Car/lada/2107" unique_id=475269063]
 transform = Transform3D(1, 0, 0, 0, -2.3841858e-07, 0.99999994, 0, -0.99999994, -2.3841858e-07, 0.0074301753, 0.0029102105, 0.014135464)
 
-[node name="FL" type="MeshInstance3D" parent="Work2/Car/lada/2107/FL" unique_id=1713941409]
+[node name="FL" type="MeshInstance3D" parent="Work/Car/lada/2107/FL" unique_id=1713941409]
 mesh = ExtResource("8_8qswn")
 
-[node name="FR" type="Node3D" parent="Work2/Car/lada/2107" unique_id=279977543]
+[node name="FR" type="Node3D" parent="Work/Car/lada/2107" unique_id=279977543]
 transform = Transform3D(1, 0, 0, 0, -2.3841858e-07, 0.99999994, 0, -0.99999994, -2.3841858e-07, -0.0074301763, 0.0029102117, 0.014135464)
 
-[node name="FR" type="MeshInstance3D" parent="Work2/Car/lada/2107/FR" unique_id=848339194]
+[node name="FR" type="MeshInstance3D" parent="Work/Car/lada/2107/FR" unique_id=848339194]
 mesh = ExtResource("9_rm0al")
 
-[node name="base" type="Node3D" parent="Work2/Car" unique_id=955150473]
+[node name="base" type="Node3D" parent="Work/Car" unique_id=955150473]
 transform = Transform3D(-1.0796713e-08, 0, 0.247, 0, 0.247, 0, -0.247, 0, -1.0796713e-08, 0.24600032, 0, 1.0612502)
 
-[node name="Арматура" type="Node3D" parent="Work2/Car/base" unique_id=876912280]
+[node name="Арматура" type="Node3D" parent="Work/Car/base" unique_id=876912280]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0, 0)
 
-[node name="Skeleton3D" type="Skeleton3D" parent="Work2/Car/base/Арматура" unique_id=1279732966]
+[node name="Skeleton3D" type="Skeleton3D" parent="Work/Car/base/Арматура" unique_id=1279732966]
 bones/0/name = "roor"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, 0, 0, 0, -1.1920929e-07, -0.99999994, 0, 0.99999994, -1.1920929e-07, 0, 0, 0)
@@ -2192,52 +2130,52 @@ bones/25/position = Vector3(0, 0.007160178, 0)
 bones/25/rotation = Quaternion(0, 0, 0, 1)
 bones/25/scale = Vector3(1, 1, 1)
 
-[node name="Плоскость" type="BoneAttachment3D" parent="Work2/Car/base/Арматура/Skeleton3D" unique_id=260869443]
+[node name="Плоскость" type="BoneAttachment3D" parent="Work/Car/base/Арматура/Skeleton3D" unique_id=260869443]
 transform = Transform3D(0.9999998, -1.2434498e-14, -2.3841855e-07, -2.3662696e-07, -0.122361355, -0.9924854, -2.9173211e-08, 0.99248534, -0.12236132, 2.5733072e-11, 0.0016977914, 0.038259316)
 bone_name = "head"
 bone_idx = 4
 
-[node name="Плоскость" type="MeshInstance3D" parent="Work2/Car/base/Арматура/Skeleton3D/Плоскость" unique_id=1628591836]
+[node name="Плоскость" type="MeshInstance3D" parent="Work/Car/base/Арматура/Skeleton3D/Плоскость" unique_id=1628591836]
 transform = Transform3D(1.2182899, -2.3662707e-07, -2.3342539e-08, 1.731294e-14, -0.1223612, 0.79412425, -2.9046296e-07, -0.99248576, -0.09790568, 1.0209208e-09, 0.0041968743, 0.004301482)
 mesh = ExtResource("12_o8ni1")
 
-[node name="Плоскость_001" type="BoneAttachment3D" parent="Work2/Car/base/Арматура/Skeleton3D" unique_id=1294388027]
+[node name="Плоскость_001" type="BoneAttachment3D" parent="Work/Car/base/Арматура/Skeleton3D" unique_id=1294388027]
 transform = Transform3D(0.9999998, -1.2434498e-14, -2.3841855e-07, -2.3662696e-07, -0.122361355, -0.9924854, -2.9173211e-08, 0.99248534, -0.12236132, 2.5733072e-11, 0.0016977914, 0.038259316)
 bone_name = "head"
 bone_idx = 4
 
-[node name="Плоскость_001" type="MeshInstance3D" parent="Work2/Car/base/Арматура/Skeleton3D/Плоскость_001" unique_id=146326302]
+[node name="Плоскость_001" type="MeshInstance3D" parent="Work/Car/base/Арматура/Skeleton3D/Плоскость_001" unique_id=146326302]
 transform = Transform3D(0.09660495, -2.9812022e-10, 2.3662707e-07, -4.2901216e-16, 0.010142193, 0.1223612, -2.3032419e-08, -0.0012504068, 0.99248576, 1.1443864e-09, 0.0012419707, 0.0047999043)
 mesh = ExtResource("13_3hbvx")
 
-[node name="Куб" type="BoneAttachment3D" parent="Work2/Car/base/Арматура/Skeleton3D" unique_id=216596306]
+[node name="Куб" type="BoneAttachment3D" parent="Work/Car/base/Арматура/Skeleton3D" unique_id=216596306]
 transform = Transform3D(-0.40856194, 0.9092575, -0.07954707, -0.8874756, -0.41610527, -0.19809836, -0.21322244, -0.010339364, 0.9769488, -0.0071097226, -0.017242968, 0.032574274)
 bone_name = "arml.002"
 bone_idx = 9
 
-[node name="Куб" type="MeshInstance3D" parent="Work2/Car/base/Арматура/Skeleton3D/Куб" unique_id=1504298207]
+[node name="Куб" type="MeshInstance3D" parent="Work/Car/base/Арматура/Skeleton3D/Куб" unique_id=1504298207]
 transform = Transform3D(-0.23858814, 0.034390856, 0.3952243, -0.029562071, -0.24632245, 0.14186417, 0.065264896, 0.014149215, 1.5090749, -0.00029878734, 0.0026000345, -5.7109595e-05)
 visible = false
 mesh = ExtResource("14_q8j3a")
 
-[node name="base" type="MeshInstance3D" parent="Work2/Car/base/Арматура/Skeleton3D" unique_id=1353142576]
+[node name="base" type="MeshInstance3D" parent="Work/Car/base/Арматура/Skeleton3D" unique_id=1353142576]
 mesh = ExtResource("15_ms3bu")
 skin = SubResource("Skin_2dj55")
 skeleton = NodePath("..")
 
-[node name="base_001" type="MeshInstance3D" parent="Work2/Car/base/Арматура/Skeleton3D" unique_id=975141415]
+[node name="base_001" type="MeshInstance3D" parent="Work/Car/base/Арматура/Skeleton3D" unique_id=975141415]
 mesh = ExtResource("16_7ixpq")
 skin = SubResource("Skin_2dj55")
 skeleton = NodePath("..")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Work2/Car/base" unique_id=1043625739]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Work/Car/base" unique_id=1043625739]
 libraries/ = SubResource("AnimationLibrary_qxs4e")
 
 [node name="Car2" type="Node3D" parent="Work" unique_id=2064079001 node_paths=PackedStringArray("anim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006052017, 0, -5.583511)
 visible = false
 script = ExtResource("3_lnu2h")
-character = SubResource("merged_Resource_vvi2r")
+character = SubResource("Resource_eky20")
 anim = NodePath("AnimationPlayer")
 metadata/_custom_type_script = "uid://gcg38oqbhffp"
 
@@ -2445,7 +2383,7 @@ bone_idx = 4
 
 [node name="Плоскость" type="MeshInstance3D" parent="Work/Car2/base/Арматура/Skeleton3D/Плоскость" unique_id=48897396]
 transform = Transform3D(1.2182899, -2.3662707e-07, -3.1518578e-08, 1.731294e-14, -0.1223612, 1.072277, -2.9046296e-07, -0.99248576, -0.13219847, 1.0209208e-09, 0.0041968743, 0.004301482)
-mesh = ExtResource("merged_17_3x28f")
+mesh = ExtResource("17_3x28f")
 
 [node name="Плоскость_001" type="BoneAttachment3D" parent="Work/Car2/base/Арматура/Skeleton3D" unique_id=2102966244]
 transform = Transform3D(0.9999998, -1.2434498e-14, -2.3841855e-07, -2.3662696e-07, -0.122361355, -0.9924854, -2.9173211e-08, 0.99248534, -0.12236132, 2.5733072e-11, 0.0016977914, 0.038259316)
@@ -2454,20 +2392,20 @@ bone_idx = 4
 
 [node name="Плоскость_001" type="MeshInstance3D" parent="Work/Car2/base/Арматура/Skeleton3D/Плоскость_001" unique_id=376411374]
 transform = Transform3D(0.09660495, -2.9812022e-10, 2.3662707e-07, -4.2901216e-16, 0.010142193, 0.1223612, -2.3032419e-08, -0.0012504068, 0.99248576, 1.2226752e-09, 0.0011966645, 0.0051282723)
-mesh = ExtResource("merged_18_l6q63")
+mesh = ExtResource("18_l6q63")
 
 [node name="base" type="MeshInstance3D" parent="Work/Car2/base/Арматура/Skeleton3D" unique_id=138410606]
-mesh = ExtResource("merged_19_mmvbu")
+mesh = ExtResource("19_mmvbu")
 skin = SubResource("Skin_sxqbi")
 skeleton = NodePath("..")
 
 [node name="base_001" type="MeshInstance3D" parent="Work/Car2/base/Арматура/Skeleton3D" unique_id=691760421]
-mesh = ExtResource("merged_20_weeiq")
+mesh = ExtResource("20_weeiq")
 skin = SubResource("Skin_sxqbi")
 skeleton = NodePath("..")
 
 [node name="base_002" type="MeshInstance3D" parent="Work/Car2/base/Арматура/Skeleton3D" unique_id=1006974646]
-mesh = ExtResource("merged_21_uxocx")
+mesh = ExtResource("21_uxocx")
 skin = SubResource("Skin_ya8tf")
 skeleton = NodePath("..")
 
@@ -2507,8 +2445,9 @@ mesh = ExtResource("23_l6q63")
 
 [node name="Car3" type="Node3D" parent="Work" unique_id=1745959341 node_paths=PackedStringArray("anim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006052017, 0, -5.583511)
+visible = false
 script = ExtResource("3_lnu2h")
-character = ExtResource("5_g3qou")
+character = SubResource("Resource_ghitk")
 anim = NodePath("AnimationPlayer")
 metadata/_custom_type_script = "uid://gcg38oqbhffp"
 
@@ -2787,32 +2726,31 @@ libraries/ = SubResource("AnimationLibrary_qxs4e")
 [node name="Work2" type="Node3D" parent="." unique_id=1595405582]
 script = ExtResource("work_script")
 anim_name = "evening"
-sequence = [SubResource("Resource_mmvbu"), NodePath("Car2"), NodePath("Car3"), ExtResource("donation_event"), NodePath("Car")]
+sequence = [SubResource("Resource_mmvbu"), NodePath("Car"), NodePath("Car2"), ExtResource("donation_event"), NodePath("Car3")]
 metadata/_custom_type_script = "uid://rfq1ncy2ix6k"
 
-[node name="Car4" type="Node3D" parent="Work" unique_id=337705866 node_paths=PackedStringArray("anim")]
+[node name="Car" type="Node3D" parent="Work2" unique_id=337705866 node_paths=PackedStringArray("anim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006052017, 0, -5.583511)
 visible = false
 script = ExtResource("3_lnu2h")
-character = ExtResource("21_mowrl")
+character = SubResource("Resource_7kwaa")
 anim = NodePath("AnimationPlayer")
 metadata/_custom_type_script = "uid://gcg38oqbhffp"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Work/Car4" unique_id=415010152]
-root_node = NodePath("../../Car4")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Work2/Car" unique_id=415010152]
 libraries/ = SubResource("AnimationLibrary_iywne")
 autoplay = &"ready"
 
-[node name="Marker3D" type="Marker3D" parent="Work/Car4" unique_id=1239320395]
+[node name="Marker3D" type="Marker3D" parent="Work2/Car" unique_id=1239320395]
 gizmo_extents = 3.66
 
-[node name="base" type="Node3D" parent="Work/Car4" unique_id=1903527830]
+[node name="base" type="Node3D" parent="Work2/Car" unique_id=1903527830]
 transform = Transform3D(-9.266814e-09, 0, 0.212, 0, 0.212, 0, -0.212, 0, -9.266814e-09, 0.108457014, -0.011553679, 1.3695397)
 
-[node name="Арматура" type="Node3D" parent="Work/Car4/base" unique_id=1703670974]
+[node name="Арматура" type="Node3D" parent="Work2/Car/base" unique_id=1703670974]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0, 0)
 
-[node name="Skeleton3D" type="Skeleton3D" parent="Work/Car4/base/Арматура" unique_id=1012636854]
+[node name="Skeleton3D" type="Skeleton3D" parent="Work2/Car/base/Арматура" unique_id=1012636854]
 bones/0/name = "roor"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, 0, 0, 0, -1.1920929e-07, -0.99999994, 0, 0.99999994, -1.1920929e-07, 0, 0, 0)
@@ -2996,82 +2934,82 @@ bones/25/position = Vector3(0, 0.007160178, 0)
 bones/25/rotation = Quaternion(0, 0, 0, 1)
 bones/25/scale = Vector3(1, 1, 1)
 
-[node name="Плоскость" type="BoneAttachment3D" parent="Work/Car4/base/Арматура/Skeleton3D" unique_id=974584319]
+[node name="Плоскость" type="BoneAttachment3D" parent="Work2/Car/base/Арматура/Skeleton3D" unique_id=974584319]
 transform = Transform3D(0.9999998, -1.2434498e-14, -2.3841855e-07, -2.3662696e-07, -0.122361355, -0.9924854, -2.9173211e-08, 0.99248534, -0.12236132, 2.5733072e-11, 0.0016977914, 0.038259316)
 bone_name = "head"
 bone_idx = 4
 
-[node name="Плоскость" type="MeshInstance3D" parent="Work/Car4/base/Арматура/Skeleton3D/Плоскость" unique_id=1768598839]
+[node name="Плоскость" type="MeshInstance3D" parent="Work2/Car/base/Арматура/Skeleton3D/Плоскость" unique_id=1768598839]
 transform = Transform3D(1, -2.3662705e-07, -2.9173187e-08, 0, -0.1223612, 0.9924859, -2.3841858e-07, -0.99248576, -0.12236121, 9.2421426e-10, 0.004146867, 0.0038958658)
-mesh = ExtResource("merged_41_84hbc")
+mesh = ExtResource("41_84hbc")
 
-[node name="Плоскость_001" type="BoneAttachment3D" parent="Work/Car4/base/Арматура/Skeleton3D" unique_id=780111313]
+[node name="Плоскость_001" type="BoneAttachment3D" parent="Work2/Car/base/Арматура/Skeleton3D" unique_id=780111313]
 transform = Transform3D(0.9999998, -1.2434498e-14, -2.3841855e-07, -2.3662696e-07, -0.122361355, -0.9924854, -2.9173211e-08, 0.99248534, -0.12236132, 2.5733072e-11, 0.0016977914, 0.038259316)
 bone_name = "head"
 bone_idx = 4
 
-[node name="Плоскость_001" type="MeshInstance3D" parent="Work/Car4/base/Арматура/Skeleton3D/Плоскость_001" unique_id=2066405559]
+[node name="Плоскость_001" type="MeshInstance3D" parent="Work2/Car/base/Арматура/Skeleton3D/Плоскость_001" unique_id=2066405559]
 transform = Transform3D(0.09660495, -2.9812022e-10, 2.3662707e-07, -4.2901216e-16, 0.010142193, 0.1223612, -2.3032419e-08, -0.0012504068, 0.99248576, 1.1443864e-09, 0.0012419707, 0.0047999043)
-mesh = ExtResource("merged_42_15b3c")
+mesh = ExtResource("42_15b3c")
 
-[node name="Цилиндр" type="BoneAttachment3D" parent="Work/Car4/base/Арматура/Skeleton3D" unique_id=1471044858]
+[node name="Цилиндр" type="BoneAttachment3D" parent="Work2/Car/base/Арматура/Skeleton3D" unique_id=1471044858]
 transform = Transform3D(0.9999998, -1.2434498e-14, -2.3841855e-07, -2.3662696e-07, -0.122361355, -0.9924854, -2.9173211e-08, 0.99248534, -0.12236132, 2.5733072e-11, 0.0016977914, 0.038259316)
 bone_name = "head"
 bone_idx = 4
 
-[node name="Цилиндр" type="MeshInstance3D" parent="Work/Car4/base/Арматура/Skeleton3D/Цилиндр" unique_id=640797182]
+[node name="Цилиндр" type="MeshInstance3D" parent="Work2/Car/base/Арматура/Skeleton3D/Цилиндр" unique_id=640797182]
 transform = Transform3D(1.4127203, -3.342879e-07, -4.1213593e-08, 3.0113946e-14, -0.17286219, 1.4021052, -3.3681877e-07, -1.4021051, -0.1728622, 6.153212e-05, 0.0059213666, 0.0019215905)
-mesh = ExtResource("merged_43_veukt")
+mesh = ExtResource("43_veukt")
 
-[node name="base" type="MeshInstance3D" parent="Work/Car4/base/Арматура/Skeleton3D" unique_id=772394833]
-mesh = ExtResource("merged_44_nbjts")
+[node name="base" type="MeshInstance3D" parent="Work2/Car/base/Арматура/Skeleton3D" unique_id=772394833]
+mesh = ExtResource("44_nbjts")
 skin = SubResource("Skin_c5e4e")
 skeleton = NodePath("..")
 
-[node name="base_001" type="MeshInstance3D" parent="Work/Car4/base/Арматура/Skeleton3D" unique_id=1483553516]
-mesh = ExtResource("merged_45_i1hsc")
+[node name="base_001" type="MeshInstance3D" parent="Work2/Car/base/Арматура/Skeleton3D" unique_id=1483553516]
+mesh = ExtResource("45_i1hsc")
 skin = SubResource("Skin_c5e4e")
 skeleton = NodePath("..")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Work/Car4/base" unique_id=1649765718]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Work2/Car/base" unique_id=1649765718]
 libraries/ = SubResource("AnimationLibrary_qxs4e")
 
-[node name="lada_vesta" type="Node3D" parent="Work/Car4" unique_id=454063681]
+[node name="lada_vesta" type="Node3D" parent="Work2/Car" unique_id=454063681]
 transform = Transform3D(-2.9723743e-08, 0, 0.68, 0, 0.68, 0, -0.68, 0, -2.9723743e-08, 6.7597774e-08, 0, 1.5464568)
 
-[node name="Vesta" type="MeshInstance3D" parent="Work/Car4/lada_vesta" unique_id=492889219]
+[node name="Vesta" type="MeshInstance3D" parent="Work2/Car/lada_vesta" unique_id=492889219]
 transform = Transform3D(100, 0, 0, 0, 100, 7.54979e-06, 0, -7.54979e-06, 100, 0, -0.02387342, 4.440892e-18)
 mesh = ExtResource("41_4nbsr")
 
-[node name="BL" type="Node3D" parent="Work/Car4/lada_vesta/Vesta" unique_id=342705670]
+[node name="BL" type="Node3D" parent="Work2/Car/lada_vesta/Vesta" unique_id=342705670]
 transform = Transform3D(1, 0, 0, 0, -2.3841858e-07, 0.99999994, 0, -0.99999994, -2.3841858e-07, 0.008011242, 0.0032841815, -0.013203301)
 
-[node name="BL" type="MeshInstance3D" parent="Work/Car4/lada_vesta/Vesta/BL" unique_id=126660927]
+[node name="BL" type="MeshInstance3D" parent="Work2/Car/lada_vesta/Vesta/BL" unique_id=126660927]
 mesh = ExtResource("42_fkywm")
 
-[node name="BR" type="Node3D" parent="Work/Car4/lada_vesta/Vesta" unique_id=369828741]
+[node name="BR" type="Node3D" parent="Work2/Car/lada_vesta/Vesta" unique_id=369828741]
 transform = Transform3D(1, 0, 0, 0, -2.3841858e-07, 0.99999994, 0, -0.99999994, -2.3841858e-07, -0.008011285, 0.0032841815, -0.013203343)
 
-[node name="BR" type="MeshInstance3D" parent="Work/Car4/lada_vesta/Vesta/BR" unique_id=443232008]
+[node name="BR" type="MeshInstance3D" parent="Work2/Car/lada_vesta/Vesta/BR" unique_id=443232008]
 mesh = ExtResource("43_dku7i")
 
-[node name="FL" type="Node3D" parent="Work/Car4/lada_vesta/Vesta" unique_id=594029034]
+[node name="FL" type="Node3D" parent="Work2/Car/lada_vesta/Vesta" unique_id=594029034]
 transform = Transform3D(1, 0, 0, 0, -2.3841858e-07, 0.99999994, 0, -0.99999994, -2.3841858e-07, 0.00813271, 0.00328418, 0.013510679)
 
-[node name="FL" type="MeshInstance3D" parent="Work/Car4/lada_vesta/Vesta/FL" unique_id=270903384]
+[node name="FL" type="MeshInstance3D" parent="Work2/Car/lada_vesta/Vesta/FL" unique_id=270903384]
 mesh = ExtResource("44_veaf0")
 
-[node name="FR" type="Node3D" parent="Work/Car4/lada_vesta/Vesta" unique_id=1358896819]
+[node name="FR" type="Node3D" parent="Work2/Car/lada_vesta/Vesta" unique_id=1358896819]
 transform = Transform3D(1, 0, 0, 0, -2.3841858e-07, 0.99999994, 0, -0.99999994, -2.3841858e-07, -0.008132703, 0.00328418, 0.013510679)
 
-[node name="FR" type="MeshInstance3D" parent="Work/Car4/lada_vesta/Vesta/FR" unique_id=1045562488]
+[node name="FR" type="MeshInstance3D" parent="Work2/Car/lada_vesta/Vesta/FR" unique_id=1045562488]
 mesh = ExtResource("45_flw08")
 
 [node name="Car2" type="Node3D" parent="Work2" unique_id=2041986311 node_paths=PackedStringArray("anim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006052017, 0, -5.583511)
 visible = false
 script = ExtResource("3_lnu2h")
-character = SubResource("Resource_rvhxa")
+character = SubResource("Resource_eky20")
 anim = NodePath("AnimationPlayer")
 metadata/_custom_type_script = "uid://gcg38oqbhffp"
 
@@ -4737,7 +4675,6 @@ offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("11_kvpfn")
-radius = 150.0
 start_angle = 0.0
 metadata/_custom_type_script = "uid://ob2eebenxy77"
 
