@@ -1,0 +1,97 @@
+[gd_resource type="Resource" script_class="Character" format=3 uid="uid://c7j8dpk7hg3j3"]
+
+[ext_resource type="Script" uid="uid://8nrd34x813vr" path="res://core/classes/resources/event.gd" id="1_fh428"]
+[ext_resource type="Script" uid="uid://xy3l37ktt48x" path="res://core/classes/resources/choise.gd" id="2_0g6a6"]
+[ext_resource type="Script" uid="uid://cqdq3s3etltn0" path="res://core/classes/resources/linear_dialog.gd" id="3_elsil"]
+[ext_resource type="Script" uid="uid://tic1p5mu7nxj" path="res://core/classes/resources/character.gd" id="4_la2tf"]
+[ext_resource type="Script" uid="uid://cahwygdnwiud5" path="res://core/classes/resources/start_dialog_rule.gd" id="5_7jkxj"]
+
+[sub_resource type="Resource" id="Resource_65ua2"]
+script = ExtResource("2_0g6a6")
+name = "choise"
+choises = Dictionary[String, String]({
+"А почему я должен решать проблемы твоего начальства?": "pass",
+"Ладно, помогу. Люди не должны оставаться без писем": "good",
+"Мне плевать на твои письма. Ищи бензин в другом месте": "agro"
+})
+decision_flags = Dictionary[String, String]({
+"agro": "pochtalion_refused",
+"good": "pochtalion_helped"
+})
+metadata/_custom_type_script = "uid://xy3l37ktt48x"
+
+[sub_resource type="Resource" id="Resource_fsry6"]
+script = ExtResource("3_elsil")
+name = "start"
+replicas = Array[String](["Почтальон: Ой, здравствуйте! Здравствуйте! Извините, что без предупреждения! У меня тут небольшая проблема, буквально на пять минут!", "Игрок: Что случилось?", "Почтальон: Бензин закончился. Совсем. А у меня ещё полсумки писем, представляете? Люди ведь ждут! Там квитанции, документы, открытки... В общем, всё самое необходимое!", "Почтальон: Начальство, конечно, обещало выделить средства, но вы же понимаете... Бумаги, согласования, подписи. А письма сами себя не развезут.", "Почтальон поправляет фуражку.", "Почтальон: Не могли бы вы немного выручить? Я вам потом обязательно отплачу!"])
+next_choise = "choise"
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_mowrl"]
+script = ExtResource("3_elsil")
+name = "good"
+replicas = Array[String](["Почтальон: Правда?! Вот спасибо! Вы даже не представляете, как меня выручили!", "Почтальон начинает копаться в своей сумке.", "Почтальон: Так, что бы вам подарить... А! Вот! У меня тут давно лежит одна статуэтка. Совершенно новая! Ну... почти новая. Возьмите, пожалуйста, в знак благодарности!"])
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_g3qou"]
+script = ExtResource("3_elsil")
+name = "agro"
+replicas = Array[String](["Почтальон: Ой... Да я понимаю, понимаю! Не нужно так сердиться. Простите, что побеспокоил. Ну, буду пробовать дальше. Хотя, конечно, не знаю, как...", "Он виновато кивает и начинает собирать бумаги."])
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_vvi2r"]
+script = ExtResource("3_elsil")
+name = "pass"
+replicas = Array[String](["Почтальон: Да я и сам не знаю! Вы совершенно правы. Просто... Люди-то здесь ни при чём. Вот, например, бабушка Нина уже неделю ждёт письмо от внучки. А у меня оно лежит.", "Почтальон: Может, всё-таки немного поможете? Я постараюсь не злоупотреблять!"])
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[resource]
+script = ExtResource("4_la2tf")
+decision_flag_id = &"pochtalion"
+resume = "Немного обо мне
+
+Здравствуйте! Простите, что тороплюсь,
+у меня сегодня просто ужас сколько дел!
+Меня зовут... Впрочем, неважно, вы меня
+наверняка уже видели. Я тут местный
+почтальон, работаю на районе уже много лет.
+
+Знаете, через мои руки проходит столько писем,
+что я, наверное, знаю о местных жителях больше,
+чем они сами о себе. Конечно, чужие письма я не
+читаю! Ну... почти никогда.
+
+Работа у меня, сами понимаете, ответственная.
+Люди ждут посылки, квитанции, важные документы.
+А без бензина далеко не уедешь. Начальство, конечно,
+обещало разобраться с финансированием, но пока что
+всё приходится решать самостоятельно.
+
+Ой, да что это я! Не буду вас задерживать. Если вдруг
+понадобится что-нибудь передать — обращайтесь.
+Я тут практически всех знаю!
+
+И да, простите за беспокойство!"
+social_networks = Array[String](["Почтальон
+
+
+
+12 дней назад · Публичная запись
+
+Сегодня опять перепутал два письма. Хорошо, что вовремя заметил! Одно было для врача, другое для нашего сантехника. Хотя, если честно, доктору, наверное, даже полезнее было бы получить квитанцию за воду.
+
+Простите, если кто-то сегодня получил письмо чуть позже обычного! Завтра всё наверстаю!", "Почтальон
+
+5 дней назад · Публичная запись
+
+Встретил сегодня нашего работника ЖКХ. Опять жаловался на начальника. Говорит, что собирается увольняться уже третий год. Ну, дай бог ему здоровья!
+
+Кстати, видел его недавно с доктором. О чём-то очень оживлённо беседовали. Наверное, опять по работе. Хотя доктор был в спортивных штанах... Странно.
+
+Ладно, побежал! Всем хорошего дня!
+
+"])
+start_dialog = "start"
+dialogs = Array[ExtResource("3_elsil")]([SubResource("Resource_fsry6"), SubResource("Resource_mowrl"), SubResource("Resource_g3qou"), SubResource("Resource_vvi2r")])
+choises = Array[ExtResource("2_0g6a6")]([SubResource("Resource_65ua2")])
+metadata/_custom_type_script = "uid://tic1p5mu7nxj"
