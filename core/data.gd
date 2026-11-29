@@ -9,7 +9,7 @@ const MAX_DELTA: int = 1000000 ## Максимальное по модулю и�
 const MAX_VALUE: int = 100000000 ## Предел значений денег, репутации и топлива
 
 var money: int = 10 ## Текущее количество денег
-var respect: int = 10 ## Текущая репутация
+var respect: int = 20 ## Текущая репутация
 var fuel: int = 45 ## Текущий запас бензина
 ## Флаги решений и других значимых состояний игрового мира.
 var world_flags: Dictionary[String, bool] = {}
