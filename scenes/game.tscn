@@ -1853,18 +1853,6 @@ bg_color = Color(0.61589974, 0.43518737, 0.19736207, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vgiqa"]
 bg_color = Color(0.75686276, 0.54509807, 0.27058825, 1)
 
-[sub_resource type="Resource" id="merged_Resource_0sl42"]
-script = ExtResource("3_pr1ej")
-event_text = "Слева есть планшет - нажав на него
-можно почитать недавнии посты
-этого человека."
-metadata/_custom_type_script = "uid://8nrd34x813vr"
-
-
-[sub_resource type="Resource" id="merged_Resource_vvi2r"]
-script = ExtResource("3_p57ef")
-metadata/_custom_type_script = "uid://tic1p5mu7nxj"
-
 [node name="Game" type="Node3D" unique_id=383884584 node_paths=PackedStringArray("works", "ui", "resume", "web", "event_panel", "dialog", "back_button", "anim", "transition_overlay")]
 script = ExtResource("1_uwrxv")
 works = [NodePath("Work"), NodePath("Work2")]

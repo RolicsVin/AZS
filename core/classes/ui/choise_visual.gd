@@ -30,6 +30,11 @@ func _ready() -> void:
 	chooser = get_node_or_null("Chooser") as Control
 
 
+func setup(container: CircularContainer, font_size: int = 8) -> void:
+	_container = container
+	choice_font_size = font_size
+
+
 ## Создаёт подписи вариантов.
 func display_choices(answers: Array[String]) -> void:
 	clear()
