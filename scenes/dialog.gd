@@ -1,3 +1,4 @@
+
 ## Управляет состоянием диалога и переходами между его узлами.
 extends Control
 
@@ -13,7 +14,7 @@ signal dialog_flag_requested(flag_name: String, value: bool)
 ## Контейнер, в котором ChoiceVisual размещает варианты ответа.
 @export var container: CircularContainer
 ## Компонент отображения и подтверждения вариантов ответа.
-@export var choice_visual: ChoiceVisual
+@export var choice_visual: ChoiseVisual
 ## Камера, переключение режимов которой блокируется на время диалога.
 @export var camera: Camera3D
 
@@ -76,9 +77,12 @@ func _ready() -> void:
 func start_dialog(target_character: Character, start_dialog_name: String = "") -> bool:
 	if is_active or target_character == null:
 		return false
+
 	var character_id: int = target_character.get_instance_id()
+
 	if _finished_characters.has(character_id):
 		return false
+
 	if not target_character.validate_configuration():
 		return false
 
@@ -86,7 +90,9 @@ func start_dialog(target_character: Character, start_dialog_name: String = "") -
 	_build_resource_indexes()
 
 	var initial_dialog := start_dialog_name if not start_dialog_name.is_empty() else character.start_dialog
+
 	is_active = true
+
 	if not _play_dialog(initial_dialog):
 		is_active = false
 		character = null
@@ -102,6 +108,7 @@ func start_dialog(target_character: Character, start_dialog_name: String = "") -
 	show()
 	get_parent().show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
 	return true
 
 
@@ -157,11 +164,11 @@ func _show_replica(replica_text: String) -> void:
 	)
 
 
-
 ## Подтверждает текущий вариант ответа.
 func confirm_choice() -> void:
 	if not is_active or choice_visual == null:
 		return
+
 	choice_visual.confirm()
 
 
@@ -181,6 +188,7 @@ func _play_dialog(dialog_name: String) -> bool:
 	replica_index = -1
 	current_dialog = dialog
 	next_replica()
+
 	return true
 
 
@@ -195,6 +203,7 @@ func _show_choices(choice_name: String) -> void:
 		return
 
 	var choice := _choice_by_name.get(choice_name) as Choise
+
 	if choice == null:
 		push_error("Dialog: выбор '%s' не найден у персонажа." % choice_name)
 		_finish_dialog()
@@ -205,35 +214,44 @@ func _show_choices(choice_name: String) -> void:
 		return
 
 	var answers: Array[String] = []
+
 	for answer_text in choice.choises:
 		var target_dialog: String = choice.choises[answer_text]
+
 		answers.append(str(answer_text))
 		_choice_dialog_names.append(target_dialog)
 		_choice_respect_rewards.append(choice.respect_rewards.get(target_dialog, 0))
 		_choice_dialog_flags.append(choice.decision_flags.get(target_dialog, ""))
 
 	choice_visual.display_choices(answers)
+
 	if not choice_visual.visible:
 		push_error("Dialog: не удалось отобразить варианты выбора '%s'." % choice_name)
 		_finish_dialog()
 		return
+
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 
 ## Переходит к диалогу, связанному с подтверждённым вариантом ответа.
 func _on_choice_confirmed(choice_index: int) -> void:
-	if not is_active or not is_waiting_for_choice or choice_index < 0 or choice_index >= _choice_dialog_names.size():
+	if not is_active or not is_waiting_for_choice:
+		return
+
+	if choice_index < 0 or choice_index >= _choice_dialog_names.size():
 		return
 
 	var next_dialog_name := _choice_dialog_names[choice_index]
 	var respect_delta: int = _choice_respect_rewards[choice_index]
 	var flag_name: String = _choice_dialog_flags[choice_index]
+
 	is_waiting_for_choice = false
 	choice_visual.hide()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 	if not flag_name.is_empty():
 		dialog_flag_requested.emit(flag_name, true)
+
 	if respect_delta != 0:
 		respect_reward_requested.emit(respect_delta)
 
@@ -248,13 +266,17 @@ func _finish_dialog() -> void:
 
 	if text_tween != null and text_tween.is_running():
 		text_tween.kill()
+
 	current_dialog = null
 	replica_index = -1
 	is_waiting_for_choice = false
+
 	_choice_dialog_names.clear()
 	_choice_respect_rewards.clear()
 	_choice_dialog_flags.clear()
+
 	_clear_choices()
+
 	$Label.text = ""
 	$Label.visible_characters = -1
 
@@ -262,6 +284,7 @@ func _finish_dialog() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 	is_active = false
+
 	if character != null:
 		_finished_characters[character.get_instance_id()] = true
 
@@ -279,17 +302,21 @@ func _build_resource_indexes() -> void:
 	for dialog in character.dialogs:
 		if dialog == null:
 			continue
+
 		if _dialog_by_name.has(dialog.name):
 			push_warning("Dialog: повторяется имя диалога '%s'." % dialog.name)
 			continue
+
 		_dialog_by_name[dialog.name] = dialog
 
 	for choice in character.choises:
 		if choice == null:
 			continue
+
 		if _choice_by_name.has(choice.name):
 			push_warning("Dialog: повторяется имя выбора '%s'." % choice.name)
 			continue
+
 		_choice_by_name[choice.name] = choice
 
 
@@ -298,5 +325,6 @@ func _clear_choices() -> void:
 	_choice_dialog_names.clear()
 	_choice_respect_rewards.clear()
 	_choice_dialog_flags.clear()
+
 	if choice_visual != null:
 		choice_visual.clear()
