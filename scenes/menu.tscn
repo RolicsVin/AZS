@@ -551,7 +551,7 @@ anchor_left = 0.019097222
 anchor_top = 0.27469134
 anchor_right = 0.9826389
 anchor_bottom = 1.0015432
-scroll_vertical = 281
+scroll_vertical = 100
 vertical_scroll_mode = 2
 metadata/_edit_use_anchors_ = true
 
