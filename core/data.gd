@@ -4,15 +4,24 @@ class_name GameState extends Node
 signal state_changed(money_delta: int, respect_delta: int)
 signal fuel_changed(new_fuel: int)
 signal world_flag_changed(flag_name: String, value: bool)
+signal dialog_flag_changed(flag_name: String, value: bool)
+signal decision_flag_changed(flag_name: String, value: bool)
 
 const MAX_DELTA: int = 1000000 ## Максимальное по модулю изменение за одну операцию
 const MAX_VALUE: int = 100000000 ## Предел значений денег, репутации и топлива
 
 var money: int = 10 ## Текущее количество денег
-var respect: int = 10 ## Текущая репутация
+var respect: int = 20 ## Текущая репутация
 var fuel: int = 45 ## Текущий запас бензина
-## Флаги решений и других значимых состояний игрового мира.
+
+## Флаги общего состояния мира, не относящиеся к диалогам или решениям.
 var world_flags: Dictionary[String, bool] = {}
+## Флаги, устанавливаемые выбором реплики в диалоге.
+var dialog_flags: Dictionary[String, bool] = {}
+## Флаги, устанавливаемые только после фактического решения Accert/Deny.
+var decision_flags: Dictionary[String, bool] = {}
+
+
 var globalVolume = 50
 var settings: Array = [
 	0,       # Режим экрана
@@ -23,6 +32,7 @@ var settings: Array = [
 	1,     # Общая громкость
 	0       # Громкость музыки
 ]
+
 
 ## Применяет изменения атомарно: либо все показатели обновляются, либо ни один.
 func apply_delta(money_delta: int, respect_delta: int, fuel_delta: int = 0) -> bool:
@@ -49,22 +59,57 @@ func apply_delta(money_delta: int, respect_delta: int, fuel_delta: int = 0) -> b
 	return true
 
 
-## Возвращает значение флага. Для ещё не установленного флага возвращает false.
+## Возвращает значение флага общего состояния мира.
 func get_flag(flag_name: String) -> bool:
 	if flag_name.strip_edges().is_empty():
 		return false
 	return world_flags.get(flag_name, false)
 
 
-## Устанавливает флаг мира и отправляет сигнал только при фактическом изменении.
+## Устанавливает флаг общего состояния мира.
 func set_flag(flag_name: String, value: bool) -> bool:
+	return _set_typed_flag(world_flags, flag_name, value, world_flag_changed, "world")
+
+
+## Возвращает значение флага, установленного выбором реплики.
+func get_dialog_flag(flag_name: String) -> bool:
 	if flag_name.strip_edges().is_empty():
-		push_warning("GameState: имя флага мира не может быть пустым.")
 		return false
-	if world_flags.has(flag_name) and world_flags[flag_name] == value:
+	return dialog_flags.get(flag_name, false)
+
+
+## Устанавливает флаг выбора реплики.
+func set_dialog_flag(flag_name: String, value: bool) -> bool:
+	return _set_typed_flag(dialog_flags, flag_name, value, dialog_flag_changed, "dialog")
+
+
+## Возвращает значение флага фактического решения Accert/Deny.
+func get_decision_flag(flag_name: String) -> bool:
+	if flag_name.strip_edges().is_empty():
+		return false
+	return decision_flags.get(flag_name, false)
+
+
+## Устанавливает флаг фактического решения.
+func set_decision_flag(flag_name: String, value: bool) -> bool:
+	return _set_typed_flag(decision_flags, flag_name, value, decision_flag_changed, "decision")
+
+
+## Единая проверка и запись типизированных флагов.
+func _set_typed_flag(
+	storage: Dictionary,
+	flag_name: String,
+	value: bool,
+	changed_signal: Signal,
+	flag_type: String
+) -> bool:
+	if flag_name.strip_edges().is_empty():
+		push_warning("GameState: имя %s-флага не может быть пустым." % flag_type)
+		return false
+	if storage.has(flag_name) and storage[flag_name] == value:
 		return true
-	world_flags[flag_name] = value
-	world_flag_changed.emit(flag_name, value)
+	storage[flag_name] = value
+	changed_signal.emit(flag_name, value)
 	return true
 
 
@@ -74,6 +119,8 @@ func reset(start_money: int = 0, start_respect: int = 0, start_fuel: int = 100) 
 	respect = clampi(start_respect, -MAX_VALUE, MAX_VALUE)
 	fuel = clampi(start_fuel, 0, MAX_VALUE)
 	world_flags.clear()
+	dialog_flags.clear()
+	decision_flags.clear()
 	state_changed.emit(money, respect)
 	fuel_changed.emit(fuel)
 
