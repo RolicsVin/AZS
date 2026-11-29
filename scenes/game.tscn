@@ -627,16 +627,56 @@ bind/20/name = &"legl.002"
 bind/20/bone = -1
 bind/20/pose = Transform3D(-0.16367376, 0.09005295, -0.98239577, -1.2512203e-07, -0.9958246, -0.09128393, -0.98651433, -0.014940792, 0.16299047, -0.0565205, -0.0023281977, -0.00035565312)
 
+[sub_resource type="Resource" id="Resource_x2ts8"]
+script = ExtResource("3_vtaks")
+name = "choise"
+choises = Dictionary[String, String]({
+"(Агрессивно) Не надо мне тут рассказывать про спасение жизней. Проваливай": "agro",
+"(Дружелюбный) Если речь о здоровье человека, я постараюсь помочь": "friendly",
+"(Пассивный) Что за пациент? Почему ты не можешь вызвать скорую?": "passive"
+})
+metadata/_custom_type_script = "uid://xy3l37ktt48x"
+
 [sub_resource type="Resource" id="Resource_rundi"]
 script = ExtResource("4_kvpfn")
 name = "start"
-replicas = Array[String](["start"])
+replicas = Array[String](["Врач: Добрый день! Надеюсь, не отвлекаю вас от важных дел?", "Игрок: Чего тебе?", "Врач: Ах, сразу к делу! Понимаю, время сейчас действительно дорого. Я врач, и мне необходимо срочно добраться до одного пациента.", "Игрок: И почему ты решил, что я тебе помогу?", "Врач: Потому что вы, судя по всему, человек разумный. И понимаете, что человеческая жизнь не должна зависеть от наличия нескольких литров топлива.", "Врач: Случай действительно исключительный. Возможно, один из самых интересных за всю мою практику!", "Врач: А, вы уже имели дело с Сергеем Борисовичем? Прекрасный человек! Правда, иногда его методы решения проблем вызывают у меня... профессиональный интерес."])
 metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_1fiuy"]
+script = ExtResource("4_kvpfn")
+name = "agro"
+replicas = Array[String](["Врач: Какая категоричность! Вы, очевидно, предпочитаете не вмешиваться в чужие проблемы. Что ж, ваше право.", "Врач: Надеюсь, однажды вам не понадобится помощь специалиста. Хотя, разумеется, я всё равно приму вас в любое время."])
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_fikvi"]
+script = ExtResource("4_kvpfn")
+name = "passive"
+replicas = Array[String](["Врач: Прекрасный вопрос! Видите ли, не каждый случай требует вмешательства экстренных служб.", "Врач: Мой пациент находится в несколько необычных обстоятельствах. Но уверяю вас, моё присутствие там крайне желательно.", "Врач: Так что, договоримся?"])
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_iwdqm"]
+script = ExtResource("4_kvpfn")
+name = "friendly"
+replicas = Array[String](["Врач: Вот! Именно такого отношения я и ожидал от разумного человека!", "Врач: Знаете, в наше время подобная отзывчивость встречается всё реже. Я обязательно запомню вашу доброту."])
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_w62rn"]
+script = ExtResource("8_oaba0")
+dialog_name = "start"
+metadata/_custom_type_script = "uid://cahwygdnwiud5"
+
+[sub_resource type="Resource" id="Resource_1uieh"]
+script = ExtResource("8_oaba0")
+dialog_name = "start1"
+metadata/_custom_type_script = "uid://cahwygdnwiud5"
 
 [sub_resource type="Resource" id="Resource_ghitk"]
 script = ExtResource("3_p57ef")
 start_dialog = "start"
-dialogs = Array[ExtResource("4_kvpfn")]([SubResource("Resource_rundi")])
+start_dialog_rules = Array[ExtResource("8_oaba0")]([SubResource("Resource_w62rn"), SubResource("Resource_1uieh")])
+dialogs = Array[ExtResource("4_kvpfn")]([SubResource("Resource_rundi"), SubResource("Resource_rundi"), SubResource("Resource_rundi"), SubResource("Resource_1fiuy"), SubResource("Resource_fikvi"), SubResource("Resource_iwdqm")])
+choises = Array[ExtResource("3_vtaks")]([SubResource("Resource_x2ts8")])
 metadata/_custom_type_script = "uid://tic1p5mu7nxj"
 
 [sub_resource type="Skin" id="Skin_aekai"]
