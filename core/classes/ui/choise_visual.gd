@@ -52,6 +52,7 @@ func display_choices(answers: Array[String]) -> void:
 		label.add_theme_font_override("font", CHOICE_FONT)
 		label.add_theme_font_size_override("font_size", choice_font_size)
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.size = label.get_combined_minimum_size()
 		_container.add_child(label)
 		_labels.append(label)
 		_add_underline(label)
@@ -119,8 +120,8 @@ func _process(_delta: float) -> void:
 	if not visible or locked or input_locked or _labels.is_empty():
 		return
 
-	var mouse_position := get_viewport().get_mouse_position()
-	var center := get_viewport_rect().size * 0.5
+	var mouse_position := get_global_mouse_position()
+	var center := _container.get_global_rect().get_center()
 	var direction := mouse_position - center
 
 	if direction.length_squared() < 1.0:
@@ -129,10 +130,21 @@ func _process(_delta: float) -> void:
 	if chooser != null:
 		chooser.rotation = (mouse_position - chooser.get_global_transform_with_canvas().origin).angle()
 
-	# Нулевой сектор направлен вправо; остальные равномерно распределены по окружности.
-	var sector_size := TAU / float(_labels.size())
-	var angle := fposmod(direction.angle(), TAU)
-	var selected_index := int(floor((angle + sector_size * 0.5) / sector_size)) % _labels.size()
+	# Выбираем сектор по фактическому направлению на центр окружности.
+	# Это сохраняет соответствие между визуальным расположением и индексом
+	# при любом количестве вариантов.
+	var pointer_angle := direction.angle()
+	var selected_index := 0
+	var smallest_angle := INF
+
+	for index in range(_labels.size()):
+		var label_center := _labels[index].get_global_rect().get_center()
+		var label_angle := (label_center - center).angle()
+		var angle_difference := absf(wrapf(label_angle - pointer_angle, -PI, PI))
+		if angle_difference < smallest_angle:
+			smallest_angle = angle_difference
+			selected_index = index
+
 	set_selected(selected_index)
 
 
