@@ -1,6 +1,8 @@
 extends Control
 class_name ChoiseVisual
 
+signal choice_confirmed(index: int)
+
 const CHOICE_FONT = preload("res://assets/fonts/FredokaOneCyrillic-Regular.ttf")
 
 @export var choice_font_size: int = 8
@@ -41,6 +43,12 @@ func display_choices(answers: Array[String]) -> void:
 
 	if _container == null:
 		return
+
+	locked = false
+	input_locked = true
+	current_choice = -1
+	var generation := _generation
+	_release_input_after_delay(generation)
 
 	for answer in answers:
 		var label := Label.new()
@@ -101,6 +109,29 @@ func set_selected(index: int) -> void:
 			label.modulate = Color.WHITE
 
 	queue_redraw()
+
+
+## Подтверждает текущий выбранный вариант.
+func confirm() -> void:
+	if input_locked or locked or current_choice < 0 or current_choice >= _labels.size():
+		return
+
+	locked = true
+	var confirmed_index := current_choice
+	var tween := create_tween()
+	tween.set_parallel(true)
+
+	for index in range(_labels.size()):
+		var label := _labels[index]
+		if index == confirmed_index:
+			tween.tween_property(label, "scale", Vector2(1.12, 1.12), 0.18)
+			tween.tween_property(label, "modulate:a", 0.0, 0.3).set_delay(0.18)
+		else:
+			tween.tween_property(label, "modulate:a", 0.0, 0.18)
+
+	tween.finished.connect(func() -> void:
+		choice_confirmed.emit(confirmed_index)
+	)
 
 
 ## Обработка выбора варианта мышью.
