@@ -138,7 +138,14 @@ func _process(_delta: float) -> void:
 		return
 
 	if chooser != null:
-		chooser.rotation = (mouse_position - chooser.get_global_transform_with_canvas().origin).angle()
+		# Точка вращения квадратика должна совпадать с центром колеса,
+		# а не с левым верхним углом самого Control.
+		var chooser_parent := chooser.get_parent() as CanvasItem
+		if chooser_parent != null:
+			var center_in_parent := chooser_parent.get_global_transform_with_canvas().affine_inverse() * center
+			chooser.pivot_offset = center_in_parent - chooser.position
+
+		chooser.rotation = direction.angle()
 
 	# Сравниваем направление мыши с углами секторов колеса.
 	# Подписи вынесены за окружность, поэтому их центры больше не подходят
