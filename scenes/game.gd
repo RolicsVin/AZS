@@ -29,7 +29,7 @@ const ENDING_REPUTATION_SCENE: String = "res://scenes/endings/ending_reputation.
 @export_range(0.0, 3.0, 0.1) var transition_duration: float = 0.5
 
 ## Пороговые значения и отдельные сцены трёх финалов.
-@export_group("Концовки")
+@export_group("Endings")
 @export_range(1, 100000000, 1) var money_ending_threshold: int = 10000
 @export_range(1, 100000000, 1) var respect_ending_threshold: int = 100
 @export var rich_ending_scene: PackedScene = preload("res://scenes/endings/ending_rich.tscn")

@@ -9,7 +9,7 @@ class_name Character extends Resource
 @export var dialogs: Array[LinearDialog]
 @export var choises: Array[Choise]
 
-@export_group("События")
+@export_group("Events")
 @export var deny_events: Array[Event] = []
 @export var accert_events: Array[Event] = []
 
