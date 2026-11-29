@@ -1,36 +1,39 @@
 extends CanvasLayer
 
-var paused: bool = false
-var mode: int = 0
-
-
-func _ready() -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS
-
+var paused = false
+var mode = 0
 
 func _process(_delta: float) -> void:
-	if not Input.is_action_just_pressed("ui_cancel"):
-		return
+	if Input.is_action_just_pressed("ui_cancel"):
+		if not paused:
+			if Input.mouse_mode == Input.MOUSE_MODE_HIDDEN:
+				mode = 1
+			else:
+				mode = 0
 
-	if not paused:
-		mode = 1 if Input.mouse_mode == Input.MOUSE_MODE_HIDDEN else 0
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		visible = true
-		get_tree().paused = true
-		paused = true
-	else:
-		_close_pause()
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			visible = true
+			get_tree().paused = true
+			paused = true
 
+		else:
+			if mode == 1:
+				Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+			else:
+				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-func _close_pause() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN if mode == 1 else Input.MOUSE_MODE_VISIBLE
-	visible = false
-	get_tree().paused = false
-	paused = false
+			visible = false
+			get_tree().paused = false
+			paused = false
 
 
 func _on_resume_pressed() -> void:
-	_close_pause()
+	if mode == 1:
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+
+	visible = false
+	get_tree().paused = false
+	paused = false
 
 
 func _on_quit_pressed() -> void:
