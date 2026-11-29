@@ -4362,7 +4362,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("11_kvpfn")
-radius = 200.0
+radius = 90.0
 start_angle = 0.0
 metadata/_custom_type_script = "uid://ob2eebenxy77"
 
