@@ -4,9 +4,9 @@
 [ext_resource type="Script" uid="uid://bqqq216ui6c7n" path="res://scenes/play.gd" id="2_mhnvy"]
 [ext_resource type="FontFile" uid="uid://cmpsdumo2fb2i" path="res://assets/fonts/FredokaOneCyrillic-Regular.ttf" id="3_b5gwo"]
 [ext_resource type="ArrayMesh" uid="uid://cwcoljx4n4vkv" path="res://assets/models/azs/Cube_010.res" id="4_hwfsl"]
-[ext_resource type="Shader" uid="uid://d0ivgi6ble16m" path="res://assets/shaders/menu.gdshader" id="4_mhnvy"]
 [ext_resource type="Script" uid="uid://cfeipmaksln1p" path="res://scenes/settings.gd" id="4_nsg6j"]
 [ext_resource type="ArrayMesh" uid="uid://bebv76ch3dwjl" path="res://assets/models/azs/Cube_090.res" id="5_a04p5"]
+[ext_resource type="Shader" uid="uid://rdspqi6enqer" path="res://assets/shaders/1.gdshader" id="5_nsg6j"]
 [ext_resource type="ArrayMesh" uid="uid://b5a2yi6waata8" path="res://assets/models/azs/Cube_096.res" id="6_b5gwo"]
 [ext_resource type="ArrayMesh" uid="uid://p2kmc5w4u8hc" path="res://assets/models/azs/Cube_097.res" id="7_0ndyk"]
 [ext_resource type="ArrayMesh" uid="uid://cdufkd8djpj2a" path="res://assets/models/azs/Cube_093.res" id="8_0qewb"]
@@ -73,9 +73,9 @@ emission_energy_multiplier = 0.0
 bg_color = Color(0.105882354, 0.105882354, 0.105882354, 0.7019608)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4ytvr"]
-shader = ExtResource("4_mhnvy")
-shader_parameter/limit = 0.2
-shader_parameter/blur = 2.0
+shader = ExtResource("5_nsg6j")
+shader_parameter/block_size = 6
+shader_parameter/color_levels = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -89,7 +89,7 @@ border_width_left = 5
 border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
-border_color = Color(0.75686276, 0.54509807, 0.27058825, 1)
+border_color = Color(1, 1, 1, 1)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
@@ -285,6 +285,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="settings" type="Control" parent="UI" unique_id=372641365]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -359,7 +360,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_nsg6j")
 text = "графика"
 metadata/_edit_use_anchors_ = true
 
-[node name="back3" type="Button" parent="UI/settings/MarginContainer/HBoxContainer" unique_id=597820579]
+[node name="back3" type="Button" parent="UI/settings/MarginContainer/HBoxContainer" unique_id=1427159180]
 z_index = 3
 layout_mode = 2
 size_flags_horizontal = 3
@@ -369,7 +370,7 @@ theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jamij")
 theme_override_styles/hover = SubResource("StyleBoxFlat_nsg6j")
-text = "игра"
+text = "применить"
 metadata/_edit_use_anchors_ = true
 
 [node name="back4" type="Button" parent="UI/settings/MarginContainer/HBoxContainer" unique_id=2097242494]
@@ -396,8 +397,18 @@ text = "Настройки"
 label_settings = SubResource("LabelSettings_yf5fn")
 metadata/_edit_use_anchors_ = true
 
-[node name="audio" type="Control" parent="UI/settings" unique_id=1326550927]
-visible = false
+[node name="Control" type="Control" parent="UI/settings" unique_id=260030774]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1155.0
+offset_right = -1155.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="audio" type="Control" parent="UI/settings/Control" unique_id=1326550927]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -406,7 +417,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="MarginContainer2" type="MarginContainer" parent="UI/settings/audio" unique_id=921824087]
+[node name="MarginContainer2" type="MarginContainer" parent="UI/settings/Control/audio" unique_id=921824087]
 z_index = 15
 layout_mode = 0
 anchor_left = 0.0017361111
@@ -420,12 +431,12 @@ theme_override_constants/margin_left = 20
 theme_override_constants/margin_right = 20
 metadata/_edit_use_anchors_ = true
 
-[node name="Control" type="Control" parent="UI/settings/audio/MarginContainer2" unique_id=1298312035]
+[node name="Control" type="Control" parent="UI/settings/Control/audio/MarginContainer2" unique_id=1298312035]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/settings/audio/MarginContainer2/Control" unique_id=1358133923]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/settings/Control/audio/MarginContainer2/Control" unique_id=1358133923]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -435,11 +446,11 @@ size_flags_vertical = 3
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Control" type="Control" parent="UI/settings/audio/MarginContainer2/Control/VBoxContainer" unique_id=1764144303]
+[node name="Control" type="Control" parent="UI/settings/Control/audio/MarginContainer2/Control/VBoxContainer" unique_id=1764144303]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="UI/settings/audio/MarginContainer2/Control/VBoxContainer/Control" unique_id=1110226346]
+[node name="Label" type="Label" parent="UI/settings/Control/audio/MarginContainer2/Control/VBoxContainer/Control" unique_id=1110226346]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.5004421
@@ -452,7 +463,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Label2" type="Label" parent="UI/settings/audio/MarginContainer2/Control/VBoxContainer/Control" unique_id=1425041439]
+[node name="Label2" type="Label" parent="UI/settings/Control/audio/MarginContainer2/Control/VBoxContainer/Control" unique_id=1425041439]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.48099026
@@ -465,7 +476,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="HSlider" type="HSlider" parent="UI/settings/audio/MarginContainer2/Control/VBoxContainer/Control" unique_id=1962193070]
+[node name="HSlider" type="HSlider" parent="UI/settings/Control/audio/MarginContainer2/Control/VBoxContainer/Control" unique_id=1962193070]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5004421
@@ -479,11 +490,11 @@ theme_override_styles/grabber_area = SubResource("StyleBoxFlat_dslam")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_moj2y")
 metadata/_edit_use_anchors_ = true
 
-[node name="Control2" type="Control" parent="UI/settings/audio/MarginContainer2/Control/VBoxContainer" unique_id=737257842]
+[node name="Control2" type="Control" parent="UI/settings/Control/audio/MarginContainer2/Control/VBoxContainer" unique_id=737257842]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="UI/settings/audio/MarginContainer2/Control/VBoxContainer/Control2" unique_id=250113826]
+[node name="Label" type="Label" parent="UI/settings/Control/audio/MarginContainer2/Control/VBoxContainer/Control2" unique_id=250113826]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.5004421
@@ -496,7 +507,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Label2" type="Label" parent="UI/settings/audio/MarginContainer2/Control/VBoxContainer/Control2" unique_id=1404957444]
+[node name="Label2" type="Label" parent="UI/settings/Control/audio/MarginContainer2/Control/VBoxContainer/Control2" unique_id=1404957444]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.48099026
@@ -509,7 +520,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="HSlider" type="HSlider" parent="UI/settings/audio/MarginContainer2/Control/VBoxContainer/Control2" unique_id=304477863]
+[node name="HSlider" type="HSlider" parent="UI/settings/Control/audio/MarginContainer2/Control/VBoxContainer/Control2" unique_id=304477863]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5004421
@@ -523,26 +534,28 @@ theme_override_styles/grabber_area = SubResource("StyleBoxFlat_dslam")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_moj2y")
 metadata/_edit_use_anchors_ = true
 
-[node name="graphics" type="Control" parent="UI/settings" unique_id=1693253984]
+[node name="graphics" type="Control" parent="UI/settings/Control" unique_id=1693253984]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchor_left = 1.0
+anchor_right = 2.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+metadata/_edit_use_anchors_ = true
 
-[node name="ScrollContainer" type="ScrollContainer" parent="UI/settings/graphics" unique_id=903932650]
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/settings/Control/graphics" unique_id=903932650]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.019097222
 anchor_top = 0.27469134
 anchor_right = 0.9826389
 anchor_bottom = 1.0015432
+scroll_vertical = 281
 vertical_scroll_mode = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="MarginContainer2" type="MarginContainer" parent="UI/settings/graphics/ScrollContainer" unique_id=411469679]
+[node name="MarginContainer2" type="MarginContainer" parent="UI/settings/Control/graphics/ScrollContainer" unique_id=411469679]
 z_index = 15
 layout_mode = 2
 size_flags_horizontal = 3
@@ -553,19 +566,17 @@ theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/settings/graphics/ScrollContainer/MarginContainer2" unique_id=1771133725]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2" unique_id=1771133725]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 1
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Control" type="Control" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer" unique_id=443454715]
+[node name="Control" type="Control" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer" unique_id=443454715]
 custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
-size_flags_vertical = 1
 
-[node name="Label" type="Label" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control" unique_id=887205303]
+[node name="Label" type="Label" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control" unique_id=887205303]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.5004421
@@ -578,7 +589,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="OptionButton" type="OptionButton" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control" unique_id=2002165551]
+[node name="OptionButton" type="OptionButton" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control" unique_id=2002165551]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -595,12 +606,11 @@ popup/item_1/text = "оконный"
 popup/item_1/id = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Control2" type="Control" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer" unique_id=1563869664]
+[node name="Control2" type="Control" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer" unique_id=1563869664]
 custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
-size_flags_vertical = 1
 
-[node name="Label" type="Label" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control2" unique_id=771540702]
+[node name="Label" type="Label" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control2" unique_id=771540702]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.5004421
@@ -613,7 +623,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="OptionButton" type="OptionButton" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control2" unique_id=973870555]
+[node name="OptionButton" type="OptionButton" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control2" unique_id=973870555]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -634,12 +644,11 @@ popup/item_3/text = "1280 × 720 Низкое"
 popup/item_3/id = 3
 metadata/_edit_use_anchors_ = true
 
-[node name="Control3" type="Control" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer" unique_id=1497391434]
+[node name="Control3" type="Control" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer" unique_id=1497391434]
 custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
-size_flags_vertical = 1
 
-[node name="Label" type="Label" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control3" unique_id=993940983]
+[node name="Label" type="Label" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control3" unique_id=993940983]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.5004421
@@ -652,7 +661,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="OptionButton" type="OptionButton" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control3" unique_id=881569536]
+[node name="OptionButton" type="OptionButton" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control3" unique_id=881569536]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -671,12 +680,11 @@ popup/item_2/text = "Низкое"
 popup/item_2/id = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Control4" type="Control" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer" unique_id=1028190626]
+[node name="Control4" type="Control" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer" unique_id=1028190626]
 custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
-size_flags_vertical = 1
 
-[node name="Label" type="Label" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control4" unique_id=2020227256]
+[node name="Label" type="Label" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control4" unique_id=2020227256]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.5004421
@@ -689,7 +697,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="OptionButton" type="OptionButton" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control4" unique_id=171620812]
+[node name="OptionButton" type="OptionButton" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control4" unique_id=171620812]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -707,7 +715,6 @@ popup/item_1/id = 1
 popup/item_2/text = "Выключено"
 popup/item_2/id = 2
 metadata/_edit_use_anchors_ = true
-
 
 [node name="AZSModel" type="Node3D" parent="." unique_id=790634665]
 transform = Transform3D(-0.24, 0, -3.623899e-08, 0, 0.24, 0, 3.623899e-08, 0, -0.24, 0.06416154, 0, -7.4928384)
@@ -1622,7 +1629,7 @@ shadow_enabled = true
 [connection signal="pressed" from="Buttons/Play" to="Buttons" method="play"]
 [connection signal="pressed" from="Buttons/Play2" to="Buttons" method="settings"]
 [connection signal="pressed" from="Buttons/Play3" to="Buttons" method="quit"]
-[connection signal="pressed" from="UI/settings/MarginContainer/HBoxContainer/back" to="Buttons" method="_on_back_pressed"]
-[connection signal="pressed" from="UI/settings/MarginContainer/HBoxContainer/back2" to="Buttons" method="_on_back_pressed"]
-[connection signal="pressed" from="UI/settings/MarginContainer/HBoxContainer/back3" to="Buttons" method="_on_back_pressed"]
+[connection signal="pressed" from="UI/settings/MarginContainer/HBoxContainer/back" to="UI/settings" method="_on_back_pressed"]
+[connection signal="pressed" from="UI/settings/MarginContainer/HBoxContainer/back2" to="UI/settings" method="_on_back_2_pressed"]
+[connection signal="pressed" from="UI/settings/MarginContainer/HBoxContainer/back3" to="UI/settings" method="_on_back_3_pressed"]
 [connection signal="pressed" from="UI/settings/MarginContainer/HBoxContainer/back4" to="Buttons" method="_on_back_pressed"]

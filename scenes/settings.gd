@@ -1,13 +1,52 @@
 extends Control
 
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
 	pass
-	$audio/MarginContainer2/Control/VBoxContainer/Control/Label2.text = str($audio/MarginContainer2/Control/VBoxContainer/Control/HSlider.value)
-	$audio/MarginContainer2/Control/VBoxContainer/Control2/Label2.text = str($audio/MarginContainer2/Control/VBoxContainer/Control2/HSlider.value)
+var anti_alasing = 0
+@onready var mode = $Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control/OptionButton.get_selected_id()
+var resolution1 = 0
+var resolution2 = 0
+var graphics = 0
+func _process(delta: float) -> void:
+	$Control/audio/MarginContainer2/Control/VBoxContainer/Control/Label2.text = str($Control/audio/MarginContainer2/Control/VBoxContainer/Control/HSlider.value)
+	$Control/audio/MarginContainer2/Control/VBoxContainer/Control2/Label2.text = str($Control/audio/MarginContainer2/Control/VBoxContainer/Control2/HSlider.value)
+	Data.globalVolume = $Control/audio/MarginContainer2/Control/VBoxContainer/Control/HSlider.value
+	mode = $Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control/OptionButton.get_selected_id()
+	match $Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control2/OptionButton.get_selected_id():
+		0:
+			resolution1 = 2560
+			resolution2 = 1440
+		1:
+			resolution1 = 1920
+			resolution2 = 1080
+		2:
+			resolution1 = 1600
+			resolution2 = 900
+		3:
+			resolution1 = 1280
+			resolution2 = 720
+	match $Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control3/OptionButton.get_selected_id():
+		0: # Высокое
+			get_viewport().scaling_3d_scale = 1.0
+
+		1: # Среднее
+			get_viewport().scaling_3d_scale = 0.8
+
+		2: # Низкое
+			get_viewport().scaling_3d_scale = 0.6
+	anti_alasing = $Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control4/OptionButton.get_selected_id()
+
+
+func _on_back_pressed() -> void:
+	var tween = create_tween().set_trans(Tween.TRANS_CIRC)
+	tween.tween_property($Control, "global_position", Vector2(8, 8), 0.5)
+
+
+func _on_back_2_pressed() -> void:
+	var tween = create_tween().set_trans(Tween.TRANS_CIRC)
+	tween.tween_property($Control, "global_position", Vector2(-1155, 0), 0.5)
+
+
+
+func _on_back_3_pressed() -> void:
+	Data.apply_graphic(mode, resolution1, resolution2, graphics, anti_alasing)
