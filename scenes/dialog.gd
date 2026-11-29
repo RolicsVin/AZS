@@ -21,6 +21,13 @@ signal world_flag_requested(flag_name: String, value: bool)
 ## Размер шрифта текста вариантов ответа.
 @export var choice_font_size: int = 8
 
+@export_category("Настройки текста")
+## Скорость постепенного появления текста, символов в секунду.
+@export_range(1.0, 120.0, 1.0) var typing_speed: float = 35.0
+
+## Tween текущей анимации появления реплики.
+var text_tween: Tween
+
 ## Персонаж, чьи реплики и варианты ответа воспроизводятся.
 var character: Character
 ## Текущий линейный фрагмент диалога.
@@ -106,7 +113,11 @@ func _process(_delta: float) -> void:
 	if choice_visual.visible:
 		confirm_choice()
 	elif current_dialog != null:
-		next_replica()
+		if text_tween != null and text_tween.is_running():
+			text_tween.kill()
+			$Label.visible_characters = -1
+		else:
+			next_replica()
 
 
 ## Показывает следующую реплику текущего диалога.
@@ -123,7 +134,27 @@ func next_replica() -> void:
 		_show_choices(next_choice)
 		return
 
-	$Label.text = current_dialog.replicas[replica_index]
+	_show_replica(current_dialog.replicas[replica_index])
+
+
+## Показывает реплику постепенно; повторное нажатие мыши раскрывает её целиком.
+func _show_replica(replica_text: String) -> void:
+	if text_tween != null and text_tween.is_running():
+		text_tween.kill()
+
+	$Label.text = replica_text
+	$Label.visible_characters = 0
+
+	if replica_text.is_empty():
+		return
+
+	text_tween = create_tween()
+	text_tween.tween_property(
+		$Label,
+		"visible_characters",
+		replica_text.length(),
+		replica_text.length() / maxf(typing_speed, 1.0)
+	)
 
 
 ## Подтверждает текущий вариант ответа.
@@ -218,6 +249,8 @@ func _finish_dialog() -> void:
 	if not is_active:
 		return
 
+	if text_tween != null and text_tween.is_running():
+		text_tween.kill()
 	current_dialog = null
 	replica_index = -1
 	is_waiting_for_choice = false
@@ -226,6 +259,7 @@ func _finish_dialog() -> void:
 	_choice_world_flags.clear()
 	_clear_choices()
 	$Label.text = ""
+	$Label.visible_characters = -1
 
 	choice_visual.hide()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
