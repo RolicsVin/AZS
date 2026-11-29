@@ -17,7 +17,7 @@ class_name Character extends Resource
 
 ## Возвращает имя флага, отражающего фактическую выдачу или отказ.
 func get_decision_flag_name(accepted: bool) -> String:
-	if decision_flag_id.strip_edges().is_empty():
+	if String(decision_flag_id).strip_edges().is_empty():
 		return ""
 	var suffix: String = "fuel_given" if accepted else "fuel_denied"
 	return "%s_%s" % [decision_flag_id, suffix]
