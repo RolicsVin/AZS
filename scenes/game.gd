@@ -118,10 +118,10 @@ func _ready() -> void:
 		var reward_callback := Callable(self, "_on_dialog_respect_reward_requested")
 		if not dialog.is_connected("respect_reward_requested", reward_callback):
 			dialog.connect("respect_reward_requested", reward_callback)
-	if dialog != null and dialog.has_signal("world_flag_requested"):
-		var flag_callback := Callable(self, "_on_dialog_world_flag_requested")
-		if not dialog.is_connected("world_flag_requested", flag_callback):
-			dialog.connect("world_flag_requested", flag_callback)
+	if dialog != null and dialog.has_signal("dialog_flag_requested"):
+		var flag_callback := Callable(self, "_on_dialog_flag_requested")
+		if not dialog.is_connected("dialog_flag_requested", flag_callback):
+			dialog.connect("dialog_flag_requested", flag_callback)
 
 	for work in works:
 		if work == null:
@@ -314,12 +314,12 @@ func _on_dialog_respect_reward_requested(respect_delta: int) -> void:
 	game_state.apply_delta(0, respect_delta)
 
 
-## Сохраняет выбранный игроком флаг в глобальном состоянии мира.
-func _on_dialog_world_flag_requested(flag_name: String, value: bool) -> void:
+## Сохраняет флаг, возникший из выбора реплики, отдельно от фактических решений.
+func _on_dialog_flag_requested(flag_name: String, value: bool) -> void:
 	if game_state == null:
 		push_warning("Game: не задано хранилище игрового состояния.")
 		return
-	game_state.set_flag(flag_name, value)
+	game_state.set_dialog_flag(flag_name, value)
 
 
 ## Обрабатывает завершение диалоговой цепочки и возвращает доступность решений.
