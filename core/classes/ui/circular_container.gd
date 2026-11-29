@@ -1,4 +1,4 @@
-## Размещает свои дочерние узлы по кругу. 
+## Размещает свои дочерние узлы по кругу.
 @tool
 class_name CircularContainer extends Container
 
@@ -7,6 +7,13 @@ class_name CircularContainer extends Container
 var radius: float = 100.0:
 	set(value):
 		radius = value
+		queue_sort()
+
+## Расстояние между окружностью и ближайшим краем подписи.
+@export_range(0.0, 100.0, 1.0)
+var label_gap: float = 12.0:
+	set(value):
+		label_gap = value
 		queue_sort()
 
 ## Начальный угол в градусах.
@@ -52,19 +59,27 @@ func _arrange_children() -> void:
 
 	for i in range(count):
 		var child := children[i]
+		# Container должен учитывать реальный размер текста, а не размер
+		# Control до первого прохода сортировки.
+		child.size = child.get_combined_minimum_size()
 
 		var angle := deg_to_rad(
 			start_angle + rotation_offset +
 			direction * (360.0 / count) * i
 		)
+		var radial_direction := Vector2(cos(angle), sin(angle))
+		var anchor := center + radial_direction * radius
 
-		var position := center + Vector2(
-			cos(angle),
-			sin(angle)
-		) * radius
+		# Подпись целиком располагается снаружи окружности:
+		# справа от неё для правых секторов и слева для левых.
+		var label_x := anchor.x + label_gap
+		if radial_direction.x < 0.0:
+			label_x = anchor.x - label_gap - child.size.x
 
-		# Центрируем сам элемент относительно точки окружности.
-		position -= child.size / 2.0
+		var position := Vector2(
+			label_x,
+			anchor.y - child.size.y * 0.5
+		)
 
 		fit_child_in_rect(
 			child,

@@ -4340,13 +4340,13 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_hnexy")
 text = "Назад"
 
 [node name="Dialog" type="Control" parent="UI" unique_id=624629380 node_paths=PackedStringArray("container", "choice_visual", "camera")]
-visible = false
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -241.0
 grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("8_gee14")
@@ -4362,7 +4362,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("11_kvpfn")
-radius = 200.0
+radius = 90.0
 start_angle = 0.0
 metadata/_custom_type_script = "uid://ob2eebenxy77"
 
@@ -4382,6 +4382,7 @@ autowrap_mode = 2
 anchors_preset = 0
 anchor_right = 1.0008681
 anchor_bottom = 1.005
+offset_bottom = -1.5258789e-05
 mouse_filter = 1
 script = ExtResource("12_dinhu")
 metadata/_custom_type_script = "uid://dnj1dhrdae4tj"

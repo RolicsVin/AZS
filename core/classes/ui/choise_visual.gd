@@ -11,6 +11,14 @@ const CHOICE_FONT: Font = preload("res://assets/fonts/FredokaOneCyrillic-Regular
 @export_range(1, 128, 1) var choice_font_size: int = 8
 @export_range(0.0, 3.0, 0.1) var confirmation_delay: float = 0.5
 
+## Цвет и толщина окружности колеса вариантов.
+@export var wheel_color: Color = Color.WHITE
+@export_range(0.5, 8.0, 0.5) var wheel_width: float = 2.0
+
+## Длина и толщина засечек в местах расположения вариантов.
+@export_range(2.0, 24.0, 1.0) var tick_length: float = 10.0
+@export_range(0.5, 8.0, 0.5) var tick_width: float = 2.0
+
 var current_choice: int = -1
 var locked: bool = false
 var input_locked: bool = false
@@ -52,11 +60,13 @@ func display_choices(answers: Array[String]) -> void:
 		label.add_theme_font_override("font", CHOICE_FONT)
 		label.add_theme_font_size_override("font_size", choice_font_size)
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.size = label.get_combined_minimum_size()
 		_container.add_child(label)
 		_labels.append(label)
 		_add_underline(label)
 
 	show()
+	queue_redraw()
 
 
 ## Удаляет варианты и сбрасывает состояние компонента.
@@ -72,6 +82,7 @@ func clear() -> void:
 	_labels.clear()
 	current_choice = -1
 	locked = false
+	queue_redraw()
 
 
 ## Программно устанавливает выбранный вариант.
@@ -119,8 +130,8 @@ func _process(_delta: float) -> void:
 	if not visible or locked or input_locked or _labels.is_empty():
 		return
 
-	var mouse_position := get_viewport().get_mouse_position()
-	var center := get_viewport_rect().size * 0.5
+	var mouse_position := get_global_mouse_position()
+	var center := _container.get_global_rect().get_center()
 	var direction := mouse_position - center
 
 	if direction.length_squared() < 1.0:
@@ -129,11 +140,58 @@ func _process(_delta: float) -> void:
 	if chooser != null:
 		chooser.rotation = (mouse_position - chooser.get_global_transform_with_canvas().origin).angle()
 
-	# Нулевой сектор направлен вправо; остальные равномерно распределены по окружности.
-	var sector_size := TAU / float(_labels.size())
-	var angle := fposmod(direction.angle(), TAU)
-	var selected_index := int(floor((angle + sector_size * 0.5) / sector_size)) % _labels.size()
+	# Сравниваем направление мыши с углами секторов колеса.
+	# Подписи вынесены за окружность, поэтому их центры больше не подходят
+	# для определения выбранного сектора.
+	var circular_container := _container as CircularContainer
+	if circular_container == null:
+		return
+
+	var pointer_angle := direction.angle()
+	var selected_index := 0
+	var smallest_angle := INF
+	var count := _labels.size()
+	var rotation_direction := 1.0 if circular_container.clockwise else -1.0
+
+	for index in range(count):
+		var choice_angle := deg_to_rad(
+			circular_container.start_angle +
+			circular_container.rotation_offset +
+			rotation_direction * (360.0 / count) * index
+		)
+		var angle_difference := absf(wrapf(choice_angle - pointer_angle, -PI, PI))
+		if angle_difference < smallest_angle:
+			smallest_angle = angle_difference
+			selected_index = index
+
 	set_selected(selected_index)
+
+
+## Рисует окружность колеса и засечки напротив каждого варианта.
+func _draw() -> void:
+	if not visible or _container == null or _labels.is_empty():
+		return
+
+	var circular_container := _container as CircularContainer
+	if circular_container == null:
+		return
+
+	var center := get_global_transform_with_canvas().affine_inverse() * _container.get_global_rect().get_center()
+	var wheel_radius := circular_container.radius
+	draw_arc(center, wheel_radius, 0.0, TAU, 128, wheel_color, wheel_width, true)
+
+	var count := _labels.size()
+	var direction := 1.0 if circular_container.clockwise else -1.0
+	for index in range(count):
+		var angle := deg_to_rad(
+			circular_container.start_angle +
+			circular_container.rotation_offset +
+			direction * (360.0 / count) * index
+		)
+		var radial_direction := Vector2(cos(angle), sin(angle))
+		var tick_start := center + radial_direction * (wheel_radius - tick_length * 0.5)
+		var tick_end := center + radial_direction * (wheel_radius + tick_length * 0.5)
+		draw_line(tick_start, tick_end, wheel_color, tick_width, true)
 
 
 ## Разблокирует управление после небольшой задержки появления вариантов.
