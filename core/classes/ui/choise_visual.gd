@@ -140,17 +140,26 @@ func _process(_delta: float) -> void:
 	if chooser != null:
 		chooser.rotation = (mouse_position - chooser.get_global_transform_with_canvas().origin).angle()
 
-	# Выбираем сектор по фактическому направлению на центр окружности.
-	# Это сохраняет соответствие между визуальным расположением и индексом
-	# при любом количестве вариантов.
+	# Сравниваем направление мыши с углами секторов колеса.
+	# Подписи вынесены за окружность, поэтому их центры больше не подходят
+	# для определения выбранного сектора.
+	var circular_container := _container as CircularContainer
+	if circular_container == null:
+		return
+
 	var pointer_angle := direction.angle()
 	var selected_index := 0
 	var smallest_angle := INF
+	var count := _labels.size()
+	var rotation_direction := 1.0 if circular_container.clockwise else -1.0
 
-	for index in range(_labels.size()):
-		var label_center := _labels[index].get_global_rect().get_center()
-		var label_angle := (label_center - center).angle()
-		var angle_difference := absf(wrapf(label_angle - pointer_angle, -PI, PI))
+	for index in range(count):
+		var choice_angle := deg_to_rad(
+			circular_container.start_angle +
+			circular_container.rotation_offset +
+			rotation_direction * (360.0 / count) * index
+		)
+		var angle_difference := absf(wrapf(choice_angle - pointer_angle, -PI, PI))
 		if angle_difference < smallest_angle:
 			smallest_angle = angle_difference
 			selected_index = index
