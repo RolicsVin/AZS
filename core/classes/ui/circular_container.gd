@@ -52,6 +52,9 @@ func _arrange_children() -> void:
 
 	for i in range(count):
 		var child := children[i]
+		# Container должен учитывать реальный размер текста, а не размер
+		# Control до первого прохода сортировки.
+		child.size = child.get_combined_minimum_size()
 
 		var angle := deg_to_rad(
 			start_angle + rotation_offset +
