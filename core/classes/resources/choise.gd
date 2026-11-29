@@ -6,7 +6,8 @@ class_name Choise extends Resource
 @export var choises: Dictionary[String, String]
 ## Ключ - имя диалога назначения; значение - изменение репутации.
 @export var respect_rewards: Dictionary[String, int] = {}
-## Ключ - имя диалога назначения; значение - имя флага, который станет true при выборе.
+## Ключ - имя диалога назначения; значение - диалоговый флаг, устанавливаемый при выборе.
+## Имя свойства сохранено для совместимости с уже созданными .tres-ресурсами.
 @export var decision_flags: Dictionary[String, String] = {}
 
 ## Проверяет, что награды и флаги назначены существующим диалогам назначения.
