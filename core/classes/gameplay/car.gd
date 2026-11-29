@@ -9,9 +9,6 @@ signal sequence_extension_requested(cars_by_offset: Dictionary, source_car: Car)
 
 @export_group("Sequence Extension")
 
-## Смещение, используемое при вставке автомобиля в последовательность.
-@export_range(1, 1000000, 1) var sequence_offset: int = 1
-
 ## Автомобили, добавляемые после согласия. Ключ — смещение от текущего автомобиля.
 @export var accert_cars: Dictionary[int, Array] = {}
 
@@ -47,9 +44,6 @@ func validate_configuration() -> bool:
 		return false
 	if fuel_cost < 0:
 		push_warning("Car '%s': расход топлива не может быть отрицательным." % name)
-		return false
-	if sequence_offset < 1:
-		push_warning("Car '%s': смещение последовательности должно быть не меньше 1." % name)
 		return false
 	return true
 
