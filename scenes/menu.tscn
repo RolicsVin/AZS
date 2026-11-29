@@ -4,8 +4,9 @@
 [ext_resource type="Script" uid="uid://bqqq216ui6c7n" path="res://scenes/play.gd" id="2_mhnvy"]
 [ext_resource type="FontFile" uid="uid://cmpsdumo2fb2i" path="res://assets/fonts/FredokaOneCyrillic-Regular.ttf" id="3_b5gwo"]
 [ext_resource type="ArrayMesh" uid="uid://cwcoljx4n4vkv" path="res://assets/models/azs/Cube_010.res" id="4_hwfsl"]
-[ext_resource type="Shader" uid="uid://d0ivgi6ble16m" path="res://assets/shaders/menu.gdshader" id="4_mhnvy"]
+[ext_resource type="Script" uid="uid://cfeipmaksln1p" path="res://scenes/settings.gd" id="4_nsg6j"]
 [ext_resource type="ArrayMesh" uid="uid://bebv76ch3dwjl" path="res://assets/models/azs/Cube_090.res" id="5_a04p5"]
+[ext_resource type="Shader" uid="uid://rdspqi6enqer" path="res://assets/shaders/1.gdshader" id="5_nsg6j"]
 [ext_resource type="ArrayMesh" uid="uid://b5a2yi6waata8" path="res://assets/models/azs/Cube_096.res" id="6_b5gwo"]
 [ext_resource type="ArrayMesh" uid="uid://p2kmc5w4u8hc" path="res://assets/models/azs/Cube_097.res" id="7_0ndyk"]
 [ext_resource type="ArrayMesh" uid="uid://cdufkd8djpj2a" path="res://assets/models/azs/Cube_093.res" id="8_0qewb"]
@@ -33,11 +34,11 @@
 [ext_resource type="ArrayMesh" uid="uid://dy5t6o4ol0qy6" path="res://assets/models/azs/Cube_099.res" id="30_ygt0d"]
 [ext_resource type="Script" uid="uid://bkvkwqkc8smpp" path="res://scenes/camera_3d_menu.gd" id="32_b5gwo"]
 [ext_resource type="ArrayMesh" uid="uid://b1ldjqu0xo3i5" path="res://assets/models/enwivonperment/oak_mesh.res" id="33_jamij"]
-[ext_resource type="ArrayMesh" uid="uid://ccddcq75nvr02" path="res://assets/models/enwivonperment/Икосфера.res" id="34_nsg6j"]
+[ext_resource type="ArrayMesh" uid="uid://dd46ei7wud1xr" path="res://assets/models/enwivonperment/Икосфера.res" id="34_nsg6j"]
 [ext_resource type="ArrayMesh" uid="uid://dipy5kifxqgwq" path="res://assets/models/enwivonperment/oak_mesh_001.res" id="35_qwtqu"]
 [ext_resource type="ArrayMesh" uid="uid://vbhjr1sfljet" path="res://assets/models/enwivonperment/Икосфера_001.res" id="36_dg0of"]
 [ext_resource type="ArrayMesh" uid="uid://oy2uyd8yejmv" path="res://assets/models/enwivonperment/Икосфера_002.res" id="37_21umf"]
-[ext_resource type="ArrayMesh" uid="uid://bao1t3a5gty61" path="res://assets/models/enwivonperment/Икосфера_003.res" id="38_bugl6"]
+[ext_resource type="ArrayMesh" uid="uid://ddke2djdytyhu" path="res://assets/models/enwivonperment/Икосфера_003.res" id="38_bugl6"]
 [ext_resource type="ArrayMesh" uid="uid://c0824it0ty74a" path="res://assets/models/enwivonperment/oak_mesh_002.res" id="39_leckd"]
 [ext_resource type="ArrayMesh" uid="uid://ddvdu12e38dal" path="res://assets/models/enwivonperment/leaves_mesh_002.res" id="40_tg78l"]
 [ext_resource type="ArrayMesh" uid="uid://ca5hso6u2if3k" path="res://assets/models/enwivonperment/oak_mesh_003.res" id="41_055ta"]
@@ -68,15 +69,50 @@ emission_enabled = true
 emission = Color(0.94870466, 0.1259211, 0, 1)
 emission_energy_multiplier = 0.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
-font_size = 29
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
-bg_color = Color(0, 0, 0, 0.34901962)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0.105882354, 0.105882354, 0.105882354, 0.7019608)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4ytvr"]
-shader = ExtResource("4_mhnvy")
-shader_parameter/lod = 2.0
+shader = ExtResource("5_nsg6j")
+shader_parameter/block_size = 6
+shader_parameter/color_levels = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jamij"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nsg6j"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_yf5fn"]
+font_size = 54
+font_color = Color(0.9098039, 0.8901961, 0.85490197, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_57qmd"]
+font = ExtResource("3_b5gwo")
+font_size = 36
+font_color = Color(0.9098039, 0.8901961, 0.85490197, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jp1x"]
+content_margin_bottom = 38.0
+bg_color = Color(0.6431373, 0.60784316, 0.56078434, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dslam"]
+bg_color = Color(0.61589974, 0.43518737, 0.19736207, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_moj2y"]
+bg_color = Color(0.75686276, 0.54509807, 0.27058825, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_05nbr"]
 albedo_color = Color(0.61981034, 0.68230593, 0.42204976, 1)
@@ -256,38 +292,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("4_nsg6j")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/settings" unique_id=1358133923]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.3003472
-anchor_top = 0.09876543
-anchor_right = 0.6901042
-anchor_bottom = 0.8796296
-size_flags_horizontal = 3
-size_flags_vertical = 3
-mouse_filter = 0
-metadata/_edit_use_anchors_ = true
-
-[node name="Control" type="Control" parent="UI/settings/VBoxContainer" unique_id=1383053859]
-layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 2
-
-[node name="Label" type="Label" parent="UI/settings/VBoxContainer/Control" unique_id=53001419]
-z_index = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "There's nothing in there..."
-label_settings = SubResource("LabelSettings_g4v7s")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Panel" type="Panel" parent="UI/settings/VBoxContainer/Control" unique_id=1651792981]
+[node name="Panel" type="Panel" parent="UI/settings" unique_id=1651792981]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -295,7 +302,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
 
 [node name="ColorRect" type="ColorRect" parent="UI/settings" unique_id=1432620778]
 z_index = -1
@@ -308,14 +315,405 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="back" type="Button" parent="UI/settings" unique_id=701649767]
-layout_mode = 0
-anchor_right = 0.048611112
-anchor_bottom = 0.047839507
-offset_right = -48.0
-offset_bottom = -23.0
-mouse_filter = 2
+[node name="MarginContainer" type="MarginContainer" parent="UI/settings" unique_id=1964213848]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0069444445
+anchor_top = 0.13734567
+anchor_right = 0.9895833
+anchor_bottom = 0.25
+offset_top = 2.0000076
+offset_right = -2.0
+offset_bottom = -4.0
+mouse_filter = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/settings/MarginContainer" unique_id=493676136]
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 15
+metadata/_edit_use_anchors_ = true
+
+[node name="back" type="Button" parent="UI/settings/MarginContainer/HBoxContainer" unique_id=701649767]
+z_index = 3
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9098039, 0.8901961, 0.85490197, 1)
+theme_override_fonts/font = ExtResource("3_b5gwo")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jamij")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nsg6j")
+text = "звук"
+metadata/_edit_use_anchors_ = true
+
+[node name="back2" type="Button" parent="UI/settings/MarginContainer/HBoxContainer" unique_id=1245174666]
+z_index = 3
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9098039, 0.8901961, 0.85490197, 1)
+theme_override_fonts/font = ExtResource("3_b5gwo")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jamij")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nsg6j")
+text = "графика"
+metadata/_edit_use_anchors_ = true
+
+[node name="back3" type="Button" parent="UI/settings/MarginContainer/HBoxContainer" unique_id=1427159180]
+z_index = 3
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9098039, 0.8901961, 0.85490197, 1)
+theme_override_fonts/font = ExtResource("3_b5gwo")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jamij")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nsg6j")
+text = "применить"
+metadata/_edit_use_anchors_ = true
+
+[node name="back4" type="Button" parent="UI/settings/MarginContainer/HBoxContainer" unique_id=2097242494]
+z_index = 3
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9098039, 0.8901961, 0.85490197, 1)
+theme_override_fonts/font = ExtResource("3_b5gwo")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jamij")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nsg6j")
 text = "назад"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="UI/settings" unique_id=1902841410]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020833334
+anchor_right = 0.9947917
+anchor_bottom = 0.13425925
+theme_override_fonts/font = ExtResource("3_b5gwo")
+text = "Настройки"
+label_settings = SubResource("LabelSettings_yf5fn")
+metadata/_edit_use_anchors_ = true
+
+[node name="Control" type="Control" parent="UI/settings" unique_id=260030774]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1155.0
+offset_right = -1155.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="audio" type="Control" parent="UI/settings/Control" unique_id=1326550927]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="UI/settings/Control/audio" unique_id=921824087]
+z_index = 15
+layout_mode = 0
+anchor_left = 0.0017361111
+anchor_top = 0.27469134
+anchor_right = 1.0
+anchor_bottom = 1.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+metadata/_edit_use_anchors_ = true
+
+[node name="Control" type="Control" parent="UI/settings/Control/audio/MarginContainer2" unique_id=1298312035]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/settings/Control/audio/MarginContainer2/Control" unique_id=1358133923]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Control" type="Control" parent="UI/settings/Control/audio/MarginContainer2/Control/VBoxContainer" unique_id=1764144303]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="UI/settings/Control/audio/MarginContainer2/Control/VBoxContainer/Control" unique_id=1110226346]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5004421
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Глобальная Громкость"
+label_settings = SubResource("LabelSettings_57qmd")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="UI/settings/Control/audio/MarginContainer2/Control/VBoxContainer/Control" unique_id=1425041439]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.48099026
+anchor_right = 0.99469495
+anchor_bottom = 0.21276602
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_57qmd")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="HSlider" type="HSlider" parent="UI/settings/Control/audio/MarginContainer2/Control/VBoxContainer/Control" unique_id=1962193070]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5004421
+anchor_top = 0.21276599
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_6jp1x")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_dslam")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_moj2y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Control2" type="Control" parent="UI/settings/Control/audio/MarginContainer2/Control/VBoxContainer" unique_id=737257842]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="UI/settings/Control/audio/MarginContainer2/Control/VBoxContainer/Control2" unique_id=250113826]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5004421
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "музыка"
+label_settings = SubResource("LabelSettings_57qmd")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="UI/settings/Control/audio/MarginContainer2/Control/VBoxContainer/Control2" unique_id=1404957444]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.48099026
+anchor_right = 0.99469495
+anchor_bottom = 0.21276602
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_57qmd")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="HSlider" type="HSlider" parent="UI/settings/Control/audio/MarginContainer2/Control/VBoxContainer/Control2" unique_id=304477863]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5004421
+anchor_top = 0.21276599
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_6jp1x")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_dslam")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_moj2y")
+metadata/_edit_use_anchors_ = true
+
+[node name="graphics" type="Control" parent="UI/settings/Control" unique_id=1693253984]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 2.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/settings/Control/graphics" unique_id=903932650]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.019097222
+anchor_top = 0.27469134
+anchor_right = 0.9826389
+anchor_bottom = 1.0015432
+scroll_vertical = 281
+vertical_scroll_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer2" type="MarginContainer" parent="UI/settings/Control/graphics/ScrollContainer" unique_id=411469679]
+z_index = 15
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2" unique_id=1771133725]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Control" type="Control" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer" unique_id=443454715]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control" unique_id=887205303]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5004421
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "режим экрана"
+label_settings = SubResource("LabelSettings_57qmd")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="OptionButton" type="OptionButton" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control" unique_id=2002165551]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.390558
+anchor_right = 1.0
+anchor_bottom = 0.67811173
+grow_horizontal = 2
+grow_vertical = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "Полноэкранный"
+popup/item_0/id = 0
+popup/item_1/text = "оконный"
+popup/item_1/id = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Control2" type="Control" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer" unique_id=1563869664]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control2" unique_id=771540702]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5004421
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "разрешение экрана"
+label_settings = SubResource("LabelSettings_57qmd")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="OptionButton" type="OptionButton" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control2" unique_id=973870555]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.390558
+anchor_right = 1.0
+anchor_bottom = 0.67811173
+grow_horizontal = 2
+grow_vertical = 2
+selected = 0
+item_count = 4
+popup/item_0/text = "2560 × 1440 Высокое"
+popup/item_0/id = 0
+popup/item_1/text = "1920 × 1080 Стандартное"
+popup/item_1/id = 1
+popup/item_2/text = "1600 × 900 Среднее"
+popup/item_2/id = 2
+popup/item_3/text = "1280 × 720 Низкое"
+popup/item_3/id = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="Control3" type="Control" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer" unique_id=1497391434]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control3" unique_id=993940983]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5004421
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "качество графики"
+label_settings = SubResource("LabelSettings_57qmd")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="OptionButton" type="OptionButton" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control3" unique_id=881569536]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.390558
+anchor_right = 1.0
+anchor_bottom = 0.67811173
+grow_horizontal = 2
+grow_vertical = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Высокое"
+popup/item_0/id = 0
+popup/item_1/text = "Среднее"
+popup/item_1/id = 1
+popup/item_2/text = "Низкое"
+popup/item_2/id = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Control4" type="Control" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer" unique_id=1028190626]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control4" unique_id=2020227256]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5004421
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Сглаживание (Anti-Aliasing)"
+label_settings = SubResource("LabelSettings_57qmd")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="OptionButton" type="OptionButton" parent="UI/settings/Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control4" unique_id=171620812]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.390558
+anchor_right = 1.0
+anchor_bottom = 0.67811173
+grow_horizontal = 2
+grow_vertical = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "4× MSAA"
+popup/item_0/id = 0
+popup/item_1/text = "2× MSAA"
+popup/item_1/id = 1
+popup/item_2/text = "Выключено"
+popup/item_2/id = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="AZSModel" type="Node3D" parent="." unique_id=790634665]
@@ -1231,4 +1629,7 @@ shadow_enabled = true
 [connection signal="pressed" from="Buttons/Play" to="Buttons" method="play"]
 [connection signal="pressed" from="Buttons/Play2" to="Buttons" method="settings"]
 [connection signal="pressed" from="Buttons/Play3" to="Buttons" method="quit"]
-[connection signal="pressed" from="UI/settings/back" to="Buttons" method="_on_back_pressed"]
+[connection signal="pressed" from="UI/settings/MarginContainer/HBoxContainer/back" to="UI/settings" method="_on_back_pressed"]
+[connection signal="pressed" from="UI/settings/MarginContainer/HBoxContainer/back2" to="UI/settings" method="_on_back_2_pressed"]
+[connection signal="pressed" from="UI/settings/MarginContainer/HBoxContainer/back3" to="UI/settings" method="_on_back_3_pressed"]
+[connection signal="pressed" from="UI/settings/MarginContainer/HBoxContainer/back4" to="Buttons" method="_on_back_pressed"]
