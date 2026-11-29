@@ -32,12 +32,15 @@ func _process(delta: float) -> void:
 			resolution2 = 720
 	match $Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control3/OptionButton.get_selected_id():
 		0: # Высокое
+			graphics = 1.0
 			get_viewport().scaling_3d_scale = 1.0
 
 		1: # Среднее
+			graphics = 0.8
 			get_viewport().scaling_3d_scale = 0.8
 
 		2: # Низкое
+			graphics = 0.6
 			get_viewport().scaling_3d_scale = 0.6
 	anti_alasing = $Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control4/OptionButton.get_selected_id()
 
