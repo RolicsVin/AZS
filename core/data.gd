@@ -22,6 +22,18 @@ var dialog_flags: Dictionary[String, bool] = {}
 var decision_flags: Dictionary[String, bool] = {}
 
 
+var globalVolume = 50
+var settings: Array = [
+	0,       # Режим экрана
+	0,    # Ширина
+	0,    # Высота
+	0,       # Качество графики
+	0,       # Сглаживание
+	1,     # Общая громкость
+	0       # Громкость музыки
+]
+
+
 ## Применяет изменения атомарно: либо все показатели обновляются, либо ни один.
 func apply_delta(money_delta: int, respect_delta: int, fuel_delta: int = 0) -> bool:
 	if absi(money_delta) > MAX_DELTA or absi(respect_delta) > MAX_DELTA or absi(fuel_delta) > MAX_DELTA:
@@ -111,3 +123,16 @@ func reset(start_money: int = 0, start_respect: int = 0, start_fuel: int = 100) 
 	decision_flags.clear()
 	state_changed.emit(money, respect)
 	fuel_changed.emit(fuel)
+
+#Применяет параметры графики
+func apply_graphic(mode: int = 0, resolution1: int = 0, resolution2: int = 0, graphic: int = 1, anti_aliasing: int = 0) -> void:
+	
+	match mode:
+		0: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		1: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	DisplayServer.window_set_size(Vector2i(resolution1, resolution2))
+	get_viewport().scaling_3d_scale = graphic
+	match anti_aliasing:
+		0: get_viewport().msaa_3d = Viewport.MSAA_4X
+		1: get_viewport().msaa_3d = Viewport.MSAA_2X
+		2: get_viewport().msaa_3d = Viewport.MSAA_DISABLED
