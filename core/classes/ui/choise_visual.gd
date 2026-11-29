@@ -167,7 +167,7 @@ func _draw() -> void:
 	if circular_container == null:
 		return
 
-	var center := to_local(_container.get_global_rect().get_center())
+	var center := get_global_transform_with_canvas().affine_inverse() * _container.get_global_rect().get_center()
 	var wheel_radius := circular_container.radius
 	draw_arc(center, wheel_radius, 0.0, TAU, 128, wheel_color, wheel_width, true)
 
