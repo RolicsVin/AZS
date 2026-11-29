@@ -2,12 +2,17 @@ extends Control
 
 func _ready() -> void:
 	pass
+	$Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control/OptionButton.select(Data.settings[0])
+	$Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control2/OptionButton.select(Data.settings[1])
+	$Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control3/OptionButton.select(Data.settings[2])
+	$Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control4/OptionButton.select(Data.settings[3])
 var anti_alasing = 0
 @onready var mode = $Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control/OptionButton.get_selected_id()
 var resolution1 = 0
 var resolution2 = 0
 var graphics = 0
 func _process(delta: float) -> void:
+	
 	$Control/audio/MarginContainer2/Control/VBoxContainer/Control/Label2.text = str($Control/audio/MarginContainer2/Control/VBoxContainer/Control/HSlider.value)
 	$Control/audio/MarginContainer2/Control/VBoxContainer/Control2/Label2.text = str($Control/audio/MarginContainer2/Control/VBoxContainer/Control2/HSlider.value)
 	Data.globalVolume = $Control/audio/MarginContainer2/Control/VBoxContainer/Control/HSlider.value
@@ -37,6 +42,7 @@ func _process(delta: float) -> void:
 	anti_alasing = $Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control4/OptionButton.get_selected_id()
 
 
+
 func _on_back_pressed() -> void:
 	var tween = create_tween().set_trans(Tween.TRANS_CIRC)
 	tween.tween_property($Control, "global_position", Vector2(8, 8), 0.5)
@@ -50,3 +56,11 @@ func _on_back_2_pressed() -> void:
 
 func _on_back_3_pressed() -> void:
 	Data.apply_graphic(mode, resolution1, resolution2, graphics, anti_alasing)
+	Data.settings = [
+	mode,
+	$Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control2/OptionButton.get_selected_id(),
+	$Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control3/OptionButton.get_selected_id(),
+	$Control/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control4/OptionButton.get_selected_id(),
+	$Control/audio/MarginContainer2/Control/VBoxContainer/Control/HSlider.value,
+	$Control/audio/MarginContainer2/Control/VBoxContainer/Control2/HSlider.value
+	]
