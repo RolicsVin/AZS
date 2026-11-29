@@ -9,4 +9,5 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
-	$MarginContainer2/Control/VBoxContainer/Control/Label2.text = str($MarginContainer2/Control/VBoxContainer/Control/HSlider.value)
+	$audio/MarginContainer2/Control/VBoxContainer/Control/Label2.text = str($audio/MarginContainer2/Control/VBoxContainer/Control/HSlider.value)
+	$audio/MarginContainer2/Control/VBoxContainer/Control2/Label2.text = str($audio/MarginContainer2/Control/VBoxContainer/Control2/HSlider.value)
