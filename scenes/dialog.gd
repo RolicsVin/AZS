@@ -13,7 +13,7 @@ signal world_flag_requested(flag_name: String, value: bool)
 ## Контейнер, в котором ChoiceVisual размещает варианты ответа.
 @export var container: CircularContainer
 ## Компонент отображения и подтверждения вариантов ответа.
-@export var choice_visual: ChoiceVisual
+@export var choice_visual: ChoiseVisual
 ## Камера, переключение режимов которой блокируется на время диалога.
 @export var camera: Camera3D
 
