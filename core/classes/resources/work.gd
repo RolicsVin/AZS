@@ -88,8 +88,8 @@ func insert_cars_after(source_car: Car, cars_by_offset: Dictionary) -> bool:
 		push_warning("Work '%s': исходная машина '%s' отсутствует в sequence." % [name, source_car.name])
 		return false
 
-	# Большие смещения обрабатываются первыми: вставки в конец не сдвигают
-	# рассчитанные позиции для меньших смещений.
+	# Сортировка по возрастанию сохраняет порядок смещений даже тогда,
+	# когда несколько больших значений одновременно упираются в конец sequence.
 	var offsets: Array[int] = []
 	for key in cars_by_offset.keys():
 		if typeof(key) != TYPE_INT or int(key) < 1:
@@ -97,22 +97,27 @@ func insert_cars_after(source_car: Car, cars_by_offset: Dictionary) -> bool:
 			continue
 		offsets.append(int(key))
 	offsets.sort()
-	offsets.reverse()
 
+	var inserted_count := 0
 	var inserted_any := false
+	var original_size := sequence.size()
 	for offset in offsets:
 		var cars: Variant = cars_by_offset[offset]
 		if not cars is Array:
 			push_warning("Work '%s': значение для смещения %d должно быть массивом Car." % [name, offset])
 			continue
 
-		var insert_index: int = mini(source_index + offset, sequence.size())
+		var target_index: int = mini(source_index + offset, original_size)
+		var insert_index: int = target_index + inserted_count
 		for candidate in cars:
 			if not candidate is Car or not is_instance_valid(candidate):
 				push_warning("Work '%s': пропущен некорректный элемент для смещения %d." % [name, offset])
 				continue
 			if candidate.get_parent() != self:
 				push_warning("Work '%s': Car '%s' должен быть дочерним узлом Work." % [name, candidate.name])
+				continue
+			if not candidate.validate_configuration():
+				push_warning("Work '%s': Car '%s' имеет некорректную конфигурацию." % [name, candidate.name])
 				continue
 
 			var car_path: NodePath = get_path_to(candidate)
@@ -122,6 +127,7 @@ func insert_cars_after(source_car: Car, cars_by_offset: Dictionary) -> bool:
 
 			sequence.insert(insert_index, car_path)
 			insert_index += 1
+			inserted_count += 1
 			inserted_any = true
 
 	return inserted_any
