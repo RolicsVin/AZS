@@ -550,20 +550,20 @@ size_flags_vertical = 3
 mouse_filter = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = -278
+theme_override_constants/margin_bottom = 20
 metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/settings/graphics/ScrollContainer/MarginContainer2" unique_id=1771133725]
-custom_maximum_size = Vector2(-1, 762.53)
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
+size_flags_vertical = 1
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Control" type="Control" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer" unique_id=443454715]
+custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 1
 
 [node name="Label" type="Label" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control" unique_id=887205303]
 layout_mode = 1
@@ -596,8 +596,9 @@ popup/item_1/id = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Control2" type="Control" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer" unique_id=1563869664]
+custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 1
 
 [node name="Label" type="Label" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control2" unique_id=771540702]
 layout_mode = 1
@@ -634,8 +635,9 @@ popup/item_3/id = 3
 metadata/_edit_use_anchors_ = true
 
 [node name="Control3" type="Control" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer" unique_id=1497391434]
+custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 1
 
 [node name="Label" type="Label" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control3" unique_id=993940983]
 layout_mode = 1
@@ -670,8 +672,9 @@ popup/item_2/id = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Control4" type="Control" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer" unique_id=1028190626]
+custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 1
 
 [node name="Label" type="Label" parent="UI/settings/graphics/ScrollContainer/MarginContainer2/VBoxContainer/Control4" unique_id=2020227256]
 layout_mode = 1
@@ -705,10 +708,6 @@ popup/item_2/text = "Выключено"
 popup/item_2/id = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Control" type="Control" parent="UI/settings/graphics/ScrollContainer/MarginContainer2" unique_id=2034741088]
-layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 2
 
 [node name="AZSModel" type="Node3D" parent="." unique_id=790634665]
 transform = Transform3D(-0.24, 0, -3.623899e-08, 0, 0.24, 0, 3.623899e-08, 0, -0.24, 0.06416154, 0, -7.4928384)
