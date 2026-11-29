@@ -1592,7 +1592,6 @@ metadata/_custom_type_script = "uid://rfq1ncy2ix6k"
 
 [node name="Car3" type="Node3D" parent="Work" unique_id=1745959341 node_paths=PackedStringArray("anim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006052017, 0, -5.583511)
-visible = false
 script = ExtResource("3_lnu2h")
 character = ExtResource("5_g3qou")
 anim = NodePath("AnimationPlayer")
