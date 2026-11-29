@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="Character" format=3 uid="uid://c3akg18vklqt0"]
+
+[ext_resource type="Script" uid="uid://8nrd34x813vr" path="res://core/classes/resources/event.gd" id="1_ojq22"]
+[ext_resource type="Script" uid="uid://xy3l37ktt48x" path="res://core/classes/resources/choise.gd" id="2_28jj3"]
+[ext_resource type="Script" uid="uid://cqdq3s3etltn0" path="res://core/classes/resources/linear_dialog.gd" id="3_opt36"]
+[ext_resource type="Script" uid="uid://tic1p5mu7nxj" path="res://core/classes/resources/character.gd" id="4_j2tji"]
+[ext_resource type="Script" uid="uid://cahwygdnwiud5" path="res://core/classes/resources/start_dialog_rule.gd" id="5_lnih7"]
+
+[sub_resource type="Resource" id="Resource_jhtfx"]
+script = ExtResource("2_28jj3")
+name = "choise"
+choises = Dictionary[String, String]({
+"(Агрессивно) Может, вместо шашлыков наконец займёшься работой?": "agro",
+"(Пассивный) А если твой начальник узнает, что ты опять сбежал?": "good"
+})
+metadata/_custom_type_script = "uid://xy3l37ktt48x"
+
+[sub_resource type="Resource" id="Resource_o3ulk"]
+script = ExtResource("3_opt36")
+name = "start"
+replicas = Array[String](["Работник ЖКХ: Доров начальник. ", "Работник ЖКХ: разговор есть", "Игрок: Слушаю.", "Работник ЖКХ: Ситуация такая. У меня сегодня выходной... Ну, должен был быть. А эти идиоты на работе опять придумали какую-то проверку.", "Работник ЖКХ: Мне бы немного бензина, чтобы доехать до места. Там мужики уже шашлыки готовят, мясо купили, мангал поставили. А я тут сижу!", "Игрок: И что мне с этого?", "Работник ЖКХ: Ну, во-первых, я человек хороший. Во-вторых, машину могу у тебя оставить. Она тут постоит, пока я пешком схожу. А в-третьих, да пошла эта работа", "Работник ЖКХ: Слыхал, ты почтальону помог. Молодец! Хоть кто-то у нас нормальный остался. Он, правда, потом полчаса всем рассказывал, какой ты замечательный. Я бы на его месте столько не благодарил."])
+next_choise = "choise"
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_r2n6p"]
+script = ExtResource("3_opt36")
+name = "start1"
+replicas = Array[String](["Работник ЖКХ: Доров начальник. ", "Работник ЖКХ: разговор есть", "Игрок: Слушаю.", "Работник ЖКХ: Ситуация такая. У меня сегодня выходной... Ну, должен был быть. А эти идиоты на работе опять придумали какую-то проверку.", "Работник ЖКХ: Мне бы немного бензина, чтобы доехать до места. Там мужики уже шашлыки готовят, мясо купили, мангал поставили. А я тут сижу!", "Игрок: И что мне с этого?", "Работник ЖКХ: Ну, во-первых, я человек хороший. Во-вторых, машину могу у тебя оставить. Она тут постоит, пока я пешком схожу. А в-третьих, да пошла эта работа", "Работник ЖКХ: Почтальону, говорят, отказал? Ну... Я его понимаю, конечно. Но ты тоже не обязан всем подряд помогать. Хотя мне бы сейчас очень"])
+next_choise = "choise"
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_deyyv"]
+script = ExtResource("3_opt36")
+name = "good"
+replicas = Array[String](["Работник ЖКХ: Да он и так всё знает! У нас с ним уже отношения такие... Он делает вид, что платит мне зарплату, я делаю вид, что работаю.", "Ну так что? Немного бензина найдётся? Я ведь не на край света еду."])
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_vnd7u"]
+script = ExtResource("3_opt36")
+name = "agro"
+replicas = Array[String](["Работник ЖКХ: Ой, да начинается! Ты мне ещё про трудовую дисциплину расскажи. Я двадцать лет на этих трубах горбачусь! Думаешь, легко?", "Работник ЖКХ: Ладно, понял. Не буду мешать. Пойду страдать дальше."])
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_fccuv"]
+script = ExtResource("3_opt36")
+name = "friendly"
+replicas = Array[String](["Работник ЖКХ: О! Вот это я понимаю, человек! Золотой ты человек!", "Работник ЖКХ: Слушай, если когда-нибудь труба потечёт или батарея перестанет греть — звони. Что-нибудь придумаем. Я ведь не только ныть умею!"])
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_g3qou"]
+script = ExtResource("5_lnih7")
+flag_name = "pochtalion_fuel_given"
+dialog_name = "start"
+flag_source = 1
+metadata/_custom_type_script = "uid://cahwygdnwiud5"
+
+[sub_resource type="Resource" id="Resource_ojq22"]
+script = ExtResource("5_lnih7")
+flag_name = "pochtalion_fuel_denied"
+dialog_name = "start1"
+flag_source = 1
+metadata/_custom_type_script = "uid://cahwygdnwiud5"
+
+[resource]
+script = ExtResource("4_j2tji")
+resume = "О себе, значит
+
+Ну, мужик я простой. Работаю в ЖКХ, уже лет двадцать, наверное.
+Работа, конечно, дрянь. То трубы прорвало, то подъезд засрали, то
+начальник опять чего-нибудь придумал. А виноват, как всегда, я.
+
+Хотя, если честно, жаловаться особо не на что. Зарплата приходит,
+дома тепло, жена не пилит... Ну, почти не пилит.
+
+Вообще, я считаю, что человеку много не надо. Нормальные выходные,
+хорошая компания, мясо на мангале и чтобы никто не звонил по
+рабочим вопросам. Вот это жизнь!
+
+Кстати, скоро у нас с мужиками шашлыки намечаются. Давно
+планировали, а тут ещё эта история с бензином. Может, поможете
+с одной бумажкой? А машину я у вас оставлю, никуда она не денется.
+Пешком дойду, не барин.
+
+Ладно, не буду грузить. И так жизнь тяжёлая."
+social_networks = Array[String](["Работник ЖКХ
+
+3 дня назад · Фото
+
+Вот это я понимаю — культурный отдых! Мясо, друзья, природа. А не вот это ваше сидение в офисе с бумажками.
+
+Доктор обещал заглянуть, говорит, что ему тоже надо отдохнуть. Надеюсь, хоть сегодня не будет рассказывать про свои болячки.
+
+P.S. Кто опять забрал мой складной стул?!", "Работник ЖКХ
+
+10 дней назад · Публичная запись
+
+Опять вызвали на работу в выходной. У них там что, других людей нет? Я вообще-то тоже человек! У меня семья, отдых, планы!
+
+Сказал начальнику, что у меня давление. Он ответил, что у него тоже. Ну и что мне теперь, с ним на больничный идти?"])
+start_dialog = "start"
+start_dialog_rules = Array[ExtResource("5_lnih7")]([SubResource("Resource_g3qou"), SubResource("Resource_ojq22")])
+dialogs = Array[ExtResource("3_opt36")]([SubResource("Resource_o3ulk"), SubResource("Resource_r2n6p"), SubResource("Resource_deyyv"), SubResource("Resource_vnd7u"), SubResource("Resource_fccuv")])
+choises = Array[ExtResource("2_28jj3")]([SubResource("Resource_jhtfx")])
+metadata/_custom_type_script = "uid://tic1p5mu7nxj"
