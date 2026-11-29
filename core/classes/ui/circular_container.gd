@@ -72,9 +72,12 @@ func _arrange_children() -> void:
 
 		# Подпись целиком располагается снаружи окружности:
 		# справа от неё для правых секторов и слева для левых.
+		var label_x := anchor.x + label_gap
+		if radial_direction.x < 0.0:
+			label_x = anchor.x - label_gap - child.size.x
+
 		var position := Vector2(
-			anchor.x + label_gap if radial_direction.x >= 0.0
-			else anchor.x - label_gap - child.size.x,
+			label_x,
 			anchor.y - child.size.y * 0.5
 		)
 
