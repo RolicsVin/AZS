@@ -2,11 +2,18 @@
 @tool
 class_name CircularContainer extends Container
 
-## Максимальный радиус окружности. Фактический радиус подстраивается под размер контейнера.
+## Радиус окружности.
 @export_range(0.0, 2000.0, 1.0, "or_greater")
 var radius: float = 100.0:
 	set(value):
 		radius = value
+		queue_sort()
+
+## Расстояние между окружностью и ближайшим краем подписи.
+@export_range(0.0, 100.0, 1.0)
+var label_gap: float = 12.0:
+	set(value):
+		label_gap = value
 		queue_sort()
 
 ## Начальный угол в градусах.
@@ -40,7 +47,7 @@ func _arrange_children() -> void:
 	var children: Array[Control] = []
 
 	for child in get_children():
-		if child is Control and not child.top_level and not child.is_queued_for_deletion():
+		if child is Control and not child.top_level:
 			children.append(child)
 
 	var count := children.size()
@@ -50,32 +57,34 @@ func _arrange_children() -> void:
 	var center := size / 2.0
 	var direction := 1.0 if clockwise else -1.0
 
-	# Учитываем реальные минимальные размеры подписей, чтобы они не выходили
-	# за границы контейнера при любом количестве вариантов.
-	var max_child_width := 0.0
-	var max_child_height := 0.0
-	for child in children:
-		var minimum_size := child.get_combined_minimum_size()
-		max_child_width = maxf(max_child_width, minimum_size.x)
-		max_child_height = maxf(max_child_height, minimum_size.y)
-
-	var available_radius_x := maxf(0.0, (size.x - max_child_width) * 0.5)
-	var available_radius_y := maxf(0.0, (size.y - max_child_height) * 0.5)
-	var actual_radius := minf(radius, minf(available_radius_x, available_radius_y))
-
 	for i in range(count):
 		var child := children[i]
-		var child_size := child.get_combined_minimum_size()
+		# Container должен учитывать реальный размер текста, а не размер
+		# Control до первого прохода сортировки.
+		child.size = child.get_combined_minimum_size()
 
 		var angle := deg_to_rad(
 			start_angle + rotation_offset +
 			direction * (360.0 / count) * i
 		)
+		var radial_direction := Vector2(cos(angle), sin(angle))
+		var anchor := center + radial_direction * radius
 
-		var position := center + Vector2(cos(angle), sin(angle)) * actual_radius
-		position -= child_size * 0.5
+		# Подпись целиком располагается снаружи окружности:
+		# справа от неё для правых секторов и слева для левых.
+		var label_x := anchor.x + label_gap
+		if radial_direction.x < 0.0:
+			label_x = anchor.x - label_gap - child.size.x
 
-		fit_child_in_rect(child, Rect2(position, child_size))
+		var position := Vector2(
+			label_x,
+			anchor.y - child.size.y * 0.5
+		)
+
+		fit_child_in_rect(
+			child,
+			Rect2(position, child.size)
+		)
 
 
 func _notification_resized() -> void:
