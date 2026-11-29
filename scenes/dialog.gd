@@ -7,8 +7,8 @@ signal dialog_started
 signal dialog_finished
 ## Запрашивает применение изменения репутации; само состояние изменяет Game.
 signal respect_reward_requested(delta: int)
-## Запрашивает запись выбранного игроком флага; состояние изменяет Game.
-signal world_flag_requested(flag_name: String, value: bool)
+## Запрашивает запись флага, возникшего из выбора реплики.
+signal dialog_flag_requested(flag_name: String, value: bool)
 
 ## Контейнер, в котором ChoiceVisual размещает варианты ответа.
 @export var container: CircularContainer
@@ -40,8 +40,8 @@ var _choice_by_name: Dictionary[String, Choise] = {}
 var _choice_dialog_names: Array[String] = []
 ## Изменения репутации, соответствующие вариантам текущего выбора.
 var _choice_respect_rewards: Array[int] = []
-## Имена флагов, соответствующие вариантам текущего выбора.
-var _choice_world_flags: Array[String] = []
+## Флаги диалоговых ветвей, соответствующие вариантам текущего выбора.
+var _choice_dialog_flags: Array[String] = []
 ## Идентификаторы персонажей, чьи диалоги уже завершены этим экземпляром Dialog.
 var _finished_characters: Dictionary = {}
 
@@ -130,7 +130,6 @@ func next_replica() -> void:
 func confirm_choice() -> void:
 	if not is_active or choice_visual == null:
 		return
-
 	choice_visual.confirm()
 
 
@@ -149,8 +148,6 @@ func _play_dialog(dialog_name: String) -> bool:
 
 	replica_index = -1
 	current_dialog = dialog
-
-	# Не ждём следующего нажатия: первая реплика появляется сразу при переходе.
 	next_replica()
 	return true
 
@@ -158,7 +155,6 @@ func _play_dialog(dialog_name: String) -> bool:
 ## Показывает варианты ответа и переводит систему в состояние ожидания выбора.
 func _show_choices(choice_name: String) -> void:
 	_clear_choices()
-	# Переход к Choise — часть того же диалога, а не его завершение.
 	is_active = true
 	is_waiting_for_choice = true
 
@@ -182,7 +178,7 @@ func _show_choices(choice_name: String) -> void:
 		answers.append(str(answer_text))
 		_choice_dialog_names.append(target_dialog)
 		_choice_respect_rewards.append(choice.respect_rewards.get(target_dialog, 0))
-		_choice_world_flags.append(choice.decision_flags.get(target_dialog, ""))
+		_choice_dialog_flags.append(choice.decision_flags.get(target_dialog, ""))
 
 	choice_visual.display_choices(answers)
 	if not choice_visual.visible:
@@ -199,13 +195,13 @@ func _on_choice_confirmed(choice_index: int) -> void:
 
 	var next_dialog_name := _choice_dialog_names[choice_index]
 	var respect_delta: int = _choice_respect_rewards[choice_index]
-	var flag_name: String = _choice_world_flags[choice_index]
+	var flag_name: String = _choice_dialog_flags[choice_index]
 	is_waiting_for_choice = false
 	choice_visual.hide()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 	if not flag_name.is_empty():
-		world_flag_requested.emit(flag_name, true)
+		dialog_flag_requested.emit(flag_name, true)
 	if respect_delta != 0:
 		respect_reward_requested.emit(respect_delta)
 
@@ -223,7 +219,7 @@ func _finish_dialog() -> void:
 	is_waiting_for_choice = false
 	_choice_dialog_names.clear()
 	_choice_respect_rewards.clear()
-	_choice_world_flags.clear()
+	_choice_dialog_flags.clear()
 	_clear_choices()
 	$Label.text = ""
 
@@ -234,7 +230,6 @@ func _finish_dialog() -> void:
 	if character != null:
 		_finished_characters[character.get_instance_id()] = true
 
-	# После диалога возвращаем обычное переключение режимов камеры.
 	if is_instance_valid(camera):
 		camera.mode_switching_enabled = true
 
@@ -267,6 +262,6 @@ func _build_resource_indexes() -> void:
 func _clear_choices() -> void:
 	_choice_dialog_names.clear()
 	_choice_respect_rewards.clear()
-	_choice_world_flags.clear()
+	_choice_dialog_flags.clear()
 	if choice_visual != null:
 		choice_visual.clear()
