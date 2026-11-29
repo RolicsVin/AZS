@@ -14,8 +14,8 @@ choises = Dictionary[String, String]({
 "Мне плевать на твои письма. Ищи бензин в другом месте": "agro"
 })
 decision_flags = Dictionary[String, String]({
-"agro": "pochtalion",
-"good": "pochtalion"
+"agro": "pochtalion_refused",
+"good": "pochtalion_helped"
 })
 metadata/_custom_type_script = "uid://xy3l37ktt48x"
 

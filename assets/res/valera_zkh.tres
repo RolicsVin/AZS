@@ -49,14 +49,13 @@ metadata/_custom_type_script = "uid://cqdq3s3etltn0"
 
 [sub_resource type="Resource" id="Resource_g3qou"]
 script = ExtResource("5_lnih7")
-flag_name = "pochtalion"
+flag_name = "pochtalion_helped"
 dialog_name = "start"
 metadata/_custom_type_script = "uid://cahwygdnwiud5"
 
 [sub_resource type="Resource" id="Resource_ojq22"]
 script = ExtResource("5_lnih7")
-flag_name = "pochtalion"
-expected_value = false
+flag_name = "pochtalion_refused"
 dialog_name = "start1"
 metadata/_custom_type_script = "uid://cahwygdnwiud5"
 
