@@ -9,17 +9,24 @@ var event_gap_max: int = 3 ## Максимум машин до вставки с
 
 
 func _ready() -> void:
-	# Копируем последовательность: вставки не должны менять общий ресурс сцены
+	# Копируем последовательность: вставки не должны менять общий ресурс сцены.
 	sequence = sequence.duplicate()
 
-	# Work подписывается на запросы событий, не заставляя Car знать о родителе.
+	# Work принимает запросы на добавление событий и автомобилей от своих машин.
 	for child in get_children():
-		if child is Car and not child.event_requested.is_connected(_on_car_event_requested):
-			child.event_requested.connect(_on_car_event_requested.bind(child))
+		if child is Car:
+			if not child.event_requested.is_connected(_on_car_event_requested):
+				child.event_requested.connect(_on_car_event_requested.bind(child))
+			if not child.sequence_extension_requested.is_connected(_on_car_sequence_extension_requested):
+				child.sequence_extension_requested.connect(_on_car_sequence_extension_requested)
 
 
 func _on_car_event_requested(event: Event, car: Car) -> void:
 	add_event_after(car, event)
+
+
+func _on_car_sequence_extension_requested(cars_by_offset: Dictionary, source_car: Car) -> void:
+	insert_cars_after(source_car, cars_by_offset)
 
 
 func get_sequence_item(index: int) -> Variant:
@@ -53,7 +60,7 @@ func validate_sequence() -> bool:
 	return valid
 
 
-## Вставляет событие в последовательность по индексу; -1 или индекс за концом — в конец
+## Вставляет событие в последовательность по индексу; -1 или индекс за концом — в конец.
 func insert_event_at(index: int, event: Event) -> bool:
 	if event == null or not event.validate_configuration():
 		return false
@@ -65,6 +72,59 @@ func insert_event_at(index: int, event: Event) -> bool:
 	else:
 		sequence.insert(index, event)
 	return true
+
+
+## Добавляет автомобили относительно позиции исходной машины в текущей последовательности.
+## Ключ словаря — смещение; значения одного ключа вставляются в порядке массива.
+func insert_cars_after(source_car: Car, cars_by_offset: Dictionary) -> bool:
+	if source_car == null or not is_instance_valid(source_car):
+		push_warning("Work '%s': исходный автомобиль отсутствует." % name)
+		return false
+	if cars_by_offset.is_empty():
+		return true
+
+	var source_index: int = sequence.find(get_path_to(source_car))
+	if source_index == -1:
+		push_warning("Work '%s': исходная машина '%s' отсутствует в sequence." % [name, source_car.name])
+		return false
+
+	# Большие смещения обрабатываются первыми: вставки в конец не сдвигают
+	# рассчитанные позиции для меньших смещений.
+	var offsets: Array[int] = []
+	for key in cars_by_offset.keys():
+		if typeof(key) != TYPE_INT or int(key) < 1:
+			push_warning("Work '%s': ключ смещения должен быть целым числом >= 1." % name)
+			continue
+		offsets.append(int(key))
+	offsets.sort()
+	offsets.reverse()
+
+	var inserted_any := false
+	for offset in offsets:
+		var cars: Variant = cars_by_offset[offset]
+		if not cars is Array:
+			push_warning("Work '%s': значение для смещения %d должно быть массивом Car." % [name, offset])
+			continue
+
+		var insert_index: int = mini(source_index + offset, sequence.size())
+		for candidate in cars:
+			if not candidate is Car or not is_instance_valid(candidate):
+				push_warning("Work '%s': пропущен некорректный элемент для смещения %d." % [name, offset])
+				continue
+			if candidate.get_parent() != self:
+				push_warning("Work '%s': Car '%s' должен быть дочерним узлом Work." % [name, candidate.name])
+				continue
+
+			var car_path: NodePath = get_path_to(candidate)
+			if sequence.has(car_path):
+				push_warning("Work '%s': Car '%s' уже присутствует в sequence." % [name, candidate.name])
+				continue
+
+			sequence.insert(insert_index, car_path)
+			insert_index += 1
+			inserted_any = true
+
+	return inserted_any
 
 
 ## Вставляет событие после нескольких следующих машин (диапазон задаётся event_gap_min/max).
