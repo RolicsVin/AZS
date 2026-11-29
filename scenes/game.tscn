@@ -627,56 +627,99 @@ bind/20/name = &"legl.002"
 bind/20/bone = -1
 bind/20/pose = Transform3D(-0.16367376, 0.09005295, -0.98239577, -1.2512203e-07, -0.9958246, -0.09128393, -0.98651433, -0.014940792, 0.16299047, -0.0565205, -0.0023281977, -0.00035565312)
 
-[sub_resource type="Resource" id="Resource_x2ts8"]
+[sub_resource type="Resource" id="Resource_rruoc"]
 script = ExtResource("3_vtaks")
 name = "choise"
 choises = Dictionary[String, String]({
-"(Агрессивно) Не надо мне тут рассказывать про спасение жизней. Проваливай": "agro",
-"(Дружелюбный) Если речь о здоровье человека, я постараюсь помочь": "friendly",
-"(Пассивный) Что за пациент? Почему ты не можешь вызвать скорую?": "passive"
+"(Агрессивно) Может, хватит умничать? Говори нормально": "agro",
+"(Дружелюбно) Звучит интересно. Надеюсь, у тебя всё получится": "friendly",
+"(Пассивно) А ты уверен, что твой проект вообще кому-то нужен?": "passive"
 })
 metadata/_custom_type_script = "uid://xy3l37ktt48x"
 
-[sub_resource type="Resource" id="Resource_rundi"]
+[sub_resource type="Resource" id="Resource_tdesx"]
 script = ExtResource("4_kvpfn")
-name = "start"
-replicas = Array[String](["Врач: Добрый день! Надеюсь, не отвлекаю вас от важных дел?", "Игрок: Чего тебе?", "Врач: Ах, сразу к делу! Понимаю, время сейчас действительно дорого. Я врач, и мне необходимо срочно добраться до одного пациента.", "Игрок: И почему ты решил, что я тебе помогу?", "Врач: Потому что вы, судя по всему, человек разумный. И понимаете, что человеческая жизнь не должна зависеть от наличия нескольких литров топлива.", "Врач: Случай действительно исключительный. Возможно, один из самых интересных за всю мою практику!", "Врач: А, вы уже имели дело с Сергеем Борисовичем? Прекрасный человек! Правда, иногда его методы решения проблем вызывают у меня... профессиональный интерес."])
+name = "olig"
+replicas = Array[String](["Гик: Привет! Так, секунду... Ага, всё, законнектился.", "Игрок: Чего?", "Гик: А, извини. Привычка. Слушай, мне нужен бензин. Я на конференцию разработчиков собираюсь, а без машины туда вообще никак.", "Игрок: И что там такого важного?", "Гик: Ты не понимаешь! Там будут разработчики, инвесторы, представители крупных студий! Новые движки, технологии, нейросети... Короче, вся индустрия!", "Гик: Я даже подготовил презентацию своего проекта. Если всё пройдёт нормально, могу получить финансирование.", "Игрок: И почему я должен тебя заправлять?", "Гик: Ну, во-первых, я готов нормально заплатить. Во-вторых, это инвестиция в будущее игровой индустрии. В-третьих...", "Гик: Ладно, просто помоги, пожалуйста.", "Гик: Кстати, ты ведь недавно заправлял какого-то бизнесмена? Сергей Борисыч, кажется? Он мне тут предлагал инвестировать в стартап. Правда, какая-то темка мутная, нет спасибо."])
+next_choise = "choise"
 metadata/_custom_type_script = "uid://cqdq3s3etltn0"
 
-[sub_resource type="Resource" id="Resource_1fiuy"]
+[sub_resource type="Resource" id="Resource_vgiqa"]
 script = ExtResource("4_kvpfn")
 name = "agro"
-replicas = Array[String](["Врач: Какая категоричность! Вы, очевидно, предпочитаете не вмешиваться в чужие проблемы. Что ж, ваше право.", "Врач: Надеюсь, однажды вам не понадобится помощь специалиста. Хотя, разумеется, я всё равно приму вас в любое время."])
+replicas = Array[String](["Гик: Да я нормально говорю! Просто пытаюсь объяснить контекст. Без контекста вообще невозможно понять суть проблемы.", "Гик: Ладно, забей. Не буду тратить твоё время. Хотя, конечно, зря..."])
 metadata/_custom_type_script = "uid://cqdq3s3etltn0"
-
-[sub_resource type="Resource" id="Resource_fikvi"]
-script = ExtResource("4_kvpfn")
-name = "passive"
-replicas = Array[String](["Врач: Прекрасный вопрос! Видите ли, не каждый случай требует вмешательства экстренных служб.", "Врач: Мой пациент находится в несколько необычных обстоятельствах. Но уверяю вас, моё присутствие там крайне желательно.", "Врач: Так что, договоримся?"])
-metadata/_custom_type_script = "uid://cqdq3s3etltn0"
-
-[sub_resource type="Resource" id="Resource_iwdqm"]
-script = ExtResource("4_kvpfn")
-name = "friendly"
-replicas = Array[String](["Врач: Вот! Именно такого отношения я и ожидал от разумного человека!", "Врач: Знаете, в наше время подобная отзывчивость встречается всё реже. Я обязательно запомню вашу доброту."])
-metadata/_custom_type_script = "uid://cqdq3s3etltn0"
-
-[sub_resource type="Resource" id="Resource_w62rn"]
-script = ExtResource("8_oaba0")
-dialog_name = "start"
-metadata/_custom_type_script = "uid://cahwygdnwiud5"
 
 [sub_resource type="Resource" id="Resource_1uieh"]
+script = ExtResource("4_kvpfn")
+name = "passive"
+replicas = Array[String](["Гик: Так, подожди. Это хороший вопрос. Вообще, если смотреть с точки зрения рыночной ниши, то...", "Гик: Ладно, неважно. Я понимаю, что звучит неубедительно, но у меня действительно есть перспективы. Деньги за бензин я заплачу."])
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_x2ts8"]
+script = ExtResource("4_kvpfn")
+name = "friendly"
+replicas = Array[String](["Гик: Серьёзно?! О, наконец-то человек, который понимает важность индустрии!", "Гик: Слушай, если всё получится, я тебе даже покажу демку. Там пока только главное меню, но зато архитектура уже практически готова!"])
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_odc31"]
 script = ExtResource("8_oaba0")
-dialog_name = "start1"
+flag_name = "oligarkh"
+dialog_name = "olig"
+metadata/_custom_type_script = "uid://cahwygdnwiud5"
+
+[sub_resource type="Resource" id="Resource_x66tv"]
+script = ExtResource("8_oaba0")
+flag_name = "oligarkh"
+expected_value = false
+dialog_name = "noolig"
+metadata/_custom_type_script = "uid://cahwygdnwiud5"
+
+[sub_resource type="Resource" id="Resource_shjtr"]
+script = ExtResource("8_oaba0")
+flag_name = "pochtalion_helped"
 metadata/_custom_type_script = "uid://cahwygdnwiud5"
 
 [sub_resource type="Resource" id="Resource_ghitk"]
 script = ExtResource("3_p57ef")
+resume = "Привет! Немного обо мне
+
+Йоу! Я вообще-то разработчик. Ну, типа, занимаюсь программированием, игровыми движками, архитектурой систем и прочими интересными штуками.
+
+Сейчас всё крутится вокруг технологий, понимаешь? Даже эта ситуация с бензином — отличный пример того, насколько уязвима централизованная инфраструктура. Вот если бы у нас была нормально реализована децентрализованная система распределения ресурсов, то...
+
+Ладно, неважно.
+
+Короче, я собираюсь на конференцию разработчиков игр. Там будут люди из индустрии, презентации новых технологий, обсуждения движков, нетворкинг. В общем, событие года. Возможно, даже десятилетия.
+
+Мне нужен бензин, чтобы добраться туда. Взамен готов нормально заплатить. Не то чтобы деньги были проблемой, просто сейчас с логистикой полный дестабилизирующий фактор.
+
+Кстати, а ты когда-нибудь задумывался, почему большинство людей воспринимают интерфейс как нечто интуитивное? Это же...
+
+Ой, извини, опять понесло. Рад знакомству!"
+social_networks = Array[String](["null_pointer
+
+9 дней назад · Публичная запись
+
+Ребят, я тут подумал: почему современные игры всё ещё используют настолько примитивные системы поведения NPC?
+
+Серьёзно, у нас уже есть нейросети, процедурная генерация и продвинутые системы принятия решений, а персонажи всё ещё ходят по заранее заданным точкам.
+
+Я, кстати, делаю собственный прототип. Пока что NPC просто стоит в углу, но это потому, что я ещё не настроил навигацию. В целом архитектура перспективная.", "null_pointer
+
+2 дня назад · Публичная запись
+
+Наконец-то! Скоро конференция разработчиков! Уже подготовил презентацию своего проекта.
+
+Очень надеюсь встретить там людей, которые понимают разницу между хорошей архитектурой и просто набором скриптов.
+
+Если всё пройдёт успешно, возможно, даже найду инвестора. Хотя, конечно, всё зависит от качества нетворкинга.
+
+Осталось только решить вопрос с транспортом. Бензин, ну почему именно сейчас..."])
 start_dialog = "start"
-start_dialog_rules = Array[ExtResource("8_oaba0")]([SubResource("Resource_w62rn"), SubResource("Resource_1uieh")])
-dialogs = Array[ExtResource("4_kvpfn")]([SubResource("Resource_rundi"), SubResource("Resource_rundi"), SubResource("Resource_rundi"), SubResource("Resource_1fiuy"), SubResource("Resource_fikvi"), SubResource("Resource_iwdqm")])
-choises = Array[ExtResource("3_vtaks")]([SubResource("Resource_x2ts8")])
+start_dialog_rules = Array[ExtResource("8_oaba0")]([SubResource("Resource_odc31"), SubResource("Resource_x66tv"), SubResource("Resource_shjtr")])
+dialogs = Array[ExtResource("4_kvpfn")]([SubResource("Resource_tdesx"), SubResource("Resource_vgiqa"), SubResource("Resource_1uieh"), SubResource("Resource_x2ts8")])
+choises = Array[ExtResource("3_vtaks")]([SubResource("Resource_rruoc")])
 metadata/_custom_type_script = "uid://tic1p5mu7nxj"
 
 [sub_resource type="Skin" id="Skin_aekai"]
@@ -830,24 +873,6 @@ bind/19/pose = Transform3D(0.019830044, 0.9938527, 0.108918406, -0.1780196, 0.11
 bind/20/name = &"legl.002"
 bind/20/bone = -1
 bind/20/pose = Transform3D(-0.16367376, 0.09005295, -0.98239577, -1.2512203e-07, -0.9958246, -0.09128393, -0.98651433, -0.014940792, 0.16299047, -0.00075208204, 7.614864e-05, -0.009608259)
-
-[sub_resource type="Resource" id="Resource_vgiqa"]
-script = ExtResource("3_vtaks")
-name = "name"
-metadata/_custom_type_script = "uid://xy3l37ktt48x"
-
-[sub_resource type="Resource" id="Resource_rekj2"]
-script = ExtResource("4_kvpfn")
-name = "start"
-replicas = Array[String](["ПРивет"])
-metadata/_custom_type_script = "uid://cqdq3s3etltn0"
-
-[sub_resource type="Resource" id="Resource_rvhxa"]
-script = ExtResource("3_p57ef")
-start_dialog = "start"
-dialogs = Array[ExtResource("4_kvpfn")]([SubResource("Resource_rekj2")])
-choises = Array[ExtResource("3_vtaks")]([SubResource("Resource_vgiqa")])
-metadata/_custom_type_script = "uid://tic1p5mu7nxj"
 
 [sub_resource type="Skin" id="Skin_v4yjj"]
 resource_name = "Skin"
@@ -2910,7 +2935,7 @@ mesh = ExtResource("45_flw08")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006052017, 0, -5.583511)
 visible = false
 script = ExtResource("3_lnu2h")
-character = SubResource("Resource_rvhxa")
+character = SubResource("Resource_eky20")
 anim = NodePath("AnimationPlayer")
 metadata/_custom_type_script = "uid://gcg38oqbhffp"
 
