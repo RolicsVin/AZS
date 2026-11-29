@@ -125,7 +125,7 @@ func reset(start_money: int = 0, start_respect: int = 0, start_fuel: int = 100) 
 	fuel_changed.emit(fuel)
 
 #Применяет параметры графики
-func apply_graphic(mode: int = 0, resolution1: int = 0, resolution2: int = 0, graphic: int = 1, anti_aliasing: int = 0) -> void:
+func apply_graphic(mode: int = 0, resolution1: int = 0, resolution2: int = 0, graphic: float = 1.0, anti_aliasing: int = 0) -> void:
 	
 	match mode:
 		0: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
