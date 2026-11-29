@@ -13,6 +13,10 @@ choises = Dictionary[String, String]({
 "Ладно, помогу. Люди не должны оставаться без писем": "good",
 "Мне плевать на твои письма. Ищи бензин в другом месте": "agro"
 })
+decision_flags = Dictionary[String, String]({
+"agro": "pochtalion",
+"good": "pochtalion"
+})
 metadata/_custom_type_script = "uid://xy3l37ktt48x"
 
 [sub_resource type="Resource" id="Resource_fsry6"]
