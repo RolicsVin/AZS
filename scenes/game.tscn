@@ -92,6 +92,8 @@
 [ext_resource type="ArrayMesh" uid="uid://b2yn7xxow8q63" path="res://assets/models/cars/bmw-m5-f90/Cube_002.res" id="51_ounyb"]
 [ext_resource type="ArrayMesh" uid="uid://c22mvq4hg6g80" path="res://assets/models/cars/bmw-m5-f90/Circle_003.res" id="52_iekjf"]
 [ext_resource type="Resource" uid="uid://c3akg18vklqt0" path="res://assets/res/valera_zkh.tres" id="52_vvi2r"]
+[ext_resource type="Resource" path="res://assets/res/glasha.tres" id="78_glasha"]
+[ext_resource type="Resource" path="res://assets/res/doctor.tres" id="79_doctor"]
 [ext_resource type="ArrayMesh" uid="uid://dpdeogufu21gn" path="res://assets/models/cars/bmw-m5-f90/Circle_001.res" id="53_okmmv"]
 [ext_resource type="ArrayMesh" uid="uid://dkrrc3sh8yfsm" path="res://assets/models/cars/bmw-m5-f90/Circle_002.res" id="54_ja1h7"]
 [ext_resource type="ArrayMesh" uid="uid://d3yyj8qbkoc51" path="res://assets/models/cars/bmw-m5-f90/Circle.res" id="55_p4npv"]
@@ -2492,6 +2494,7 @@ metadata/_custom_type_script = "uid://rfq1ncy2ix6k"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006052017, 0, -5.583511)
 visible = false
 script = ExtResource("3_lnu2h")
+character = ExtResource("78_glasha")
 anim = NodePath("AnimationPlayer")
 metadata/_custom_type_script = "uid://gcg38oqbhffp"
 
