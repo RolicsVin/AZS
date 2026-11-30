@@ -146,22 +146,6 @@ sdfgi_enabled = true
 glow_enabled = true
 adjustment_enabled = true
 
-[sub_resource type="Resource" id="Resource_8ool0"]
-script = ExtResource("3_pr1ej")
-anim_name = "event1"
-metadata/_custom_type_script = "uid://8nrd34x813vr"
-
-[sub_resource type="Resource" id="Resource_pr1ej"]
-script = ExtResource("3_pr1ej")
-event_text = "Попробуй поговорить с новым посетителем. И сделай выбор:"
-metadata/_custom_type_script = "uid://8nrd34x813vr"
-
-[sub_resource type="Resource" id="Resource_05nbr"]
-script = ExtResource("3_pr1ej")
-event_text = "Зелёная кнопка - дать бензин.
-Красная - отказать."
-metadata/_custom_type_script = "uid://8nrd34x813vr"
-
 [sub_resource type="Resource" id="Resource_oaba0"]
 script = ExtResource("3_pr1ej")
 event_text = "Снизу есть резюме человека - его можно прочитать."
@@ -1655,7 +1639,7 @@ shadow_enabled = true
 [node name="Work" type="Node3D" parent="." unique_id=622417747]
 script = ExtResource("work_script")
 anim_name = "day"
-sequence = [SubResource("Resource_8ool0"), SubResource("Resource_pr1ej"), SubResource("Resource_05nbr"), NodePath("Pochtalion"), SubResource("Resource_oaba0"), SubResource("Resource_0sl42"), NodePath("Oligarh"), NodePath("Gik"), SubResource("Resource_65ua2")]
+sequence = [NodePath("Pochtalion"), SubResource("Resource_oaba0"), SubResource("Resource_0sl42"), NodePath("Oligarh"), NodePath("Gik"), SubResource("Resource_65ua2")]
 metadata/_custom_type_script = "uid://rfq1ncy2ix6k"
 
 [node name="Pochtalion" type="Node3D" parent="Work" unique_id=1745959341 node_paths=PackedStringArray("anim")]
