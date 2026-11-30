@@ -222,6 +222,7 @@ metadata/_custom_type_script = "uid://cqdq3s3etltn0"
 
 [sub_resource type="Resource" id="Resource_8tghg"]
 script = ExtResource("3_p57ef")
+decision_flag_id = &"pochtalion"
 resume = "Немного обо мне
 
 Здравствуйте! Простите, что тороплюсь,
