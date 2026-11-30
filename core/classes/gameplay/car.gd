@@ -34,6 +34,14 @@ func start() -> void:
 		$"../../Dialog/CollisionShape3D".disabled = false
 
 
+## Завершает сюжетную встречу: проигрывает отъезд и скрывает автомобиль.
+func leave_scene() -> void:
+	if is_instance_valid(anim) and anim.has_animation("deny"):
+		anim.play("deny")
+		await anim.animation_finished
+	hide()
+
+
 func validate_configuration() -> bool:
 	if character == null:
 		push_warning("Car '%s': не назначен Character." % name)
