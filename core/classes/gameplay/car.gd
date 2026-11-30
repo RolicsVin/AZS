@@ -2,10 +2,12 @@
 class_name Car extends Node3D
 
 signal event_requested(event: Event)
+signal end_event_requested(event: Event)
 signal sequence_extension_requested(cars_by_offset: Dictionary, source_car: Car)
 
 @export var character: Character
 @export var anim: AnimationPlayer
+@export var decision_enabled: bool = true ## Отключает кнопки выдачи/отказа для сюжетных повторных встреч
 
 @export_group("Sequence Extension")
 
@@ -68,10 +70,44 @@ func play_decision(accepted: bool) -> void:
 			anim.play(animation_name)
 	var events: Array[Event] = character.accert_events if accepted else character.deny_events
 	_add_random_event(events)
+	if not accepted:
+		_add_random_end_event(character.deny_events_at_end)
 
 	var cars_by_offset: Dictionary = accert_cars if accepted else deny_cars
-	if not cars_by_offset.is_empty():
-		sequence_extension_requested.emit(cars_by_offset, self)
+	var resolved_cars: Dictionary = _resolve_cars_by_offset(cars_by_offset)
+	if not resolved_cars.is_empty():
+		sequence_extension_requested.emit(resolved_cars, self)
+
+
+## Добавляет случайное событие отказа перед последним элементом смены.
+func _add_random_end_event(events: Array[Event]) -> void:
+	if events.is_empty():
+		return
+	var event: Event = events.pick_random()
+	if event == null or not event.validate_configuration():
+		return
+	end_event_requested.emit(event)
+
+
+## Преобразует сохранённые NodePath в ссылки на соседние Car-узлы.
+func _resolve_cars_by_offset(cars_by_offset: Dictionary) -> Dictionary:
+	var resolved: Dictionary = {}
+	for offset in cars_by_offset:
+		var cars: Array = []
+		var candidates: Variant = cars_by_offset[offset]
+		if not candidates is Array:
+			continue
+		for candidate in candidates:
+			var car: Car
+			if candidate is Car:
+				car = candidate
+			elif candidate is NodePath and get_parent() != null:
+				car = get_parent().get_node_or_null(candidate) as Car
+			if is_instance_valid(car):
+				cars.append(car)
+		if not cars.is_empty():
+			resolved[offset] = cars
+	return resolved
 
 
 func _add_random_event(events: Array[Event]) -> void:
