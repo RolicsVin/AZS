@@ -371,7 +371,9 @@ func _on_dialog_finished() -> void:
 
 	dialog_session_active = false
 	if current_car != null and not current_car.decision_enabled:
+		var finished_car: Car = current_car
 		ui_controller.hide_for_continue()
+		await finished_car.leave_scene()
 		next()
 		return
 	player_continue()
