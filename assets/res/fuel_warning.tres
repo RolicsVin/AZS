@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Event" format=3]
+
+[ext_resource type="Script" uid="uid://8nrd34x813vr" path="res://core/classes/resources/event.gd" id="1_event"]
+
+[resource]
+script = ExtResource("1_event")
+id = "first_shift_low_fuel"
+event_text = "Внимание! Бензина осталось совсем мало. Похоже, до конца смены топлива может не хватить. Придётся внимательнее выбирать, кому помогать."
+anim_name = "default"
+money = 0
+respect = 0
+minimum_fuel = 20
