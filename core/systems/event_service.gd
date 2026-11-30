@@ -12,4 +12,6 @@ func apply_event(event: Event, game_state: GameState) -> bool:
 	if game_state == null:
 		push_warning('EventService: не передано хранилище состояния.')
 		return false
+	if event.minimum_fuel > 0 and game_state.fuel > event.minimum_fuel:
+		return false
 	return game_state.apply_delta(event.money, event.respect)
