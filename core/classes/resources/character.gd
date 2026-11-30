@@ -12,6 +12,7 @@ class_name Character extends Resource
 
 @export_group("Events")
 @export var deny_events: Array[Event] = []
+@export var deny_events_at_end: Array[Event] = [] ## События отказа, вставляемые перед финальным элементом смены
 @export var accert_events: Array[Event] = []
 
 
