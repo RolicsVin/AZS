@@ -331,6 +331,7 @@ func _build_resource_indexes() -> void:
 func _clear_choices() -> void:
 	_choice_dialog_names.clear()
 	_choice_respect_rewards.clear()
+	_choice_money_rewards.clear()
 	_choice_dialog_flags.clear()
 
 	if choice_visual != null:
