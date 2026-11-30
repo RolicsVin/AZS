@@ -148,10 +148,7 @@ adjustment_enabled = true
 
 [sub_resource type="Resource" id="Resource_8ool0"]
 script = ExtResource("3_pr1ej")
-event_text = "Ты работник заправки!
-К тебе каждый день приезжае
-множество дюдей. Бензина мало
-и на всех не хватит."
+anim_name = "event1"
 metadata/_custom_type_script = "uid://8nrd34x813vr"
 
 [sub_resource type="Resource" id="Resource_pr1ej"]
@@ -1190,6 +1187,42 @@ tracks/4/keys = {
 "values": [Color(0.9999997, 0.7518515, 0.33302742, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_65ua2"]
+resource_name = "event1"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AZSModel/Label3D:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Внук, это мой рабочий блокнот.
+Здесь собраны все мои заметки
+о нашей работе. Пользуйся ими."]
+}
+
+[sub_resource type="Animation" id="Animation_mowrl"]
+resource_name = "event2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AZSModel/Label3D:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Чтобы переключаться между
+рабочими пространстава
+(это важная в нашей работе штука),
+просто проведи курсор либо
+вверх, либо вниз"]
+}
+
 [sub_resource type="Animation" id="Animation_0sl42"]
 resource_name = "gold_cube"
 tracks/0/type = "value"
@@ -1315,11 +1348,25 @@ tracks/6/keys = {
 "update": 0,
 "values": [Color(0.54901963, 0.68235296, 0.85490197, 1)]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("AZSModel/Label3D:text")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [""]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_oaba0"]
 _data = {
 &"day": SubResource("Animation_pr1ej"),
 &"evening": SubResource("Animation_05nbr"),
+&"event1": SubResource("Animation_65ua2"),
+&"event2": SubResource("Animation_mowrl"),
 &"gold_cube": SubResource("Animation_0sl42"),
 &"ready": SubResource("Animation_oaba0")
 }
@@ -4241,15 +4288,20 @@ mesh = ExtResource("38_xbak0")
 transform = Transform3D(28.447025, 13.532531, 3.2858923e-06, -9.388265e-07, -3.755306e-06, 31.501783, 13.53253, -28.447025, -3.7553054e-06, 0.69494104, 2.0849876, -20.873127)
 mesh = ExtResource("39_3x28f")
 
-[node name="Label3D" type="Label3D" parent="AZSModel" unique_id=1963109522]
-transform = Transform3D(-0.72537446, 0, -0.6883545, 0, 1, 0, 0.6883545, 0, -0.72537446, 3.5564072, 2.9454715, -21.78095)
-pixel_size = 0.0013
-font = ExtResource("47_8qswn")
-font_size = 40
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="AZSModel" unique_id=1907153043]
 transform = Transform3D(0.638621, 0, 0.2186055, 0, 0.675, 0, -0.2186055, 0, 0.638621, -3.2301283, -0.31428838, -22.464577)
 mesh = SubResource("BoxMesh_hf7dp")
+
+[node name="Label3D" type="Label3D" parent="AZSModel" unique_id=1963109522]
+transform = Transform3D(-0.72537446, 0, -0.68835455, 0, 1, 0, 0.68835455, 0, -0.72537446, 3.5564075, 2.9454718, -21.780949)
+pixel_size = 0.0013
+text = "Чтобы переключаться между
+рабочими пространстава
+(это важная в нашей работе штука),
+просто проведи курсор либо
+вверх, либо вниз"
+font = ExtResource("47_8qswn")
+font_size = 40
 
 [node name="Buttons" type="Node3D" parent="." unique_id=1700726276]
 
@@ -5230,6 +5282,7 @@ offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("11_kvpfn")
+radius = 75.0
 start_angle = 0.0
 metadata/_custom_type_script = "uid://ob2eebenxy77"
 
