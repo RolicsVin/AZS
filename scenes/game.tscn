@@ -135,7 +135,6 @@
 [ext_resource type="Resource" path="res://assets/res/gik_drunk.tres" id="80_gik_drunk"]
 [ext_resource type="Resource" path="res://assets/res/oligarh_return.tres" id="81_oligarh_return"]
 [ext_resource type="Resource" path="res://assets/res/oligarh_shift3.tres" id="82_oligarh_shift3"]
-[ext_resource type="Resource" path="res://assets/res/postman_denied_letters.tres" id="83_postman_letters"]
 [ext_resource type="Resource" path="res://assets/res/fuel_warning.tres" id="84_fuel_warning"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uwrxv"]
