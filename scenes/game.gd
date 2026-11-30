@@ -120,6 +120,10 @@ func _ready() -> void:
 		var reward_callback := Callable(self, "_on_dialog_respect_reward_requested")
 		if not dialog.is_connected("respect_reward_requested", reward_callback):
 			dialog.connect("respect_reward_requested", reward_callback)
+	if dialog != null and dialog.has_signal("money_reward_requested"):
+		var money_callback := Callable(self, "_on_dialog_money_reward_requested")
+		if not dialog.is_connected("money_reward_requested", money_callback):
+			dialog.connect("money_reward_requested", money_callback)
 	if dialog != null and dialog.has_signal("dialog_flag_requested"):
 		var flag_callback := Callable(self, "_on_dialog_flag_requested")
 		if not dialog.is_connected("dialog_flag_requested", flag_callback):
@@ -281,7 +285,7 @@ func setup(car: Car) -> void:
 ## Обрабатывает согласие игрока, если диалог не блокирует решение и активна соответствующая кнопка.
 func accert() -> void:
 	$Dialog/CollisionShape3D.disabled = true
-	if _dialog_blocks_decisions() or current_car == null or not accert_button.active:
+	if _dialog_blocks_decisions() or current_car == null or not current_car.decision_enabled or not accert_button.active:
 		return
 	var previous_fuel: int = game_state.fuel
 	var previous_money: int = game_state.money
@@ -295,7 +299,7 @@ func accert() -> void:
 ## Обрабатывает отказ игрока, если диалог не блокирует решение и активна соответствующая кнопка.
 func deny() -> void:
 	$Dialog/CollisionShape3D.disabled = true
-	if _dialog_blocks_decisions() or current_car == null or not deny_button.active:
+	if _dialog_blocks_decisions() or current_car == null or not current_car.decision_enabled or not deny_button.active:
 		return
 	var previous_fuel: int = game_state.fuel
 	var previous_money: int = game_state.money
@@ -340,6 +344,17 @@ func _on_dialog_respect_reward_requested(respect_delta: int) -> void:
 		return
 	game_state.apply_delta(0, respect_delta)
 
+## Применяет денежное последствие выбранной реплики и проверяет условие поражения.
+func _on_dialog_money_reward_requested(money_delta: int) -> void:
+	if game_state == null:
+		push_warning("Game: не задано хранилище игрового состояния.")
+		return
+	var previous_fuel: int = game_state.fuel
+	var previous_money: int = game_state.money
+	var previous_respect: int = game_state.respect
+	if game_state.apply_delta(money_delta, 0):
+		_check_game_over(previous_fuel, previous_money, previous_respect)
+
 
 ## Сохраняет флаг, возникший из выбора реплики, отдельно от фактических решений.
 func _on_dialog_flag_requested(flag_name: String, value: bool) -> void:
@@ -355,8 +370,14 @@ func _on_dialog_finished() -> void:
 		return
 
 	dialog_session_active = false
+	if current_car != null and not current_car.decision_enabled:
+		var finished_car: Car = current_car
+		ui_controller.hide_for_continue()
+		await finished_car.leave_scene()
+		next()
+		return
 	player_continue()
-	ui_controller.set_decision_buttons_enabled(current_car != null and not waiting_for_event)
+	ui_controller.set_decision_buttons_enabled(current_car != null and current_car.decision_enabled and not waiting_for_event)
 
 
 ## Проверяет признаки активного диалога, при которых решения должны быть заблокированы.

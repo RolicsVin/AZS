@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="Character" format=3]
+
+[ext_resource type="Script" uid="uid://cqdq3s3etltn0" path="res://core/classes/resources/linear_dialog.gd" id="1_dialog"]
+[ext_resource type="Script" uid="uid://xy3l37ktt48x" path="res://core/classes/resources/choise.gd" id="2_choise"]
+[ext_resource type="Script" uid="uid://tic1p5mu7nxj" path="res://core/classes/resources/character.gd" id="3_character"]
+
+[sub_resource type="Resource" id="Choice_drunk"]
+script = ExtResource("2_choise")
+name = "choise"
+choises = Dictionary[String, String]({
+"Дать ему денег (−немного денег)": "help",
+"Прогнать (−много репутации)": "drive_away"
+})
+respect_rewards = Dictionary[String, int]({
+"drive_away": -10
+})
+money_rewards = Dictionary[String, int]({
+"help": -2
+})
+
+[sub_resource type="Resource" id="Dialog_start"]
+script = ExtResource("1_dialog")
+name = "start"
+replicas = Array[String](["Гик шатается возле машины, с трудом удерживая равновесие.", "Гик: Что, пёс? Из-за тебя я не поехал на конференцию и пропил все свои запасы, спасибо, блин..."])
+next_choise = "choise"
+
+[sub_resource type="Resource" id="Dialog_help"]
+script = ExtResource("1_dialog")
+name = "help"
+replicas = Array[String](["Игрок: Слушай, прости, но бензин был очень нужен. Вот тебе на дорогу до дома.", "Гик забирает деньги, неуверенно кивает и начинает искать телефон, чтобы вызвать такси."])
+
+[sub_resource type="Resource" id="Dialog_drive_away"]
+script = ExtResource("1_dialog")
+name = "drive_away"
+replicas = Array[String](["Игрок: Пошёл вон, пьяница несчастный.", "Гик: Да понял я, понял... Не ори. И без тебя тошно."])
+
+[resource]
+script = ExtResource("3_character")
+decision_flag_id = &"gik"
+start_dialog = "start"
+dialogs = Array[ExtResource("1_dialog")]([SubResource("Dialog_start"), SubResource("Dialog_help"), SubResource("Dialog_drive_away")])
+choises = Array[ExtResource("2_choise")]([SubResource("Choice_drunk")])

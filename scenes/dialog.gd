@@ -8,6 +8,7 @@ signal dialog_started
 signal dialog_finished
 ## Запрашивает применение изменения репутации; само состояние изменяет Game.
 signal respect_reward_requested(delta: int)
+signal money_reward_requested(delta: int)
 ## Запрашивает запись флага, возникшего из выбора реплики.
 signal dialog_flag_requested(flag_name: String, value: bool)
 
@@ -48,6 +49,7 @@ var _choice_by_name: Dictionary[String, Choise] = {}
 var _choice_dialog_names: Array[String] = []
 ## Изменения репутации, соответствующие вариантам текущего выбора.
 var _choice_respect_rewards: Array[int] = []
+var _choice_money_rewards: Array[int] = []
 ## Флаги диалоговых ветвей, соответствующие вариантам текущего выбора.
 var _choice_dialog_flags: Array[String] = []
 ## Идентификаторы персонажей, чьи диалоги уже завершены этим экземпляром Dialog.
@@ -221,6 +223,7 @@ func _show_choices(choice_name: String) -> void:
 		answers.append(str(answer_text))
 		_choice_dialog_names.append(target_dialog)
 		_choice_respect_rewards.append(choice.respect_rewards.get(target_dialog, 0))
+		_choice_money_rewards.append(choice.money_rewards.get(target_dialog, 0))
 		_choice_dialog_flags.append(choice.decision_flags.get(target_dialog, ""))
 
 	choice_visual.display_choices(answers)
@@ -243,6 +246,7 @@ func _on_choice_confirmed(choice_index: int) -> void:
 
 	var next_dialog_name := _choice_dialog_names[choice_index]
 	var respect_delta: int = _choice_respect_rewards[choice_index]
+	var money_delta: int = _choice_money_rewards[choice_index]
 	var flag_name: String = _choice_dialog_flags[choice_index]
 
 	is_waiting_for_choice = false
@@ -254,6 +258,8 @@ func _on_choice_confirmed(choice_index: int) -> void:
 
 	if respect_delta != 0:
 		respect_reward_requested.emit(respect_delta)
+	if money_delta != 0:
+		money_reward_requested.emit(money_delta)
 
 	if not _play_dialog(next_dialog_name):
 		_finish_dialog()
@@ -273,6 +279,7 @@ func _finish_dialog() -> void:
 
 	_choice_dialog_names.clear()
 	_choice_respect_rewards.clear()
+	_choice_money_rewards.clear()
 	_choice_dialog_flags.clear()
 
 	_clear_choices()
@@ -324,6 +331,7 @@ func _build_resource_indexes() -> void:
 func _clear_choices() -> void:
 	_choice_dialog_names.clear()
 	_choice_respect_rewards.clear()
+	_choice_money_rewards.clear()
 	_choice_dialog_flags.clear()
 
 	if choice_visual != null:

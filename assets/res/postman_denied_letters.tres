@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Event" format=3]
+
+[ext_resource type="Script" uid="uid://8nrd34x813vr" path="res://core/classes/resources/event.gd" id="1_event"]
+
+[resource]
+script = ExtResource("1_event")
+id = "postman_denied_letters"
+event_text = "На почту пришли десять гневных писем. В каждом — возмущение: почему ты отказал почтальону и оставил людей без писем? Письма одно за другим падают на стойку, а отправители требуют объяснений."
+anim_name = "default"
+money = 0
+respect = 0
+minimum_fuel = 0

@@ -19,6 +19,8 @@ func _ready() -> void:
 				child.event_requested.connect(_on_car_event_requested.bind(child))
 			if not child.sequence_extension_requested.is_connected(_on_car_sequence_extension_requested):
 				child.sequence_extension_requested.connect(_on_car_sequence_extension_requested)
+			if not child.end_event_requested.is_connected(_on_car_end_event_requested):
+				child.end_event_requested.connect(_on_car_end_event_requested.bind(child))
 
 
 func _on_car_event_requested(event: Event, car: Car) -> void:
@@ -27,6 +29,13 @@ func _on_car_event_requested(event: Event, car: Car) -> void:
 
 func _on_car_sequence_extension_requested(cars_by_offset: Dictionary, source_car: Car) -> void:
 	insert_cars_after(source_car, cars_by_offset)
+
+## Вставляет сюжетное событие перед последним элементом последовательности.
+func _on_car_end_event_requested(event: Event, _source_car: Car) -> void:
+	if event == null or not event.validate_configuration():
+		return
+	var insertion_index: int = maxi(sequence.size() - 1, 0)
+	insert_event_at(insertion_index, event)
 
 
 func get_sequence_item(index: int) -> Variant:
