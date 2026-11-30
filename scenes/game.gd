@@ -43,6 +43,8 @@ const ENDING_REPUTATION_SCENE: String = "res://scenes/endings/ending_reputation.
 
 ## Посетитель, с которым игрок взаимодействует в данный момент.
 var current_car: Car
+## Пауза, которая сейчас удерживает последовательность.
+var current_pause: Pause
 ## Ожидает ли игра продолжения после показа события.
 var waiting_for_event: bool = false
 ## Флаг всей цепочки диалога; блокирует решения до dialog_finished.
@@ -218,10 +220,35 @@ func next() -> void:
 				return
 			continue
 
+		if item is Pause:
+			var pause := item as Pause
+			if not pause.validate_configuration():
+				continue
+			if is_instance_valid(anim) and not pause.anim.is_empty() and anim.has_animation(pause.anim):
+				anim.play(pause.anim)
+			if transition_pending:
+				await _fade_from_black()
+				transition_pending = false
+
+			current_pause = pause
+			var pause_callback := Callable(self, "_on_pause_next_requested").bind(pause)
+			if not pause.next_requested.is_connected(pause_callback):
+				pause.next_requested.connect(pause_callback, CONNECT_ONE_SHOT)
+			pause.begin()
+			return
+
 		push_warning(
 			"Game: пропущен некорректный элемент #%d смены '%s'." %
 			[int(entry.item_index), work.name]
 		)
+
+
+## Продолжает последовательность после завершения активной паузы.
+func _on_pause_next_requested(pause: Pause) -> void:
+	if current_pause != pause:
+		return
+	current_pause = null
+	next()
 
 
 ## Плавно закрывает сцену чёрным слоем перед переходом между сменами.
