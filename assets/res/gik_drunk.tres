@@ -1,8 +1,10 @@
-[gd_resource type="Resource" script_class="Character" format=3]
+[gd_resource type="Resource" script_class="Character" format=3 uid="uid://gknu2xk4ldrh"]
 
+[ext_resource type="Script" uid="uid://8nrd34x813vr" path="res://core/classes/resources/event.gd" id="1_5h4dx"]
 [ext_resource type="Script" uid="uid://cqdq3s3etltn0" path="res://core/classes/resources/linear_dialog.gd" id="1_dialog"]
 [ext_resource type="Script" uid="uid://xy3l37ktt48x" path="res://core/classes/resources/choise.gd" id="2_choise"]
 [ext_resource type="Script" uid="uid://tic1p5mu7nxj" path="res://core/classes/resources/character.gd" id="3_character"]
+[ext_resource type="Script" uid="uid://cahwygdnwiud5" path="res://core/classes/resources/start_dialog_rule.gd" id="5_mwurv"]
 
 [sub_resource type="Resource" id="Choice_drunk"]
 script = ExtResource("2_choise")

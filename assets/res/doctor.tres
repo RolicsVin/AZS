@@ -1,17 +1,18 @@
-[gd_resource type="Resource" script_class="Character" format=3]
+[gd_resource type="Resource" script_class="Character" format=3 uid="uid://cvtxqceq1uudj"]
 
-[ext_resource type="Script" path="res://core/classes/resources/choise.gd" id="1_choice"]
-[ext_resource type="Script" path="res://core/classes/resources/linear_dialog.gd" id="2_dialog"]
-[ext_resource type="Script" path="res://core/classes/resources/character.gd" id="3_character"]
-[ext_resource type="Script" path="res://core/classes/resources/start_dialog_rule.gd" id="4_rule"]
+[ext_resource type="Script" uid="uid://xy3l37ktt48x" path="res://core/classes/resources/choise.gd" id="1_choice"]
+[ext_resource type="Script" uid="uid://8nrd34x813vr" path="res://core/classes/resources/event.gd" id="1_rp4i7"]
+[ext_resource type="Script" uid="uid://cqdq3s3etltn0" path="res://core/classes/resources/linear_dialog.gd" id="2_dialog"]
+[ext_resource type="Script" uid="uid://tic1p5mu7nxj" path="res://core/classes/resources/character.gd" id="3_character"]
+[ext_resource type="Script" uid="uid://cahwygdnwiud5" path="res://core/classes/resources/start_dialog_rule.gd" id="4_rule"]
 
 [sub_resource type="Resource" id="Choice"]
 script = ExtResource("1_choice")
 name = "choise"
 choises = Dictionary[String, String]({
 "(Агрессивно) Не надо мне тут рассказывать про спасение жизней. Проваливай.": "agro",
-"(Пассивно) Что за пациент? Почему ты не можешь вызвать скорую?": "passive",
-"(Дружелюбно) Если речь о здоровье человека, я постараюсь помочь.": "friendly"
+"(Дружелюбно) Если речь о здоровье человека, я постараюсь помочь.": "friendly",
+"(Пассивно) Что за пациент? Почему ты не можешь вызвать скорую?": "passive"
 })
 metadata/_custom_type_script = "uid://xy3l37ktt48x"
 
