@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://gcg38oqbhffp" path="res://core/classes/gameplay/car.gd" id="3_lnu2h"]
 [ext_resource type="Script" uid="uid://8nrd34x813vr" path="res://core/classes/resources/event.gd" id="3_pr1ej"]
 [ext_resource type="Script" uid="uid://bjs4mlnnvenhf" path="res://scenes/panel.gd" id="4_lbhrr"]
+[ext_resource type="Script" uid="uid://dda3j52utp2l3" path="res://core/classes/resources/pause.gd" id="4_mowrl"]
 [ext_resource type="Script" uid="uid://bgmdgnweoav8o" path="res://core/classes/gameplay/area_button.gd" id="4_u5sy4"]
 [ext_resource type="ArrayMesh" uid="uid://64r1oy2xvitv" path="res://assets/models/cars/lada/Plane.res" id="5_458eo"]
 [ext_resource type="Resource" uid="uid://c7j8dpk7hg3j3" path="res://assets/res/petrovic(pochtalion).tres" id="5_g3qou"]
@@ -1641,6 +1642,11 @@ script = ExtResource("work_script")
 anim_name = "day"
 sequence = [NodePath("Pochtalion"), SubResource("Resource_oaba0"), SubResource("Resource_0sl42"), NodePath("Oligarh"), NodePath("Gik"), SubResource("Resource_65ua2")]
 metadata/_custom_type_script = "uid://rfq1ncy2ix6k"
+
+[node name="Pause" type="Node" parent="Work" unique_id=668723383]
+script = ExtResource("4_mowrl")
+id = "sdgjtydgk"
+anim = "event1"
 
 [node name="Pochtalion" type="Node3D" parent="Work" unique_id=1745959341 node_paths=PackedStringArray("anim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006052017, 0, -5.583511)
