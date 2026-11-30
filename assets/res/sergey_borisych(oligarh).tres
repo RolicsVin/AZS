@@ -1,0 +1,116 @@
+[gd_resource type="Resource" script_class="Character" format=3 uid="uid://ru4waodud14e"]
+
+[ext_resource type="Script" uid="uid://8nrd34x813vr" path="res://core/classes/resources/event.gd" id="1_xrstk"]
+[ext_resource type="Script" uid="uid://xy3l37ktt48x" path="res://core/classes/resources/choise.gd" id="2_imn6w"]
+[ext_resource type="Script" uid="uid://cqdq3s3etltn0" path="res://core/classes/resources/linear_dialog.gd" id="3_4rkn2"]
+[ext_resource type="Script" uid="uid://tic1p5mu7nxj" path="res://core/classes/resources/character.gd" id="4_vsdqf"]
+[ext_resource type="Script" uid="uid://cahwygdnwiud5" path="res://core/classes/resources/start_dialog_rule.gd" id="5_kvltt"]
+
+[sub_resource type="Resource" id="Resource_65ua2"]
+script = ExtResource("2_imn6w")
+name = "choise"
+choises = Dictionary[String, String]({
+"А почему я должен тебе верить?": "pass",
+"Убирайся отсюда со своей битой. Здесь тебе не бандитская сходка": "agro",
+"Хорошо, Сергей Борисыч. Давай попробуем договориться": "good"
+})
+metadata/_custom_type_script = "uid://xy3l37ktt48x"
+
+[sub_resource type="Resource" id="Resource_vvi2r"]
+script = ExtResource("3_4rkn2")
+name = "start"
+replicas = Array[String](["Олигарх: О! Здорово, уважаемый!", "Игрок: Чего надо?", "Олигарх: Ха! Прямо как я люблю. Без лишних церемоний. Слушай, есть к тебе деловое предложение.", "Олигарх: У меня тут несколько партнёров немного забыли о своих обязательствах. Нехорошо получается, понимаешь? Я человек терпеливый, но всему есть предел.", "Игрок: И при чём здесь бензин?", "Олигарх: А при том, что пешком я к партнёрам не езжу. Уважение к себе надо иметь!", "Олигарх: Дам хорошие деньги. Даже не сомневайся. Мы с тобой ещё не раз сможем поработать."])
+next_choise = "choise"
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_xrstk"]
+script = ExtResource("3_4rkn2")
+name = "pochtalion"
+replicas = Array[String](["Олигарх: О! Здорово, уважаемый!", "Игрок: Чего надо?", "Олигарх: Ха! Прямо как я люблю. Без лишних церемоний. Слушай, есть к тебе деловое предложение.", "Олигарх: У меня тут несколько партнёров немного забыли о своих обязательствах. Нехорошо получается, понимаешь? Я человек терпеливый, но всему есть предел.", "Игрок: И при чём здесь бензин?", "Олигарх: А при том, что пешком я к партнёрам не езжу. Уважение к себе надо иметь!", "Олигарх: Дам хорошие деньги. Даже не сомневайся. Мы с тобой ещё не раз сможем поработать.", "Олигарх: Слышал, почтальона выручил. Ха! Ну, романтик ты, конечно. Не подумай, я ничего против не имею. У каждого свой бизнес."])
+next_choise = "choise"
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_imn6w"]
+script = ExtResource("3_4rkn2")
+name = "valera_zkh"
+replicas = Array[String](["Олигарх: О! Здорово, уважаемый!", "Игрок: Чего надо?", "Олигарх: Ха! Прямо как я люблю. Без лишних церемоний. Слушай, есть к тебе деловое предложение.", "Олигарх: У меня тут несколько партнёров немного забыли о своих обязательствах. Нехорошо получается, понимаешь? Я человек терпеливый, но всему есть предел.", "Игрок: И при чём здесь бензин?", "Олигарх: А при том, что пешком я к партнёрам не езжу. Уважение к себе надо иметь!", "Олигарх: Дам хорошие деньги. Даже не сомневайся. Мы с тобой ещё не раз сможем поработать.", "Олигарх: Валеру, значит, поддержал? Ха-ха! Знаю этого товарища. Вечно недовольный, зато мужик надёжный. Иногда даже слишком надёжный — особенно когда на шашлыки собирается."])
+next_choise = "choise"
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_4rkn2"]
+script = ExtResource("3_4rkn2")
+name = "agro"
+replicas = Array[String](["Олигарх: Ха! Вот это характер! Сразу видно — человек с принципами.", "Олигарх: Только ты, уважаемый, не путай деловые переговоры с угрозами. Я ведь к тебе по-хорошему пришёл.", "Олигарх: Ладно, не буду мешать. Но предложение моё в силе."])
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_vsdqf"]
+script = ExtResource("3_4rkn2")
+name = "pass"
+replicas = Array[String](["Олигарх: И правильно делаешь! Никому нельзя верить на слово. Особенно в бизнесе.", "Олигарх: Но я, в отличие от некоторых, за свои слова отвечаю. Деньги будут сразу. Никаких расписок и прочей бюрократии.", "Олигарх: Ну что, партнёр?"])
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_kvltt"]
+script = ExtResource("3_4rkn2")
+name = "good"
+replicas = Array[String](["Олигарх: Во! Вот это подход! Сергей Борисыч — мне нравится, когда люди знают, как обращаться к уважаемым людям.", "Олигарх: Слушай, а ты мне нравишься. Есть в тебе деловая жилка. Если что понадобится — обращайся. Своих я не бросаю!"])
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Resource_fccuv"]
+script = ExtResource("5_kvltt")
+flag_name = "pochtalion_fuel_given"
+dialog_name = "pochtalion"
+flag_source = 1
+metadata/_custom_type_script = "uid://cahwygdnwiud5"
+
+[sub_resource type="Resource" id="Resource_r2n6p"]
+script = ExtResource("5_kvltt")
+flag_name = "valera_zkh_fuel_given"
+dialog_name = "valera_zkh"
+metadata/_custom_type_script = "uid://cahwygdnwiud5"
+
+[resource]
+script = ExtResource("4_vsdqf")
+decision_flag_id = &"oligarh"
+resume = "Кто я такой?
+
+Я человек деловой, серьёзный. В своё время поднялся
+с самого низа, когда тут ещё никто ничего не понимал
+как житухой жить. Тридцатые, знаешь ли, школа жизни.
+
+Сейчас у меня есть кое-какие активы, связи, люди.
+Да и вообще, район этот без внимания не оставляю.
+Кто ко мне с уважением — тому и я по-человечески.
+Кто начинает мутить воду — ну, сам понимаешь, бывают
+разные методы переговоров.
+
+Я всегда считал: мужик должен отвечать за свои слова.
+Сказал — сделал, договорился — заплатил. Вот и весь бизнес.
+
+Сейчас возникла небольшая проблема с логистикой. Есть
+пара должников, которых давно пора навестить.
+Нужен бензин, чтобы не тратить время на пешие прогулки.
+
+Поможешь — не обижу. Я человек благодарный, 
+ деньги, как известно, любят движение.
+
+Ну, за сотрудничество!"
+social_networks = Array[String](["Сергей Борисыч
+
+11 дней назад · Публичная запись
+
+Маленький совет молодым предпринимателям: никогда не давайте деньги в долг без расписки.
+
+А если человек говорит, что забыл кошелёк, — это не проблема. Просто съездите к нему домой и напомните.
+
+Бизнес должен быть честным. Я за справедливость!", "Сергей Борисыч
+
+6 дней назад · Фото
+
+Некоторые говорят, что я слишком много трачу на автомобили. А я считаю, что человек должен уважать себя.
+
+Кстати, если кто знает нормального автомеханика — пишите в личку. Предыдущий что-то слишком много за работу просит. Надо будет с ним переговорить."])
+start_dialog = "start"
+start_dialog_rules = Array[ExtResource("5_kvltt")]([SubResource("Resource_fccuv"), SubResource("Resource_r2n6p")])
+dialogs = Array[ExtResource("3_4rkn2")]([SubResource("Resource_vvi2r"), SubResource("Resource_xrstk"), SubResource("Resource_imn6w"), SubResource("Resource_4rkn2"), SubResource("Resource_vsdqf"), SubResource("Resource_kvltt")])
+choises = Array[ExtResource("2_imn6w")]([SubResource("Resource_65ua2")])
+metadata/_custom_type_script = "uid://tic1p5mu7nxj"
