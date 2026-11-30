@@ -75,7 +75,8 @@ func insert_event_at(index: int, event: Event) -> bool:
 
 
 ## Добавляет автомобили относительно позиции исходной машины в текущей последовательности.
-## Ключ словаря — смещение; значения одного ключа вставляются в порядке массива.
+## Положительные ключи считаются от исходной машины, отрицательные — от правого края.
+## Значения одного ключа вставляются в порядке массива.
 func insert_cars_after(source_car: Car, cars_by_offset: Dictionary) -> bool:
 	if source_car == null or not is_instance_valid(source_car):
 		push_warning("Work '%s': исходный автомобиль отсутствует." % name)
@@ -88,27 +89,46 @@ func insert_cars_after(source_car: Car, cars_by_offset: Dictionary) -> bool:
 		push_warning("Work '%s': исходная машина '%s' отсутствует в sequence." % [name, source_car.name])
 		return false
 
-	# Сортировка по возрастанию сохраняет порядок смещений даже тогда,
-	# когда несколько больших значений одновременно упираются в конец sequence.
-	var offsets: Array[int] = []
+	var original_size: int = sequence.size()
+	var insertions: Array[Dictionary] = []
 	for key in cars_by_offset.keys():
-		if typeof(key) != TYPE_INT or int(key) < 1:
-			push_warning("Work '%s': ключ смещения должен быть целым числом >= 1." % name)
+		if typeof(key) != TYPE_INT or int(key) == 0:
+			push_warning("Work '%s': ключ смещения должен быть целым числом, кроме 0." % name)
 			continue
-		offsets.append(int(key))
-	offsets.sort()
+
+		var offset: int = int(key)
+		var target_index: int
+		if offset > 0:
+			# Положительное смещение: прежнее поведение относительно source_car.
+			target_index = mini(source_index + offset, original_size)
+		else:
+			# -1 — конец, -2 — перед последним элементом и т. д.
+			target_index = clampi(original_size + offset + 1, 0, original_size)
+
+		insertions.append({
+			"offset": offset,
+			"target_index": target_index,
+			"cars": cars_by_offset[key]
+		})
+
+	# Сначала обрабатываем меньшие индексы. Это позволяет учитывать сдвиги
+	# от предыдущих вставок, не меняя исходные точки отсчёта.
+	insertions.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if a["target_index"] == b["target_index"]:
+			return a["offset"] < b["offset"]
+		return a["target_index"] < b["target_index"]
+	)
 
 	var inserted_count := 0
 	var inserted_any := false
-	var original_size := sequence.size()
-	for offset in offsets:
-		var cars: Variant = cars_by_offset[offset]
+	for insertion in insertions:
+		var offset: int = insertion["offset"]
+		var cars: Variant = insertion["cars"]
 		if not cars is Array:
 			push_warning("Work '%s': значение для смещения %d должно быть массивом Car." % [name, offset])
 			continue
 
-		var target_index: int = mini(source_index + offset, original_size)
-		var insert_index: int = target_index + inserted_count
+		var insert_index: int = int(insertion["target_index"]) + inserted_count
 		for candidate in cars:
 			if not candidate is Car or not is_instance_valid(candidate):
 				push_warning("Work '%s': пропущен некорректный элемент для смещения %d." % [name, offset])
