@@ -1,8 +1,8 @@
-## Рабочая смена: последовательность NodePath машин и ресурсов Event.
+## Рабочая смена: последовательность NodePath машин/пауз и ресурсов Event.
 class_name Work extends Node3D
 
 @export var anim_name: String ## Имя анимации смены
-@export var sequence: Array[Variant] = [] ## Последовательность: NodePath машин и ресурсы Event
+@export var sequence: Array[Variant] = [] ## Последовательность: NodePath узлов Car/Pause и ресурсов Event
 
 var event_gap_min: int = 2 ## Минимум машин до вставки события после решения
 var event_gap_max: int = 3 ## Максимум машин до вставки события после решения
@@ -43,6 +43,7 @@ func get_sequence_item(index: int) -> Variant:
 ## Проверяет последовательность до запуска смены.
 func validate_sequence() -> bool:
 	var valid := true
+	var pause_ids: Dictionary = {}
 	for index in range(sequence.size()):
 		var item: Variant = get_sequence_item(index)
 		if item is Car:
@@ -51,6 +52,15 @@ func validate_sequence() -> bool:
 		elif item is Event:
 			if not item.validate_configuration():
 				valid = false
+		elif item is Pause:
+			if not item.validate_configuration():
+				valid = false
+			var pause_id: String = item.id.strip_edges()
+			if pause_ids.has(pause_id):
+				push_warning("Work '%s': повторяется id паузы '%s'." % [name, pause_id])
+				valid = false
+			else:
+				pause_ids[pause_id] = true
 		elif item == null:
 			push_warning("Work '%s': элемент #%d не найден или пуст." % [name, index])
 			valid = false
