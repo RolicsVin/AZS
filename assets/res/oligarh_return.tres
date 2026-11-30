@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Character" format=3]
+
+[ext_resource type="Script" uid="uid://cqdq3s3etltn0" path="res://core/classes/resources/linear_dialog.gd" id="1_dialog"]
+[ext_resource type="Script" uid="uid://tic1p5mu7nxj" path="res://core/classes/resources/character.gd" id="2_character"]
+
+[sub_resource type="Resource" id="Dialog_start"]
+script = ExtResource("1_dialog")
+name = "start"
+replicas = Array[String](["Олигарх: Из-за тебя я потерял кучу бабла, ну сейчас ты у меня получишь!", "Олигарх достаёт телефон. Раздаётся звонок.", "Олигарх: Быстро! (берёт трубку)", "Олигарх: Что?! Правда?! Да неужели!!!", "Олигарх убирает телефон и смотрит на тебя.", "Олигарх: Повезло тебе.", "Олигарх садится в машину и уезжает."])
+
+[resource]
+script = ExtResource("2_character")
+decision_flag_id = &"oligarh"
+start_dialog = "start"
+dialogs = Array[ExtResource("1_dialog")]([SubResource("Dialog_start")])
