@@ -1,6 +1,8 @@
+
 extends Control
 
 @export var pages: Array[MarginContainer] = []
+@export var camera: Camera3D 
 
 var current_page: int = 0
 
@@ -16,7 +18,18 @@ func _ready() -> void:
 
 func open_notes() -> void:
 	visible = true
+
+	if is_instance_valid(camera):
+		camera.camera_enabled = false
+
 	update_pages()
+
+
+func close_notes() -> void:
+	visible = false
+
+	if is_instance_valid(camera):
+		camera.camera_enabled = true
 
 
 func _process(delta: float) -> void:
@@ -26,14 +39,22 @@ func _process(delta: float) -> void:
 	var a = 0.2 if current_page == 0 else 1.0
 	var b = 0.2 if current_page == pages.size() - 1 else 1.0
 
-	var color1 = $PanelContainer/Control/HBoxContainer/Button.get_theme_color("font_color")
-	var color2 = $PanelContainer/Control/HBoxContainer/Button2.get_theme_color("font_color")
+	var button1 = $PanelContainer/Control/HBoxContainer/Button
+	var button2 = $PanelContainer/Control/HBoxContainer/Button2
+
+	var color1 = button1.get_theme_color("font_color")
+	var color2 = button2.get_theme_color("font_color")
 
 	color1.a = lerp(color1.a, a, delta * 5)
 	color2.a = lerp(color2.a, b, delta * 5)
 
-	$PanelContainer/Control/HBoxContainer/Button.add_theme_color_override("font_color", color1)
-	$PanelContainer/Control/HBoxContainer/Button2.add_theme_color_override("font_color", color2)
+	button1.add_theme_color_override("font_color", color1)
+	button1.add_theme_color_override("font_hover_color", color1)
+	button1.add_theme_color_override("font_pressed_color", color1)
+
+	button2.add_theme_color_override("font_color", color2)
+	button2.add_theme_color_override("font_hover_color", color2)
+	button2.add_theme_color_override("font_pressed_color", color2)
 
 
 func _on_button_pressed() -> void:
