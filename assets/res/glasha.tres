@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="Character" format=3 uid="uid://msw3270eprnq"]
+
+[ext_resource type="Script" uid="uid://xy3l37ktt48x" path="res://core/classes/resources/choise.gd" id="1_choice"]
+[ext_resource type="Script" uid="uid://8nrd34x813vr" path="res://core/classes/resources/event.gd" id="1_rrg4f"]
+[ext_resource type="Script" uid="uid://cqdq3s3etltn0" path="res://core/classes/resources/linear_dialog.gd" id="2_dialog"]
+[ext_resource type="Script" uid="uid://tic1p5mu7nxj" path="res://core/classes/resources/character.gd" id="3_character"]
+[ext_resource type="Script" uid="uid://cahwygdnwiud5" path="res://core/classes/resources/start_dialog_rule.gd" id="4_rule"]
+
+[sub_resource type="Resource" id="Choice"]
+script = ExtResource("1_choice")
+name = "choise"
+choises = Dictionary[String, String]({
+"(Агрессивно) Может, хватит хвастаться? Мне твои украшения неинтересны.": "agro",
+"(Дружелюбно) Хорошо, помогу. Надеюсь, вечеринка пройдёт отлично.": "friendly",
+"(Пассивно) А зачем тебе вообще столько бензина ради одной вечеринки?": "passive"
+})
+metadata/_custom_type_script = "uid://xy3l37ktt48x"
+
+[sub_resource type="Resource" id="Start"]
+script = ExtResource("2_dialog")
+name = "start"
+replicas = Array[String](["Тётя Глаша: Ой, здравствуй, дорогуша! Ну наконец-то! Я уж думала, тут совсем никого нет!", "Игрок: Что случилось?", "Тётя Глаша: Да ничего страшного, милок. Просто бензин закончился, представляешь? А у меня сегодня мероприятие! Такое мероприятие, что ты себе даже представить не можешь!", "Игрок: И что там будет?", "Тётя Глаша: Ой, да всё! Музыка, люди, шампанское... Я там, между прочим, не последняя персона. Местных музыкантов спонсирую, между прочим! Без меня они бы до сих пор в гараже на трёх аккордах играли.", "Тётя Глаша: Так что давай, помогай! Я женщина благодарная, деньгами не обижу!", "Тётя Глаша: Ого, не знала, что в этой глухомани так много творческих людей: рокеры, разработчики игр. Скоро и режиссёры приезжать к вам будут...", "Тётя Глаша: Ой, а это ты ведь тому молодому мальчику помогал? Который с волосами разноцветными? Он мне про свою конференцию рассказывал. Такой умный, такой умный... Только я половины не поняла! И при деньгах он!"])
+next_choise = "choise"
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="StartOligarch"]
+script = ExtResource("2_dialog")
+name = "start_oligarch"
+replicas = Array[String](["Тётя Глаша: Ой, здравствуй, дорогуша! Ну наконец-то! Я уж думала, тут совсем никого нет!", "Игрок: Что случилось?", "Тётя Глаша: Да ничего страшного, милок. Просто бензин закончился, представляешь? А у меня сегодня мероприятие! Такое мероприятие, что ты себе даже представить не можешь!", "Игрок: И что там будет?", "Тётя Глаша: Ой, да всё! Музыка, люди, шампанское... Я там, между прочим, не последняя персона. Местных музыкантов спонсирую, между прочим! Без меня они бы до сих пор в гараже на трёх аккордах играли.", "Тётя Глаша: Так что давай, помогай! Я женщина благодарная, деньгами не обижу!", "Игрок: Да, что в этой глухомани так много людей с деньгами? Вот тоже вчера какой-то полубандит-полуолигарх приезжал.", "Тётя Глаша: Сергей Борисыч? Знаю-знаю. Мужчина видный, при деньгах. Правда, характер у него... Ну, ты понимаешь. Зато подарки дарить умеет!"])
+next_choise = "choise"
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Agro"]
+script = ExtResource("2_dialog")
+name = "agro"
+replicas = Array[String](["Тётя Глаша: Ой, какой грубиян! Да я тебе вообще-то ничего плохого не сделала!", "Тётя Глаша: Ладно, не буду навязываться. Только не надо потом жаловаться, что я к тебе больше не приезжаю!"])
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Passive"]
+script = ExtResource("2_dialog")
+name = "passive"
+replicas = Array[String](["Тётя Глаша: Милок, ты просто не понимаешь! Там мои знакомые, музыканты, люди! Я ведь не просто так спонсирую эту группу.", "Тётя Глаша: Да и вообще, сколько той жизни? Надо успевать веселиться, пока возможность есть!"])
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="Friendly"]
+script = ExtResource("2_dialog")
+name = "friendly"
+replicas = Array[String](["Тётя Глаша: Ой, спасибо тебе, дорогуша! Вот видишь, сразу видно воспитанного человека!", "Тётя Глаша: Если вдруг будешь рядом, заглядывай на наши концерты! Я тебя обязательно проведу без очереди!"])
+metadata/_custom_type_script = "uid://cqdq3s3etltn0"
+
+[sub_resource type="Resource" id="GikRule"]
+script = ExtResource("4_rule")
+flag_name = "gik_fuel_given"
+dialog_name = "start"
+flag_source = 1
+metadata/_custom_type_script = "uid://cahwygdnwiud5"
+
+[sub_resource type="Resource" id="OligarchRule"]
+script = ExtResource("4_rule")
+flag_name = "oligarh_fuel_given"
+dialog_name = "start_oligarch"
+flag_source = 1
+metadata/_custom_type_script = "uid://cahwygdnwiud5"
+
+[resource]
+script = ExtResource("3_character")
+decision_flag_id = &"glasha"
+resume = "Ну, расскажу немного о себе!
+
+Ой, милок, да что тут рассказывать! Живу я припеваючи, и слава богу! Раньше, конечно, работала уборщицей в школе. Всю жизнь полы мыла, а теперь вот судьба улыбнулась — лотерею выиграла!
+
+Представляешь? Взяла и выиграла! Я долго думать не стала: купила себе машинку хорошую, украшений прикупила, да и вообще решила, что пора пожить для себя.
+
+Теперь меня на всяких мероприятиях знают. То тут пригласят, то там. Да и местным музыкантам помогаю — спонсирую одну рок-группу. Правда, ребята там своеобразные... Но талантливые! Иногда даже трезвые приходят.
+
+Сейчас вот собираюсь на одну замечательную тусовочку. Народ приличный будет, музыка, танцы, всё как положено!
+
+Только вот бензин нынче стал настоящей роскошью. А мне на своей красавице пешком, что ли, ездить?
+
+Ну, ничего, договоримся! Я женщина благодарная, да и деньгами не обижена. Главное — настроение не портить!"
+social_networks = Array[String](["Глафира Ивановна
+13 дней назад · Фото
+
+Ну вот, девочки, наконец-то обновила салон своей ласточки! Теперь вообще как в самолёте первом классе!
+
+А помните, как я раньше в школе полы мыла (хотя на дворе 22 век)? Вот так-то! Никогда не знаешь, что жизнь тебе приготовит.
+
+Главное — верить в удачу и покупать лотерейные билетики!", "Глафира Ивановна
+7 дней назад · Фото
+
+Вчера опять спонсировала наших мальчиков! Ну какие же они талантливые! Особенно солист, хотя он опять забыл слова своей песни.
+
+Говорят, что рок умер. Ничего подобного. Это говорят уже 60 лет! Пока есть такие люди, как я, он будет жить!
+
+P.S. Купила им новые инструменты. Надеюсь, в этот раз они не пропьют деньги на струны."])
+start_dialog = "start"
+start_dialog_rules = Array[ExtResource("4_rule")]([SubResource("GikRule"), SubResource("OligarchRule")])
+dialogs = Array[ExtResource("2_dialog")]([SubResource("Start"), SubResource("StartOligarch"), SubResource("Agro"), SubResource("Passive"), SubResource("Friendly")])
+choises = Array[ExtResource("1_choice")]([SubResource("Choice")])
+metadata/_custom_type_script = "uid://tic1p5mu7nxj"

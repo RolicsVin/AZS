@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Character" format=3 uid="uid://cp7kjqe3ctwr4"]
+
+[ext_resource type="Script" uid="uid://8nrd34x813vr" path="res://core/classes/resources/event.gd" id="1_13ek0"]
+[ext_resource type="Script" uid="uid://cqdq3s3etltn0" path="res://core/classes/resources/linear_dialog.gd" id="1_dialog"]
+[ext_resource type="Script" uid="uid://tic1p5mu7nxj" path="res://core/classes/resources/character.gd" id="2_character"]
+[ext_resource type="Script" uid="uid://xy3l37ktt48x" path="res://core/classes/resources/choise.gd" id="2_dmjgq"]
+[ext_resource type="Script" uid="uid://cahwygdnwiud5" path="res://core/classes/resources/start_dialog_rule.gd" id="5_y04s0"]
+
+[sub_resource type="Resource" id="Dialog_start"]
+script = ExtResource("1_dialog")
+name = "start"
+replicas = Array[String](["Олигарх: Слушай, я хотел поговорить о том случае. Тогда я погорячился и повёл себя по-свински. Извини.", "Олигарх: Мне недавно позвонили из больницы. У меня сын родился!", "Олигарх улыбается и на секунду теряет привычную самоуверенность.", "Олигарх: Представляешь? Теперь у меня есть ради кого домой возвращаться. Кажется, я начинаю понимать, что в жизни есть вещи поважнее денег.", "Олигарх: В общем, я хотел, чтобы ты знал: я больше не держу на тебя зла."])
+
+[resource]
+script = ExtResource("2_character")
+decision_flag_id = &"oligarh"
+start_dialog = "start"
+dialogs = Array[ExtResource("1_dialog")]([SubResource("Dialog_start")])

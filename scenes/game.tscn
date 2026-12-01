@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://gcg38oqbhffp" path="res://core/classes/gameplay/car.gd" id="3_lnu2h"]
 [ext_resource type="Script" uid="uid://8nrd34x813vr" path="res://core/classes/resources/event.gd" id="3_pr1ej"]
 [ext_resource type="Script" uid="uid://bjs4mlnnvenhf" path="res://scenes/panel.gd" id="4_lbhrr"]
+[ext_resource type="Script" uid="uid://dda3j52utp2l3" path="res://core/classes/resources/pause.gd" id="4_mowrl"]
 [ext_resource type="Script" uid="uid://bgmdgnweoav8o" path="res://core/classes/gameplay/area_button.gd" id="4_u5sy4"]
 [ext_resource type="ArrayMesh" uid="uid://64r1oy2xvitv" path="res://assets/models/cars/lada/Plane.res" id="5_458eo"]
 [ext_resource type="Resource" uid="uid://c7j8dpk7hg3j3" path="res://assets/res/petrovic(pochtalion).tres" id="5_g3qou"]
@@ -112,6 +113,13 @@
 [ext_resource type="ArrayMesh" uid="uid://b4lldg7wkovak" path="res://assets/models/characters/doctor/base_mesh_001.res" id="71_eky20"]
 [ext_resource type="ArrayMesh" uid="uid://d01g358bj6ip6" path="res://assets/models/characters/doctor/base_mesh_002.res" id="72_o3ulk"]
 [ext_resource type="Resource" uid="uid://cnr0a8mjfcogc" path="res://assets/res/gik.tres" id="77_vvi2r"]
+[ext_resource type="Resource" uid="uid://msw3270eprnq" path="res://assets/res/glasha.tres" id="78_glasha"]
+[ext_resource type="Resource" uid="uid://cvtxqceq1uudj" path="res://assets/res/doctor.tres" id="79_doctor"]
+[ext_resource type="Resource" uid="uid://gknu2xk4ldrh" path="res://assets/res/gik_drunk.tres" id="80_gik_drunk"]
+[ext_resource type="Resource" uid="uid://ncaxmwxceara" path="res://assets/res/oligarh_return.tres" id="81_oligarh_return"]
+[ext_resource type="Resource" uid="uid://cp7kjqe3ctwr4" path="res://assets/res/oligarh_shift3.tres" id="82_oligarh_shift3"]
+[ext_resource type="AudioStream" uid="uid://co0ao8np0g7y7" path="res://assets/atmosphere/forest.mp3" id="83_kpl5h"]
+[ext_resource type="Resource" path="res://assets/res/fuel_warning.tres" id="84_fuel_warning"]
 [ext_resource type="ArrayMesh" uid="uid://cegsq4u5k4jvy" path="res://assets/models/sci-fi-tablet/Tablet_low.res" id="108_7kwaa"]
 [ext_resource type="ArrayMesh" uid="uid://bynqqo10cfbpf" path="res://assets/models/sci-fi-tablet/Screen_low.res" id="109_jye5l"]
 [ext_resource type="ArrayMesh" uid="uid://b1ldjqu0xo3i5" path="res://assets/models/enwivonperment/oak_mesh.res" id="110_65ua2"]
@@ -147,7 +155,7 @@ sdfgi_enabled = true
 glow_enabled = true
 adjustment_enabled = true
 
-[sub_resource type="Resource" id="Resource_8ool0"]
+[sub_resource type="Resource" id="Resource_kpl5h"]
 script = ExtResource("3_pr1ej")
 event_text = "на мониторе есть подсказки (нажми на него)"
 metadata/_custom_type_script = "uid://8nrd34x813vr"
@@ -782,6 +790,16 @@ bind/20/name = &"legl.002"
 bind/20/bone = -1
 bind/20/pose = Transform3D(-0.16367376, 0.09005295, -0.98239577, -1.2512203e-07, -0.9958246, -0.09128393, -0.98651433, -0.014940792, 0.16299047, -0.00184658, -2.555179e-05, -0.009426669)
 
+[sub_resource type="Resource" id="Resource_g3qou"]
+script = ExtResource("3_pr1ej")
+event_text = "Наступила твоя треться смена. Ты справишся!"
+metadata/_custom_type_script = "uid://8nrd34x813vr"
+
+[sub_resource type="Resource" id="Resource_1uieh"]
+script = ExtResource("3_pr1ej")
+event_text = "Ты справился, все смены окнчены. Молодец!"
+metadata/_custom_type_script = "uid://8nrd34x813vr"
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m4url"]
 albedo_color = Color(0.59832126, 0.6948018, 0.3448218, 1)
 
@@ -795,6 +813,13 @@ roughness = 0.37
 
 [sub_resource type="BoxMesh" id="BoxMesh_hf7dp"]
 material = SubResource("StandardMaterial3D_fqxyq")
+
+[sub_resource type="TextMesh" id="TextMesh_hf7dp"]
+text = "←"
+font_size = 127
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fccuv"]
+emission_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_w1h7m"]
 size = Vector3(0.4416504, 0.055664063, 0.24609375)
@@ -1142,6 +1167,42 @@ tracks/4/keys = {
 "values": [Color(0.9999997, 0.7518515, 0.33302742, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_65ua2"]
+resource_name = "event1"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AZSModel/Label3D:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Внук, это мой рабочий блокнот.
+Здесь собраны все мои заметки
+о нашей работе. Пользуйся ими."]
+}
+
+[sub_resource type="Animation" id="Animation_mowrl"]
+resource_name = "event2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AZSModel/Label3D:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Чтобы переключаться между
+рабочими пространстава
+(это важная в нашей работе штука),
+просто проведи курсор либо
+вверх, либо вниз"]
+}
+
 [sub_resource type="Animation" id="Animation_0sl42"]
 resource_name = "gold_cube"
 tracks/0/type = "value"
@@ -1267,11 +1328,25 @@ tracks/6/keys = {
 "update": 0,
 "values": [Color(0.54901963, 0.68235296, 0.85490197, 1)]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("AZSModel/Label3D:text")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [""]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_oaba0"]
 _data = {
 &"day": SubResource("Animation_pr1ej"),
 &"evening": SubResource("Animation_05nbr"),
+&"event1": SubResource("Animation_65ua2"),
+&"event2": SubResource("Animation_mowrl"),
 &"gold_cube": SubResource("Animation_0sl42"),
 &"ready": SubResource("Animation_oaba0")
 }
@@ -1337,24 +1412,10 @@ tracks/3/keys = {
 tracks/4/type = "method"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Work2/Glasha/base/AnimationPlayer")
+tracks/4/path = NodePath("Work2/Doctor/base/AnimationPlayer")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [&"Арматура|speak", -1, 1.0, false],
-"method": &"play"
-}]
-}
-tracks/5/type = "method"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Work2/Doctor/base/AnimationPlayer")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
@@ -3821,8 +3882,12 @@ shadow_enabled = true
 [node name="Work" type="Node3D" parent="." unique_id=622417747]
 script = ExtResource("work_script")
 anim_name = "day"
-sequence = [SubResource("Resource_8ool0"), NodePath("Pochtalion"), NodePath("Oligarh"), NodePath("Gik")]
+sequence = [SubResource("Resource_kpl5h"), SubResource("Resource_nej56"), SubResource("Resource_vgiqa"), NodePath("Pochtalion"), SubResource("Resource_oaba0"), SubResource("Resource_0sl42"), NodePath("Oligarh"), NodePath("Gik"), ExtResource("84_fuel_warning"), SubResource("Resource_65ua2")]
 metadata/_custom_type_script = "uid://rfq1ncy2ix6k"
+
+[node name="Pause" type="Node" parent="Work" unique_id=668723383]
+script = ExtResource("4_mowrl")
+anim = "event2"
 
 [node name="Pochtalion" type="Node3D" parent="Work" unique_id=1745959341 node_paths=PackedStringArray("anim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006052017, 0, -5.583511)
@@ -4111,6 +4176,9 @@ visible = false
 script = ExtResource("3_lnu2h")
 character = ExtResource("19_65ua2")
 anim = NodePath("AnimationPlayer")
+deny_cars = Dictionary[int, Array]({
+-2: [NodePath("OligarhReturn")]
+})
 metadata/_custom_type_script = "uid://gcg38oqbhffp"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Work/Oligarh" unique_id=816815593]
@@ -4388,6 +4456,9 @@ visible = false
 script = ExtResource("3_lnu2h")
 character = ExtResource("77_vvi2r")
 anim = NodePath("AnimationPlayer")
+deny_cars = Dictionary[int, Array]({
+-2: [NodePath("GikDrunk")]
+})
 metadata/_custom_type_script = "uid://gcg38oqbhffp"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Work/Gik" unique_id=841473101]
@@ -4658,6 +4729,561 @@ skeleton = NodePath("..")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Work/Gik/base" unique_id=589486620]
 libraries/ = SubResource("AnimationLibrary_qxs4e")
 
+[node name="OligarhReturn" type="Node3D" parent="Work" unique_id=1704888886 node_paths=PackedStringArray("anim")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006052017, 0, -5.583511)
+visible = false
+script = ExtResource("3_lnu2h")
+character = ExtResource("81_oligarh_return")
+anim = NodePath("AnimationPlayer")
+decision_enabled = false
+metadata/_custom_type_script = "uid://gcg38oqbhffp"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Work/OligarhReturn" unique_id=1172048850]
+libraries/ = SubResource("AnimationLibrary_iywne")
+autoplay = &"ready"
+
+[node name="Marker3D" type="Marker3D" parent="Work/OligarhReturn" unique_id=918576310]
+gizmo_extents = 3.66
+
+[node name="lada" type="Node3D" parent="Work/OligarhReturn" unique_id=1663518681]
+transform = Transform3D(-3.7722927e-08, 0, 0.863, 0, 0.863, 0, -0.863, 0, -3.7722927e-08, 5.8075134e-08, 0, 1.3286042)
+
+[node name="2107" type="MeshInstance3D" parent="Work/OligarhReturn/lada" unique_id=2117141129]
+transform = Transform3D(100, 0, 0, 0, 100, 7.54979e-06, 0, -7.54979e-06, 100, 0, 0, 0)
+mesh = ExtResource("5_458eo")
+
+[node name="BL" type="Node3D" parent="Work/OligarhReturn/lada/2107" unique_id=1522862995]
+transform = Transform3D(1, 0, 0, 0, -2.3841858e-07, 0.99999994, 0, -0.99999994, -2.3841858e-07, 0.007530498, 0.002910213, -0.010069553)
+
+[node name="BL" type="MeshInstance3D" parent="Work/OligarhReturn/lada/2107/BL" unique_id=1550818392]
+mesh = ExtResource("6_h3rex")
+
+[node name="BR" type="Node3D" parent="Work/OligarhReturn/lada/2107" unique_id=815922364]
+transform = Transform3D(1, 0, 0, 0, -2.3841858e-07, 0.99999994, 0, -0.99999994, -2.3841858e-07, -0.007530521, 0.002910213, -0.010069553)
+
+[node name="BR" type="MeshInstance3D" parent="Work/OligarhReturn/lada/2107/BR" unique_id=106722421]
+mesh = ExtResource("7_fedci")
+
+[node name="FL" type="Node3D" parent="Work/OligarhReturn/lada/2107" unique_id=1710384562]
+transform = Transform3D(1, 0, 0, 0, -2.3841858e-07, 0.99999994, 0, -0.99999994, -2.3841858e-07, 0.0074301753, 0.0029102105, 0.014135464)
+
+[node name="FL" type="MeshInstance3D" parent="Work/OligarhReturn/lada/2107/FL" unique_id=1151902175]
+mesh = ExtResource("8_8qswn")
+
+[node name="FR" type="Node3D" parent="Work/OligarhReturn/lada/2107" unique_id=2091612895]
+transform = Transform3D(1, 0, 0, 0, -2.3841858e-07, 0.99999994, 0, -0.99999994, -2.3841858e-07, -0.0074301763, 0.0029102117, 0.014135464)
+
+[node name="FR" type="MeshInstance3D" parent="Work/OligarhReturn/lada/2107/FR" unique_id=1826114312]
+mesh = ExtResource("9_rm0al")
+
+[node name="base" type="Node3D" parent="Work/OligarhReturn" unique_id=324437654]
+transform = Transform3D(-1.0796713e-08, 0, 0.247, 0, 0.247, 0, -0.247, 0, -1.0796713e-08, 0.24600032, 0, 1.0612502)
+
+[node name="Арматура" type="Node3D" parent="Work/OligarhReturn/base" unique_id=1440896629]
+transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0, 0)
+
+[node name="Skeleton3D" type="Skeleton3D" parent="Work/OligarhReturn/base/Арматура" unique_id=399890798]
+bones/0/name = "roor"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, -1.1920929e-07, -0.99999994, 0, 0.99999994, -1.1920929e-07, 0, 0, 0)
+bones/0/enabled = true
+bones/0/position = Vector3(0, 0, 0)
+bones/0/rotation = Quaternion(0.7071068, 0, 0, 0.7071067)
+bones/0/scale = Vector3(1, 0.99999994, 0.99999994)
+bones/1/name = "body"
+bones/1/parent = 0
+bones/1/rest = Transform3D(1, 0, 0, 0, 0.99368227, -0.112230144, 0, 0.112230144, 0.99368227, 0, 0.028281095, 0.0032171833)
+bones/1/enabled = true
+bones/1/position = Vector3(2.5528673e-18, 0.016784005, -0.0002603319)
+bones/1/rotation = Quaternion(0.056203905, 0, 0, 0.99841934)
+bones/1/scale = Vector3(1, 1, 1)
+bones/2/name = "body.009"
+bones/2/parent = 1
+bones/2/rest = Transform3D(1, 0, -2.3841858e-07, 8.982946e-08, 0.926306, 0.37677208, 2.2084856e-07, -0.37677208, 0.926306, 0, 0.0100635765, -3.323602e-10)
+bones/2/enabled = true
+bones/2/position = Vector3(0, 0.010063579, -7.4505804e-11)
+bones/2/rotation = Quaternion(-0.19195573, -1.16992425e-07, 2.2882906e-08, 0.9814036)
+bones/2/scale = Vector3(1, 1, 1)
+bones/3/name = "head.001"
+bones/3/parent = 2
+bones/3/rest = Transform3D(1, 6.447609e-08, -8.883734e-09, -6.44761e-08, 0.96273893, -0.2704323, -8.883701e-09, 0.2704323, 0.96273893, 3.283973e-16, 0.00949185, 1.3773981e-09)
+bones/3/enabled = true
+bones/3/position = Vector3(1.4466142e-16, 0.009491844, 5.9604643e-10)
+bones/3/rotation = Quaternion(0.13649362, -7.712629e-15, -3.2542612e-08, 0.99064094)
+bones/3/scale = Vector3(0.9999999, 0.9999999, 0.99999994)
+bones/4/name = "head"
+bones/4/parent = 3
+bones/4/rest = Transform3D(1, 2.917318e-08, -1.7915456e-09, -2.9173178e-08, 0.9924856, -0.1223612, -1.791582e-09, 0.12236119, 0.99248564, 7.434304e-17, 0.002337146, 3.1181732e-10)
+bones/4/enabled = true
+bones/4/position = Vector3(2.5733072e-11, 0.0023371459, -6.414595e-11)
+bones/4/rotation = Quaternion(0.06129586, 7.117842e-15, -1.4614071e-08, 0.99811965)
+bones/4/scale = Vector3(0.99999994, 0.99999994, 0.99999994)
+bones/5/name = "head_end"
+bones/5/parent = 4
+bones/5/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.007552105, 0)
+bones/5/enabled = true
+bones/5/position = Vector3(0, 0.007552105, 0)
+bones/5/rotation = Quaternion(0, 0, 0, 1)
+bones/5/scale = Vector3(1, 1, 1)
+bones/6/name = "body.012"
+bones/6/parent = 2
+bones/6/rest = Transform3D(-0.19245586, -0.97900605, -0.067140475, 0.979006, -0.19623612, 0.055122167, -0.06714032, -0.05512235, 0.9962197, 3.283973e-16, 0.00949185, 1.3773981e-09)
+bones/6/enabled = true
+bones/6/position = Vector3(1.4466142e-16, 0.009491844, 5.9604643e-10)
+bones/6/rotation = Quaternion(-0.043475803, -4.701115e-08, 0.7721579, 0.6339416)
+bones/6/scale = Vector3(0.99999994, 0.99999994, 1)
+bones/7/name = "arml"
+bones/7/parent = 6
+bones/7/rest = Transform3D(0.67290634, -0.7194463, -0.17202973, 0.7310242, 0.6111873, 0.3034039, -0.113140404, -0.32992032, 0.93720424, -7.9634477e-10, 0.00641325, 1.9275337e-09)
+bones/7/enabled = true
+bones/7/position = Vector3(-3.7252904e-10, 0.0064132493, 8.568168e-10)
+bones/7/rotation = Quaternion(0.23574916, 0.49206263, 0.48682776, 0.6821257)
+bones/7/scale = Vector3(0.99999994, 1, 0.9999999)
+bones/8/name = "arml.001"
+bones/8/parent = 7
+bones/8/rest = Transform3D(0.9927591, -0.118768126, 0.017980617, 0.10924246, 0.83042884, -0.5463093, 0.049952507, 0.5443178, 0.83739036, -5.4221544e-10, 0.010007789, -1.0523362e-09)
+bones/8/enabled = true
+bones/8/position = Vector3(-1.7881393e-09, 0.010007794, 7.0780515e-10)
+bones/8/rotation = Quaternion(0.0462197, -0.120894834, 0.3505747, 0.9275481)
+bones/8/scale = Vector3(0.99999994, 0.99999994, 0.99999994)
+bones/9/name = "arml.002"
+bones/9/parent = 8
+bones/9/rest = Transform3D(0.9779122, -0.18580645, 0.0957284, 0.17946175, 0.9811874, 0.071170844, -0.10715149, -0.052419256, 0.9928599, 1.3808634e-09, 0.010377261, -4.1807308e-10)
+bones/9/enabled = true
+bones/9/position = Vector3(5.9604643e-10, 0.010377261, -2.0116568e-09)
+bones/9/rotation = Quaternion(-0.08181294, 0.04841537, 0.40641063, 0.9087315)
+bones/9/scale = Vector3(1.0000001, 1, 1)
+bones/10/name = "arml.002_end"
+bones/10/parent = 9
+bones/10/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0051736855, 0)
+bones/10/enabled = true
+bones/10/position = Vector3(0, 0.0051736855, 0)
+bones/10/rotation = Quaternion(0, 0, 0, 1)
+bones/10/scale = Vector3(1, 1, 1)
+bones/11/name = "body.013"
+bones/11/parent = 2
+bones/11/rest = Transform3D(-0.174402, 0.98287225, 0.059549462, -0.98287225, -0.17742157, 0.04983762, 0.059549365, -0.04983773, 0.9969805, 3.283973e-16, 0.00949185, 1.3773981e-09)
+bones/11/enabled = true
+bones/11/position = Vector3(1.4466142e-16, 0.009491844, 5.9604643e-10)
+bones/11/rotation = Quaternion(-0.03885566, 4.64704e-08, -0.7662904, 0.6413184)
+bones/11/scale = Vector3(0.99999994, 1, 1)
+bones/12/name = "armr"
+bones/12/parent = 11
+bones/12/rest = Transform3D(0.6643151, 0.7265538, 0.17551377, -0.7387719, 0.6025575, 0.30189502, 0.113585845, -0.330218, 0.9370455, -4.3595966e-10, 0.0061260522, 2.9483846e-09)
+bones/12/enabled = true
+bones/12/position = Vector3(1.4528632e-09, 0.0061260527, -2.2351741e-10)
+bones/12/rotation = Quaternion(0.23279634, -0.43261847, -0.51297945, 0.7039171)
+bones/12/scale = Vector3(1, 0.99999994, 0.9999999)
+bones/13/name = "armr.001"
+bones/13/parent = 12
+bones/13/rest = Transform3D(0.9909622, 0.13144602, -0.026750995, -0.12605692, 0.8443564, -0.52074146, -0.045862015, 0.5194073, 0.8532951, -4.2266188e-10, 0.009595313, -1.2805826e-09)
+bones/13/enabled = true
+bones/13/position = Vector3(1.4901161e-10, 0.009595312, 1.1920929e-09)
+bones/13/rotation = Quaternion(0.107983954, 0.019774875, -0.28912574, 0.9509758)
+bones/13/scale = Vector3(1, 1.0000001, 1)
+bones/14/name = "armr.002"
+bones/14/parent = 13
+bones/14/rest = Transform3D(0.97230166, 0.20390785, -0.114242494, -0.19943482, 0.978664, 0.049425185, 0.12188318, -0.025272254, 0.9922228, -3.077341e-10, 0.010885607, 6.3348327e-10)
+bones/14/enabled = true
+bones/14/position = Vector3(-5.9604643e-10, 0.010885609, -1.1269004e-09)
+bones/14/rotation = Quaternion(-0.10404168, -0.15366276, -0.463865, 0.86625195)
+bones/14/scale = Vector3(0.99999994, 1.0000001, 1)
+bones/15/name = "armr.002_end"
+bones/15/parent = 14
+bones/15/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0051391567, 0)
+bones/15/enabled = true
+bones/15/position = Vector3(0, 0.0051391567, 0)
+bones/15/rotation = Quaternion(0, 0, 0, 1)
+bones/15/scale = Vector3(1, 1, 1)
+bones/16/name = "body.001"
+bones/16/parent = 0
+bones/16/rest = Transform3D(-1.192093e-07, 0.9999933, 0.0036734343, -8.940698e-08, -0.0036734347, 0.9999932, 1.0000001, 1.4901163e-07, 1.1920929e-07, 0, 0.028281095, 0.0032171833)
+bones/16/enabled = true
+bones/16/position = Vector3(0, 0.016784003, -0.00026033213)
+bones/16/rotation = Quaternion(0.50091755, 0.49908078, 0.5009175, -0.49908093)
+bones/16/scale = Vector3(1.0000001, 1, 0.99999994)
+bones/17/name = "legr"
+bones/17/parent = 16
+bones/17/rest = Transform3D(0.99318063, -0.11658546, -1.7881393e-07, 0.032883175, 0.28012714, 0.9593995, -0.111852, -0.952857, 0.2820506, 7.068998e-17, 0.003235508, 1.6228632e-09)
+bones/17/enabled = true
+bones/17/position = Vector3(2.5841836e-11, 0.003235508, -6.7782585e-11)
+bones/17/rotation = Quaternion(-0.4397849, -0.5621947, -0.41012874, 0.56773305)
+bones/17/scale = Vector3(1, 1, 1)
+bones/18/name = "legr.001"
+bones/18/parent = 17
+bones/18/rest = Transform3D(0.999922, 0.005843384, 0.0110341385, -0.0068550743, 0.9955489, 0.093996, -0.010435771, -0.09406431, 0.99551135, 4.2578663e-10, 0.0129168555, -3.3035968e-10)
+bones/18/enabled = true
+bones/18/position = Vector3(-1.1362136e-09, 0.012916857, 4.842877e-10)
+bones/18/rotation = Quaternion(-0.012440089, 0.17380063, 0.713602, 0.67853576)
+bones/18/scale = Vector3(1.0000002, 1.0000001, 1)
+bones/19/name = "legr.002"
+bones/19/parent = 18
+bones/19/rest = Transform3D(-0.025832653, 0.99953216, 0.016368125, -0.9995582, -0.026067136, 0.0142744845, 0.014694478, -0.015992146, 0.9997641, -1.07875764e-10, 0.015519898, 1.10250344e-10)
+bones/19/enabled = true
+bones/19/position = Vector3(-1.5832484e-10, 0.015519898, -9.49949e-10)
+bones/19/rotation = Quaternion(-0.010843147, 0.0005995869, -0.7161816, 0.69782954)
+bones/19/scale = Vector3(0.99999994, 0.99999994, 0.9999999)
+bones/20/name = "legr.002_end"
+bones/20/parent = 19
+bones/20/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0071795797, 0)
+bones/20/enabled = true
+bones/20/position = Vector3(0, 0.0071795797, 0)
+bones/20/rotation = Quaternion(0, 0, 0, 1)
+bones/20/scale = Vector3(1, 1, 1)
+bones/21/name = "body.002"
+bones/21/parent = 0
+bones/21/rest = Transform3D(0, -0.99999315, -0.003728211, 1.7881396e-07, -0.0037281518, 0.999993, -1, 5.960465e-08, 2.3841858e-07, 0, 0.028281095, 0.0032171833)
+bones/21/enabled = true
+bones/21/position = Vector3(-4.6566128e-12, 0.016784003, -0.00026033213)
+bones/21/rotation = Quaternion(0.5009312, -0.49906707, -0.5009312, -0.49906707)
+bones/21/scale = Vector3(1.0000002, 1.0000002, 1.0000001)
+bones/22/name = "legl"
+bones/22/parent = 21
+bones/22/rest = Transform3D(0.9932069, 0.11636107, 4.4703484e-08, -0.03356737, 0.28651598, 0.9574873, 0.111414194, -0.9509832, 0.28847563, -3.8146955e-10, 0.0031879742, 1.6240074e-09)
+bones/22/enabled = true
+bones/22/position = Vector3(5.49275e-13, 0.003187974, -1.0114576e-10)
+bones/22/rotation = Quaternion(-0.4379878, 0.56380403, 0.4081797, 0.5689299)
+bones/22/scale = Vector3(1.0000001, 0.99999994, 1)
+bones/23/name = "legl.001"
+bones/23/parent = 22
+bones/23/rest = Transform3D(0.99990773, -0.005005037, -0.012636939, 0.006339362, 0.9941457, 0.107861415, 0.012023112, -0.10793157, 0.99408543, 2.164869e-10, 0.012941758, -2.609817e-09)
+bones/23/enabled = true
+bones/23/position = Vector3(-7.8231094e-10, 0.012941755, 2.9802322e-10)
+bones/23/rotation = Quaternion(-0.017163187, -0.17407992, -0.71389425, 0.6780536)
+bones/23/scale = Vector3(0.9999999, 1, 0.99999976)
+bones/24/name = "legl.002"
+bones/24/parent = 23
+bones/24/rest = Transform3D(-0.020747183, -0.99964595, -0.016658792, 0.99967307, -0.020991087, 0.014596185, -0.014940698, -0.016350513, 0.9997549, 1.3510233e-10, 0.015457388, 1.6520569e-09)
+bones/24/enabled = true
+bones/24/position = Vector3(-3.9115547e-10, 0.015457389, 1.0305666e-09)
+bones/24/rotation = Quaternion(-0.011057977, -0.0006139296, 0.7144041, 0.6996457)
+bones/24/scale = Vector3(1, 0.99999994, 1.0000001)
+bones/25/name = "legl.002_end"
+bones/25/parent = 24
+bones/25/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.007160178, 0)
+bones/25/enabled = true
+bones/25/position = Vector3(0, 0.007160178, 0)
+bones/25/rotation = Quaternion(0, 0, 0, 1)
+bones/25/scale = Vector3(1, 1, 1)
+
+[node name="Плоскость" type="BoneAttachment3D" parent="Work/OligarhReturn/base/Арматура/Skeleton3D" unique_id=1394791576]
+transform = Transform3D(0.9999998, -1.2434498e-14, -2.3841855e-07, -2.3662696e-07, -0.122361355, -0.9924854, -2.9173211e-08, 0.99248534, -0.12236132, 2.5733072e-11, 0.0016977914, 0.038259316)
+bone_name = "head"
+bone_idx = 4
+
+[node name="Плоскость" type="MeshInstance3D" parent="Work/OligarhReturn/base/Арматура/Skeleton3D/Плоскость" unique_id=1316485778]
+transform = Transform3D(1.2182899, -2.3662707e-07, -2.3342539e-08, 1.731294e-14, -0.1223612, 0.79412425, -2.9046296e-07, -0.99248576, -0.09790568, 1.0209208e-09, 0.0041968743, 0.004301482)
+mesh = ExtResource("12_o8ni1")
+
+[node name="Плоскость_001" type="BoneAttachment3D" parent="Work/OligarhReturn/base/Арматура/Skeleton3D" unique_id=239646862]
+transform = Transform3D(0.9999998, -1.2434498e-14, -2.3841855e-07, -2.3662696e-07, -0.122361355, -0.9924854, -2.9173211e-08, 0.99248534, -0.12236132, 2.5733072e-11, 0.0016977914, 0.038259316)
+bone_name = "head"
+bone_idx = 4
+
+[node name="Плоскость_001" type="MeshInstance3D" parent="Work/OligarhReturn/base/Арматура/Skeleton3D/Плоскость_001" unique_id=641904693]
+transform = Transform3D(0.09660495, -2.9812022e-10, 2.3662707e-07, -4.2901216e-16, 0.010142193, 0.1223612, -2.3032419e-08, -0.0012504068, 0.99248576, 1.1443864e-09, 0.0012419707, 0.0047999043)
+mesh = ExtResource("13_3hbvx")
+
+[node name="Куб" type="BoneAttachment3D" parent="Work/OligarhReturn/base/Арматура/Skeleton3D" unique_id=100963521]
+transform = Transform3D(-0.40856194, 0.9092575, -0.07954707, -0.8874756, -0.41610527, -0.19809836, -0.21322244, -0.010339364, 0.9769488, -0.0071097226, -0.017242968, 0.032574274)
+bone_name = "arml.002"
+bone_idx = 9
+
+[node name="Куб" type="MeshInstance3D" parent="Work/OligarhReturn/base/Арматура/Skeleton3D/Куб" unique_id=1356248657]
+transform = Transform3D(-0.23858814, 0.034390856, 0.3952243, -0.029562071, -0.24632245, 0.14186417, 0.065264896, 0.014149215, 1.5090749, -0.00029878734, 0.0026000345, -5.7109595e-05)
+visible = false
+mesh = ExtResource("14_q8j3a")
+
+[node name="base" type="MeshInstance3D" parent="Work/OligarhReturn/base/Арматура/Skeleton3D" unique_id=900781567]
+mesh = ExtResource("15_ms3bu")
+skin = SubResource("Skin_2dj55")
+skeleton = NodePath("..")
+
+[node name="base_001" type="MeshInstance3D" parent="Work/OligarhReturn/base/Арматура/Skeleton3D" unique_id=2725963]
+mesh = ExtResource("16_7ixpq")
+skin = SubResource("Skin_2dj55")
+skeleton = NodePath("..")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Work/OligarhReturn/base" unique_id=1953878267]
+libraries/ = SubResource("AnimationLibrary_qxs4e")
+
+[node name="GikDrunk" type="Node3D" parent="Work" unique_id=368654165 node_paths=PackedStringArray("anim")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006052017, 0, -5.583511)
+visible = false
+script = ExtResource("3_lnu2h")
+character = ExtResource("80_gik_drunk")
+anim = NodePath("AnimationPlayer")
+decision_enabled = false
+metadata/_custom_type_script = "uid://gcg38oqbhffp"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Work/GikDrunk" unique_id=912027690]
+libraries/ = SubResource("AnimationLibrary_iywne")
+autoplay = &"ready"
+
+[node name="Marker3D" type="Marker3D" parent="Work/GikDrunk" unique_id=217825060]
+gizmo_extents = 3.66
+
+[node name="bmw_m5_f90" type="Node3D" parent="Work/GikDrunk" unique_id=1326496072]
+transform = Transform3D(-3.1690757e-08, 0, 0.725, 0, 0.725, 0, -0.725, 0, -3.1690757e-08, 0, 0, 1.457)
+
+[node name="F90" type="MeshInstance3D" parent="Work/GikDrunk/bmw_m5_f90" unique_id=382843969]
+transform = Transform3D(100, 0, 0, 0, -2.3841858e-05, 99.99999, 0, -99.99999, -2.3841858e-05, 0, 0, 0)
+mesh = ExtResource("51_ounyb")
+
+[node name="BL" type="Node3D" parent="Work/GikDrunk/bmw_m5_f90/F90" unique_id=1827180953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009101489, 0.013626259, 0.003525416)
+
+[node name="BL" type="MeshInstance3D" parent="Work/GikDrunk/bmw_m5_f90/F90/BL" unique_id=49435978]
+mesh = ExtResource("52_iekjf")
+
+[node name="BR" type="Node3D" parent="Work/GikDrunk/bmw_m5_f90/F90" unique_id=1551301384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009101501, 0.013626256, 0.0035254157)
+
+[node name="BR" type="MeshInstance3D" parent="Work/GikDrunk/bmw_m5_f90/F90/BR" unique_id=62629381]
+mesh = ExtResource("53_okmmv")
+
+[node name="FL" type="Node3D" parent="Work/GikDrunk/bmw_m5_f90/F90" unique_id=1120481414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008926137, -0.015760638, 0.003525416)
+
+[node name="FL" type="MeshInstance3D" parent="Work/GikDrunk/bmw_m5_f90/F90/FL" unique_id=325000051]
+mesh = ExtResource("54_ja1h7")
+
+[node name="FR" type="Node3D" parent="Work/GikDrunk/bmw_m5_f90/F90" unique_id=1197035467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008926099, -0.015760638, 0.0035254157)
+
+[node name="FR" type="MeshInstance3D" parent="Work/GikDrunk/bmw_m5_f90/F90/FR" unique_id=1677945210]
+mesh = ExtResource("55_p4npv")
+
+[node name="base" type="Node3D" parent="Work/GikDrunk" unique_id=1270319333]
+transform = Transform3D(-9.266814e-09, 0, 0.212, 0, 0.212, 0, -0.212, 0, -9.266814e-09, 0.108457014, -0.011553679, 1.3695397)
+
+[node name="Арматура" type="Node3D" parent="Work/GikDrunk/base" unique_id=1017382372]
+transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, -1.7786815, -1.009742e-28, -1.1102229e-14)
+
+[node name="Skeleton3D" type="Skeleton3D" parent="Work/GikDrunk/base/Арматура" unique_id=1826101898]
+bones/0/name = "roor"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, -1.1920929e-07, -0.99999994, 0, 0.99999994, -1.1920929e-07, 0, 0, 0)
+bones/0/enabled = true
+bones/0/position = Vector3(0, 0, 0)
+bones/0/rotation = Quaternion(0.7071068, 0, 0, 0.7071067)
+bones/0/scale = Vector3(1, 0.99999994, 0.99999994)
+bones/1/name = "body"
+bones/1/parent = 0
+bones/1/rest = Transform3D(1, 0, 0, 0, 0.99368227, -0.112230144, 0, 0.112230144, 0.99368227, 0, 0.028281095, 0.0032171833)
+bones/1/enabled = true
+bones/1/position = Vector3(2.5528673e-18, 0.016784005, -0.0002603319)
+bones/1/rotation = Quaternion(0.056203905, 0, 0, 0.99841934)
+bones/1/scale = Vector3(1, 1, 1)
+bones/2/name = "body.009"
+bones/2/parent = 1
+bones/2/rest = Transform3D(1, 0, -2.3841858e-07, 8.982946e-08, 0.926306, 0.37677208, 2.2084856e-07, -0.37677208, 0.926306, 0, 0.0100635765, -3.323602e-10)
+bones/2/enabled = true
+bones/2/position = Vector3(0, 0.010063579, -7.4505804e-11)
+bones/2/rotation = Quaternion(-0.19195573, -1.16992425e-07, 2.2882906e-08, 0.9814036)
+bones/2/scale = Vector3(1, 1, 1)
+bones/3/name = "head.001"
+bones/3/parent = 2
+bones/3/rest = Transform3D(1, 6.447609e-08, -8.883734e-09, -6.44761e-08, 0.96273893, -0.2704323, -8.883701e-09, 0.2704323, 0.96273893, 3.283973e-16, 0.00949185, 1.3773981e-09)
+bones/3/enabled = true
+bones/3/position = Vector3(1.4466142e-16, 0.009491844, 5.9604643e-10)
+bones/3/rotation = Quaternion(0.13649362, -7.712629e-15, -3.2542612e-08, 0.99064094)
+bones/3/scale = Vector3(0.9999999, 0.9999999, 0.99999994)
+bones/4/name = "head"
+bones/4/parent = 3
+bones/4/rest = Transform3D(1, 2.917318e-08, -1.7915456e-09, -2.9173178e-08, 0.9924856, -0.1223612, -1.791582e-09, 0.12236119, 0.99248564, 7.434304e-17, 0.002337146, 3.1181732e-10)
+bones/4/enabled = true
+bones/4/position = Vector3(2.5733072e-11, 0.0023371459, -6.414595e-11)
+bones/4/rotation = Quaternion(0.06129586, 7.117842e-15, -1.4614071e-08, 0.99811965)
+bones/4/scale = Vector3(0.99999994, 0.99999994, 0.99999994)
+bones/5/name = "head_end"
+bones/5/parent = 4
+bones/5/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.007552105, 0)
+bones/5/enabled = true
+bones/5/position = Vector3(0, 0.007552105, 0)
+bones/5/rotation = Quaternion(0, 0, 0, 1)
+bones/5/scale = Vector3(1, 1, 1)
+bones/6/name = "body.012"
+bones/6/parent = 2
+bones/6/rest = Transform3D(-0.19245586, -0.97900605, -0.067140475, 0.979006, -0.19623612, 0.055122167, -0.06714032, -0.05512235, 0.9962197, 3.283973e-16, 0.00949185, 1.3773981e-09)
+bones/6/enabled = true
+bones/6/position = Vector3(1.4466142e-16, 0.009491844, 5.9604643e-10)
+bones/6/rotation = Quaternion(-0.043475803, -4.701115e-08, 0.7721579, 0.6339416)
+bones/6/scale = Vector3(0.99999994, 0.99999994, 1)
+bones/7/name = "arml"
+bones/7/parent = 6
+bones/7/rest = Transform3D(0.67290634, -0.7194463, -0.17202973, 0.7310242, 0.6111873, 0.3034039, -0.113140404, -0.32992032, 0.93720424, -7.9634477e-10, 0.00641325, 1.9275337e-09)
+bones/7/enabled = true
+bones/7/position = Vector3(-3.7252904e-10, 0.0064132493, 8.568168e-10)
+bones/7/rotation = Quaternion(0.23574916, 0.49206263, 0.48682776, 0.6821257)
+bones/7/scale = Vector3(0.99999994, 1, 0.9999999)
+bones/8/name = "arml.001"
+bones/8/parent = 7
+bones/8/rest = Transform3D(0.9927591, -0.118768126, 0.017980617, 0.10924246, 0.83042884, -0.5463093, 0.049952507, 0.5443178, 0.83739036, -5.4221544e-10, 0.010007789, -1.0523362e-09)
+bones/8/enabled = true
+bones/8/position = Vector3(-1.7881393e-09, 0.010007794, 7.0780515e-10)
+bones/8/rotation = Quaternion(0.0462197, -0.120894834, 0.3505747, 0.9275481)
+bones/8/scale = Vector3(0.99999994, 0.99999994, 0.99999994)
+bones/9/name = "arml.002"
+bones/9/parent = 8
+bones/9/rest = Transform3D(0.9779122, -0.18580645, 0.0957284, 0.17946175, 0.9811874, 0.071170844, -0.10715149, -0.052419256, 0.9928599, 1.3808634e-09, 0.010377261, -4.1807308e-10)
+bones/9/enabled = true
+bones/9/position = Vector3(5.9604643e-10, 0.010377261, -2.0116568e-09)
+bones/9/rotation = Quaternion(-0.08181294, 0.04841537, 0.40641063, 0.9087315)
+bones/9/scale = Vector3(1.0000001, 1, 1)
+bones/10/name = "arml.002_end"
+bones/10/parent = 9
+bones/10/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0051736855, 0)
+bones/10/enabled = true
+bones/10/position = Vector3(0, 0.0051736855, 0)
+bones/10/rotation = Quaternion(0, 0, 0, 1)
+bones/10/scale = Vector3(1, 1, 1)
+bones/11/name = "body.013"
+bones/11/parent = 2
+bones/11/rest = Transform3D(-0.174402, 0.98287225, 0.059549462, -0.98287225, -0.17742157, 0.04983762, 0.059549365, -0.04983773, 0.9969805, 3.283973e-16, 0.00949185, 1.3773981e-09)
+bones/11/enabled = true
+bones/11/position = Vector3(1.4466142e-16, 0.009491844, 5.9604643e-10)
+bones/11/rotation = Quaternion(-0.03885566, 4.64704e-08, -0.7662904, 0.6413184)
+bones/11/scale = Vector3(0.99999994, 1, 1)
+bones/12/name = "armr"
+bones/12/parent = 11
+bones/12/rest = Transform3D(0.6643151, 0.7265538, 0.17551377, -0.7387719, 0.6025575, 0.30189502, 0.113585845, -0.330218, 0.9370455, -4.3595966e-10, 0.0061260522, 2.9483846e-09)
+bones/12/enabled = true
+bones/12/position = Vector3(1.4528632e-09, 0.0061260527, -2.2351741e-10)
+bones/12/rotation = Quaternion(0.23279634, -0.43261847, -0.51297945, 0.7039171)
+bones/12/scale = Vector3(1, 0.99999994, 0.9999999)
+bones/13/name = "armr.001"
+bones/13/parent = 12
+bones/13/rest = Transform3D(0.9909622, 0.13144602, -0.026750995, -0.12605692, 0.8443564, -0.52074146, -0.045862015, 0.5194073, 0.8532951, -4.2266188e-10, 0.009595313, -1.2805826e-09)
+bones/13/enabled = true
+bones/13/position = Vector3(1.4901161e-10, 0.009595312, 1.1920929e-09)
+bones/13/rotation = Quaternion(0.107983954, 0.019774875, -0.28912574, 0.9509758)
+bones/13/scale = Vector3(1, 1.0000001, 1)
+bones/14/name = "armr.002"
+bones/14/parent = 13
+bones/14/rest = Transform3D(0.97230166, 0.20390785, -0.114242494, -0.19943482, 0.978664, 0.049425185, 0.12188318, -0.025272254, 0.9922228, -3.077341e-10, 0.010885607, 6.3348327e-10)
+bones/14/enabled = true
+bones/14/position = Vector3(-5.9604643e-10, 0.010885609, -1.1269004e-09)
+bones/14/rotation = Quaternion(-0.10404168, -0.15366276, -0.463865, 0.86625195)
+bones/14/scale = Vector3(0.99999994, 1.0000001, 1)
+bones/15/name = "armr.002_end"
+bones/15/parent = 14
+bones/15/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0051391567, 0)
+bones/15/enabled = true
+bones/15/position = Vector3(0, 0.0051391567, 0)
+bones/15/rotation = Quaternion(0, 0, 0, 1)
+bones/15/scale = Vector3(1, 1, 1)
+bones/16/name = "body.001"
+bones/16/parent = 0
+bones/16/rest = Transform3D(-1.192093e-07, 0.9999933, 0.0036734343, -8.940698e-08, -0.0036734347, 0.9999932, 1.0000001, 1.4901163e-07, 1.1920929e-07, 0, 0.028281095, 0.0032171833)
+bones/16/enabled = true
+bones/16/position = Vector3(0, 0.016784003, -0.00026033213)
+bones/16/rotation = Quaternion(0.50091755, 0.49908078, 0.5009175, -0.49908093)
+bones/16/scale = Vector3(1.0000001, 1, 0.99999994)
+bones/17/name = "legr"
+bones/17/parent = 16
+bones/17/rest = Transform3D(0.99318063, -0.11658546, -1.7881393e-07, 0.032883175, 0.28012714, 0.9593995, -0.111852, -0.952857, 0.2820506, 7.068998e-17, 0.003235508, 1.6228632e-09)
+bones/17/enabled = true
+bones/17/position = Vector3(2.5841836e-11, 0.003235508, -6.7782585e-11)
+bones/17/rotation = Quaternion(-0.4397849, -0.5621947, -0.41012874, 0.56773305)
+bones/17/scale = Vector3(1, 1, 1)
+bones/18/name = "legr.001"
+bones/18/parent = 17
+bones/18/rest = Transform3D(0.999922, 0.005843384, 0.0110341385, -0.0068550743, 0.9955489, 0.093996, -0.010435771, -0.09406431, 0.99551135, 4.2578663e-10, 0.0129168555, -3.3035968e-10)
+bones/18/enabled = true
+bones/18/position = Vector3(-1.1362136e-09, 0.012916857, 4.842877e-10)
+bones/18/rotation = Quaternion(-0.012440089, 0.17380063, 0.713602, 0.67853576)
+bones/18/scale = Vector3(1.0000002, 1.0000001, 1)
+bones/19/name = "legr.002"
+bones/19/parent = 18
+bones/19/rest = Transform3D(-0.025832653, 0.99953216, 0.016368125, -0.9995582, -0.026067136, 0.0142744845, 0.014694478, -0.015992146, 0.9997641, -1.07875764e-10, 0.015519898, 1.10250344e-10)
+bones/19/enabled = true
+bones/19/position = Vector3(-1.5832484e-10, 0.015519898, -9.49949e-10)
+bones/19/rotation = Quaternion(-0.010843147, 0.0005995869, -0.7161816, 0.69782954)
+bones/19/scale = Vector3(0.99999994, 0.99999994, 0.9999999)
+bones/20/name = "legr.002_end"
+bones/20/parent = 19
+bones/20/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0071795797, 0)
+bones/20/enabled = true
+bones/20/position = Vector3(0, 0.0071795797, 0)
+bones/20/rotation = Quaternion(0, 0, 0, 1)
+bones/20/scale = Vector3(1, 1, 1)
+bones/21/name = "body.002"
+bones/21/parent = 0
+bones/21/rest = Transform3D(0, -0.99999315, -0.003728211, 1.7881396e-07, -0.0037281518, 0.999993, -1, 5.960465e-08, 2.3841858e-07, 0, 0.028281095, 0.0032171833)
+bones/21/enabled = true
+bones/21/position = Vector3(-4.6566128e-12, 0.016784003, -0.00026033213)
+bones/21/rotation = Quaternion(0.5009312, -0.49906707, -0.5009312, -0.49906707)
+bones/21/scale = Vector3(1.0000002, 1.0000002, 1.0000001)
+bones/22/name = "legl"
+bones/22/parent = 21
+bones/22/rest = Transform3D(0.9932069, 0.11636107, 4.4703484e-08, -0.03356737, 0.28651598, 0.9574873, 0.111414194, -0.9509832, 0.28847563, -3.8146955e-10, 0.0031879742, 1.6240074e-09)
+bones/22/enabled = true
+bones/22/position = Vector3(5.49275e-13, 0.003187974, -1.0114576e-10)
+bones/22/rotation = Quaternion(-0.4379878, 0.56380403, 0.4081797, 0.5689299)
+bones/22/scale = Vector3(1.0000001, 0.99999994, 1)
+bones/23/name = "legl.001"
+bones/23/parent = 22
+bones/23/rest = Transform3D(0.99990773, -0.005005037, -0.012636939, 0.006339362, 0.9941457, 0.107861415, 0.012023112, -0.10793157, 0.99408543, 2.164869e-10, 0.012941758, -2.609817e-09)
+bones/23/enabled = true
+bones/23/position = Vector3(-7.8231094e-10, 0.012941755, 2.9802322e-10)
+bones/23/rotation = Quaternion(-0.017163187, -0.17407992, -0.71389425, 0.6780536)
+bones/23/scale = Vector3(0.9999999, 1, 0.99999976)
+bones/24/name = "legl.002"
+bones/24/parent = 23
+bones/24/rest = Transform3D(-0.020747183, -0.99964595, -0.016658792, 0.99967307, -0.020991087, 0.014596185, -0.014940698, -0.016350513, 0.9997549, 1.3510233e-10, 0.015457388, 1.6520569e-09)
+bones/24/enabled = true
+bones/24/position = Vector3(-3.9115547e-10, 0.015457389, 1.0305666e-09)
+bones/24/rotation = Quaternion(-0.011057977, -0.0006139296, 0.7144041, 0.6996457)
+bones/24/scale = Vector3(1, 0.99999994, 1.0000001)
+bones/25/name = "legl.002_end"
+bones/25/parent = 24
+bones/25/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.007160178, 0)
+bones/25/enabled = true
+bones/25/position = Vector3(0, 0.007160178, 0)
+bones/25/rotation = Quaternion(0, 0, 0, 1)
+bones/25/scale = Vector3(1, 1, 1)
+
+[node name="Плоскость" type="BoneAttachment3D" parent="Work/GikDrunk/base/Арматура/Skeleton3D" unique_id=1337631533]
+transform = Transform3D(0.9999998, -1.2434498e-14, -2.3841855e-07, -2.3662696e-07, -0.122361355, -0.9924854, -2.9173211e-08, 0.99248534, -0.12236132, 2.5733072e-11, 0.0016977914, 0.038259316)
+bone_name = "head"
+bone_idx = 4
+
+[node name="Плоскость" type="MeshInstance3D" parent="Work/GikDrunk/base/Арматура/Skeleton3D/Плоскость" unique_id=1052799463]
+transform = Transform3D(1, -2.3662705e-07, -2.9173187e-08, 1.4210855e-14, -0.12236118, 0.99248564, -2.384186e-07, -0.99248564, -0.12236118, 8.344858e-10, 0.004100458, 0.0035195178)
+mesh = ExtResource("56_xjcjm")
+
+[node name="Плоскость_001" type="BoneAttachment3D" parent="Work/GikDrunk/base/Арматура/Skeleton3D" unique_id=665234989]
+transform = Transform3D(0.9999998, -1.2434498e-14, -2.3841855e-07, -2.3662696e-07, -0.122361355, -0.9924854, -2.9173211e-08, 0.99248534, -0.12236132, 2.5733072e-11, 0.0016977914, 0.038259316)
+bone_name = "head"
+bone_idx = 4
+
+[node name="Плоскость_001" type="MeshInstance3D" parent="Work/GikDrunk/base/Арматура/Skeleton3D/Плоскость_001" unique_id=1308821690]
+transform = Transform3D(0.09660495, -2.9812017e-10, 2.3662702e-07, -8.580243e-17, 0.010142191, 0.12236118, -2.3032415e-08, -0.0012504066, 0.99248564, 1.0432507e-09, 0.001189667, 0.0043757097)
+mesh = ExtResource("57_tc8uq")
+
+[node name="Тор" type="BoneAttachment3D" parent="Work/GikDrunk/base/Арматура/Skeleton3D" unique_id=164969904]
+transform = Transform3D(0.9999998, -1.2434498e-14, -2.3841855e-07, -2.3662696e-07, -0.122361355, -0.9924854, -2.9173211e-08, 0.99248534, -0.12236132, 2.5733072e-11, 0.0016977914, 0.038259316)
+bone_name = "head"
+bone_idx = 4
+
+[node name="Тор" type="MeshInstance3D" parent="Work/GikDrunk/base/Арматура/Skeleton3D/Тор" unique_id=1497184176]
+transform = Transform3D(0.024282962, -0.0035399548, 0.021601383, 0.005128774, -0.030444195, -0.010754541, 0.02128019, 0.011376872, -0.022057509, -0.003148475, 0.0032848779, 0.0007505262)
+mesh = ExtResource("58_h5tdf")
+
+[node name="base" type="MeshInstance3D" parent="Work/GikDrunk/base/Арматура/Skeleton3D" unique_id=1273879480]
+mesh = ExtResource("59_xbifu")
+skin = SubResource("Skin_v4yjj")
+skeleton = NodePath("..")
+
+[node name="base_001" type="MeshInstance3D" parent="Work/GikDrunk/base/Арматура/Skeleton3D" unique_id=567032236]
+mesh = ExtResource("60_gdf8r")
+skin = SubResource("Skin_v4yjj")
+skeleton = NodePath("..")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Work/GikDrunk/base" unique_id=228840986]
+libraries/ = SubResource("AnimationLibrary_qxs4e")
+
 [node name="Work2" type="Node3D" parent="." unique_id=1595405582]
 script = ExtResource("work_script")
 anim_name = "evening"
@@ -4668,6 +5294,7 @@ metadata/_custom_type_script = "uid://rfq1ncy2ix6k"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006052017, 0, -5.583511)
 visible = false
 script = ExtResource("3_lnu2h")
+character = ExtResource("78_glasha")
 anim = NodePath("AnimationPlayer")
 metadata/_custom_type_script = "uid://gcg38oqbhffp"
 
@@ -5215,6 +5842,7 @@ mesh = ExtResource("45_flw08")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006052017, 0, -5.583511)
 visible = false
 script = ExtResource("3_lnu2h")
+character = ExtResource("79_doctor")
 anim = NodePath("AnimationPlayer")
 metadata/_custom_type_script = "uid://gcg38oqbhffp"
 
@@ -5503,13 +6131,14 @@ libraries/ = SubResource("AnimationLibrary_qxs4e")
 [node name="Work3" type="Node3D" parent="." unique_id=855339034]
 script = ExtResource("work_script")
 anim_name = "day"
-sequence = [NodePath("Oligarh"), NodePath("Pochtalion"), NodePath("ValeraZKH")]
+sequence = [SubResource("Resource_g3qou"), NodePath("Oligarh"), NodePath("Pochtalion"), NodePath("ValeraZKH"), SubResource("Resource_1uieh")]
 metadata/_custom_type_script = "uid://rfq1ncy2ix6k"
 
 [node name="Oligarh" type="Node3D" parent="Work3" unique_id=452998586 node_paths=PackedStringArray("anim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006052017, 0, -5.583511)
 visible = false
 script = ExtResource("3_lnu2h")
+character = ExtResource("82_oligarh_shift3")
 anim = NodePath("AnimationPlayer")
 metadata/_custom_type_script = "uid://gcg38oqbhffp"
 
@@ -6342,6 +6971,11 @@ mesh = ExtResource("45_flw08")
 transform = Transform3D(73.015, 0, 0, 0, 73.015, 0, 0, 0, 73.015, 0, -0.020544052, -69.44011)
 mesh = SubResource("PlaneMesh_hf7dp")
 
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Map" unique_id=444774723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -15)
+stream = ExtResource("83_kpl5h")
+autoplay = true
+
 [node name="AZSModel" type="Node3D" parent="." unique_id=638619756]
 transform = Transform3D(-0.24, 0, -3.623899e-08, 0, 0.24, 0, 3.623899e-08, 0, -0.24, 0.06416154, 0, -7.4928384)
 
@@ -6454,15 +7088,27 @@ mesh = ExtResource("38_xbak0")
 transform = Transform3D(28.447025, 13.532531, 3.2858923e-06, -9.388265e-07, -3.755306e-06, 31.501783, 13.53253, -28.447025, -3.7553054e-06, 0.69494104, 2.0849876, -20.873127)
 mesh = ExtResource("39_3x28f")
 
-[node name="Label3D" type="Label3D" parent="AZSModel" unique_id=1963109522]
-transform = Transform3D(-0.72537446, 0, -0.6883545, 0, 1, 0, 0.6883545, 0, -0.72537446, 3.5564072, 2.9454715, -21.78095)
-pixel_size = 0.0013
-font = ExtResource("47_8qswn")
-font_size = 40
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="AZSModel" unique_id=1907153043]
 transform = Transform3D(0.638621, 0, 0.2186055, 0, 0.675, 0, -0.2186055, 0, 0.638621, -3.2301283, -0.31428838, -22.464577)
 mesh = SubResource("BoxMesh_hf7dp")
+
+[node name="Label3D" type="Label3D" parent="AZSModel" unique_id=1963109522]
+transform = Transform3D(-0.72537446, 0, -0.68835455, 0, 1, 0, 0.68835455, 0, -0.72537446, 3.5564075, 2.9454718, -21.780949)
+visible = false
+pixel_size = 0.0013
+text = "Чтобы переключаться между
+рабочими пространстава
+(это важная в нашей работе штука),
+просто проведи курсор либо
+вверх, либо вниз"
+font = ExtResource("47_8qswn")
+font_size = 40
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="AZSModel" unique_id=2022988767]
+transform = Transform3D(-2.0927904, 0.9987698, -0.70944625, 1.0444664, 2.1885417, 2.4902036e-07, 0.6402693, -0.30556393, -2.318903, 1.9987917, 4.1802564, -21.009476)
+visible = false
+mesh = SubResource("TextMesh_hf7dp")
+surface_material_override/0 = SubResource("StandardMaterial3D_fccuv")
 
 [node name="Buttons" type="Node3D" parent="." unique_id=1700726276]
 
@@ -6503,7 +7149,7 @@ mesh = SubResource("BoxMesh_oq1mk")
 surface_material_override/0 = SubResource("StandardMaterial3D_pr1ej")
 
 [node name="SocialNetworks" type="Area3D" parent="Buttons" unique_id=1920646718]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.12147084, 0.48607916, -2.1953263)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.12147084, 0.47008818, -2.1953263)
 script = ExtResource("4_u5sy4")
 metadata/_custom_type_script = "uid://bgmdgnweoav8o"
 
@@ -6525,7 +7171,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0
 script = ExtResource("3_iywne")
 
 [node name="Label3D" type="Label3D" parent="Resume" unique_id=246045015]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10980798, -0.0039560795, 0.051884502)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10980798, -0.0039560795, 0.06560585)
 pixel_size = 0.0003
 text = "Привет! Немного обо мне
 
@@ -6564,7 +7210,7 @@ transform = Transform3D(-2.9505188e-08, -0.675, 2.9505188e-08, -0.675, 2.950519e
 [node name="tablet_optimized" type="Node3D" parent="Resume/Tablet" unique_id=1113412331]
 
 [node name="Tablet_low" type="MeshInstance3D" parent="Resume/Tablet/tablet_optimized" unique_id=270808556]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0010093021, -0.003656082, 1.1920929e-09)
+transform = Transform3D(0.9999999, -3.5527137e-15, 4.2351647e-22, 3.5527137e-15, 0.9999999, -3.5527137e-15, 2.1175824e-22, 3.5527137e-15, 0.9999999, 0.0010092258, -0.0036560744, -0.021630764)
 mesh = ExtResource("108_7kwaa")
 
 [node name="Screen_low" type="MeshInstance3D" parent="Resume/Tablet/tablet_optimized" unique_id=816126909]
@@ -7452,6 +8098,7 @@ offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("11_kvpfn")
+radius = 75.0
 start_angle = 0.0
 metadata/_custom_type_script = "uid://ob2eebenxy77"
 
@@ -7598,6 +8245,7 @@ libraries/ = SubResource("AnimationLibrary_o3ulk")
 autoplay = &"not_look"
 
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=2087642190]
+visible = false
 
 [node name="TransitionOverlay" type="ColorRect" parent="TransitionLayer" unique_id=2087642191]
 visible = false
@@ -7617,6 +8265,7 @@ script = ExtResource("46_fedci")
 shader_rect = NodePath("ColorRect")
 
 [node name="Control" type="Control" parent="Pause" unique_id=1652302047]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

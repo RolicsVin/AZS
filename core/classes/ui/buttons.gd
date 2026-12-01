@@ -5,7 +5,7 @@ var settings_tween: Tween
 
 
 func play() -> void:
-	get_tree().change_scene_to_file("res://scenes/game.tscn")
+	get_tree().change_scene_to_file("res://scenes/komiks.tscn")
 
 
 func settings() -> void:

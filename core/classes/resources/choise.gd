@@ -6,6 +6,7 @@ class_name Choise extends Resource
 @export var choises: Dictionary[String, String]
 ## Ключ - имя диалога назначения; значение - изменение репутации.
 @export var respect_rewards: Dictionary[String, int] = {}
+@export var money_rewards: Dictionary[String, int] = {} ## Изменение денег по имени диалога назначения
 ## Ключ - имя диалога назначения; значение - диалоговый флаг, устанавливаемый при выборе.
 ## Имя свойства сохранено для совместимости с уже созданными .tres-ресурсами.
 @export var decision_flags: Dictionary[String, String] = {}
@@ -21,6 +22,13 @@ func validate_configuration() -> bool:
 			return false
 		if absi(respect_rewards[target_dialog]) > GameState.MAX_DELTA:
 			push_warning("Choise: изменение репутации для диалога '%s' превышает допустимый предел." % target_dialog)
+			return false
+	for target_dialog in money_rewards:
+		if not target_dialogs.has(target_dialog):
+			push_warning("Choise: денежная награда указана для отсутствующего диалога назначения '%s'." % target_dialog)
+			return false
+		if absi(money_rewards[target_dialog]) > GameState.MAX_DELTA:
+			push_warning("Choise: изменение денег для диалога '%s' превышает допустимый предел." % target_dialog)
 			return false
 	for target_dialog in decision_flags:
 		if not target_dialogs.has(target_dialog):

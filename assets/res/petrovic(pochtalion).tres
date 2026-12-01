@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cqdq3s3etltn0" path="res://core/classes/resources/linear_dialog.gd" id="3_elsil"]
 [ext_resource type="Script" uid="uid://tic1p5mu7nxj" path="res://core/classes/resources/character.gd" id="4_la2tf"]
 [ext_resource type="Script" uid="uid://cahwygdnwiud5" path="res://core/classes/resources/start_dialog_rule.gd" id="5_7jkxj"]
+[ext_resource type="Resource" path="res://assets/res/postman_denied_letters.tres" id="6_letters"]
 
 [sub_resource type="Resource" id="Resource_65ua2"]
 script = ExtResource("2_0g6a6")
@@ -94,4 +95,5 @@ social_networks = Array[String](["Почтальон
 start_dialog = "start"
 dialogs = Array[ExtResource("3_elsil")]([SubResource("Resource_fsry6"), SubResource("Resource_mowrl"), SubResource("Resource_g3qou"), SubResource("Resource_vvi2r")])
 choises = Array[ExtResource("2_0g6a6")]([SubResource("Resource_65ua2")])
+deny_events_at_end = Array[ExtResource("1_fh428")]([ExtResource("6_letters")])
 metadata/_custom_type_script = "uid://tic1p5mu7nxj"

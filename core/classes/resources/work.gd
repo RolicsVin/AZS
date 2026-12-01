@@ -1,8 +1,8 @@
-## Рабочая смена: последовательность NodePath машин и ресурсов Event.
+## Рабочая смена: последовательность NodePath машин/пауз и ресурсов Event.
 class_name Work extends Node3D
 
 @export var anim_name: String ## Имя анимации смены
-@export var sequence: Array[Variant] = [] ## Последовательность: NodePath машин и ресурсы Event
+@export var sequence: Array[Variant] = [] ## Последовательность: NodePath узлов Car/Pause и ресурсов Event
 
 var event_gap_min: int = 2 ## Минимум машин до вставки события после решения
 var event_gap_max: int = 3 ## Максимум машин до вставки события после решения
@@ -19,6 +19,8 @@ func _ready() -> void:
 				child.event_requested.connect(_on_car_event_requested.bind(child))
 			if not child.sequence_extension_requested.is_connected(_on_car_sequence_extension_requested):
 				child.sequence_extension_requested.connect(_on_car_sequence_extension_requested)
+			if not child.end_event_requested.is_connected(_on_car_end_event_requested):
+				child.end_event_requested.connect(_on_car_end_event_requested.bind(child))
 
 
 func _on_car_event_requested(event: Event, car: Car) -> void:
@@ -27,6 +29,13 @@ func _on_car_event_requested(event: Event, car: Car) -> void:
 
 func _on_car_sequence_extension_requested(cars_by_offset: Dictionary, source_car: Car) -> void:
 	insert_cars_after(source_car, cars_by_offset)
+
+## Вставляет сюжетное событие перед последним элементом последовательности.
+func _on_car_end_event_requested(event: Event, _source_car: Car) -> void:
+	if event == null or not event.validate_configuration():
+		return
+	var insertion_index: int = maxi(sequence.size() - 1, 0)
+	insert_event_at(insertion_index, event)
 
 
 func get_sequence_item(index: int) -> Variant:
@@ -43,6 +52,7 @@ func get_sequence_item(index: int) -> Variant:
 ## Проверяет последовательность до запуска смены.
 func validate_sequence() -> bool:
 	var valid := true
+	var pause_ids: Dictionary = {}
 	for index in range(sequence.size()):
 		var item: Variant = get_sequence_item(index)
 		if item is Car:
@@ -51,6 +61,15 @@ func validate_sequence() -> bool:
 		elif item is Event:
 			if not item.validate_configuration():
 				valid = false
+		elif item is Pause:
+			if not item.validate_configuration():
+				valid = false
+			var pause_id: String = item.id.strip_edges()
+			if pause_ids.has(pause_id):
+				push_warning("Work '%s': повторяется id паузы '%s'." % [name, pause_id])
+				valid = false
+			else:
+				pause_ids[pause_id] = true
 		elif item == null:
 			push_warning("Work '%s': элемент #%d не найден или пуст." % [name, index])
 			valid = false
