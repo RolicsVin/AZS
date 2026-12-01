@@ -149,38 +149,7 @@ adjustment_enabled = true
 
 [sub_resource type="Resource" id="Resource_8ool0"]
 script = ExtResource("3_pr1ej")
-event_text = "Ты работник заправки!
-К тебе каждый день приезжае
-множество дюдей. Бензина мало
-и на всех не хватит."
-metadata/_custom_type_script = "uid://8nrd34x813vr"
-
-[sub_resource type="Resource" id="Resource_pr1ej"]
-script = ExtResource("3_pr1ej")
-event_text = "Попробуй поговорить с новым посетителем. И сделай выбор:"
-metadata/_custom_type_script = "uid://8nrd34x813vr"
-
-[sub_resource type="Resource" id="Resource_05nbr"]
-script = ExtResource("3_pr1ej")
-event_text = "Зелёная кнопка - дать бензин.
-Красная - отказать."
-metadata/_custom_type_script = "uid://8nrd34x813vr"
-
-[sub_resource type="Resource" id="Resource_oaba0"]
-script = ExtResource("3_pr1ej")
-event_text = "Снизу есть резюме человека - его можно прочитать."
-metadata/_custom_type_script = "uid://8nrd34x813vr"
-
-[sub_resource type="Resource" id="Resource_0sl42"]
-script = ExtResource("3_pr1ej")
-event_text = "Слева есть монитор - нажав на него
-можно почитать недавнии посты
-этого человека."
-metadata/_custom_type_script = "uid://8nrd34x813vr"
-
-[sub_resource type="Resource" id="Resource_65ua2"]
-script = ExtResource("3_pr1ej")
-event_text = "Поздравляем! Ты окончил свою первую смену!"
+event_text = "на мониторе есть подсказки (нажми на него)"
 metadata/_custom_type_script = "uid://8nrd34x813vr"
 
 [sub_resource type="Animation" id="Animation_iywne"]
@@ -477,17 +446,6 @@ bind/19/pose = Transform3D(0.019830044, 0.9938527, 0.108918406, -0.1780196, 0.11
 bind/20/name = &"legl.002"
 bind/20/bone = -1
 bind/20/pose = Transform3D(-0.16367376, 0.09005295, -0.98239577, -1.2512203e-07, -0.9958246, -0.09128393, -0.98651433, -0.014940792, 0.16299047, -0.00075208204, 7.614864e-05, -0.009608259)
-
-[sub_resource type="Resource" id="Resource_mmvbu"]
-script = ExtResource("3_pr1ej")
-event_text = "Наступила твоя вторая смена.
-Всё также, как и в прошлый раз!"
-metadata/_custom_type_script = "uid://8nrd34x813vr"
-
-[sub_resource type="Resource" id="Resource_mowrl"]
-script = ExtResource("3_pr1ej")
-event_text = "Молодец! Вторая смена окончена!"
-metadata/_custom_type_script = "uid://8nrd34x813vr"
 
 [sub_resource type="Skin" id="Skin_sxqbi"]
 resource_name = "Skin"
@@ -823,16 +781,6 @@ bind/19/pose = Transform3D(0.019830044, 0.9938527, 0.108918406, -0.1780196, 0.11
 bind/20/name = &"legl.002"
 bind/20/bone = -1
 bind/20/pose = Transform3D(-0.16367376, 0.09005295, -0.98239577, -1.2512203e-07, -0.9958246, -0.09128393, -0.98651433, -0.014940792, 0.16299047, -0.00184658, -2.555179e-05, -0.009426669)
-
-[sub_resource type="Resource" id="Resource_g3qou"]
-script = ExtResource("3_pr1ej")
-event_text = "Наступила твоя треться смена. Ты справишся!"
-metadata/_custom_type_script = "uid://8nrd34x813vr"
-
-[sub_resource type="Resource" id="Resource_kpl5h"]
-script = ExtResource("3_pr1ej")
-event_text = "Ты справился, все смены окнчены. Молодец!"
-metadata/_custom_type_script = "uid://8nrd34x813vr"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m4url"]
 albedo_color = Color(0.59832126, 0.6948018, 0.3448218, 1)
@@ -3873,7 +3821,7 @@ shadow_enabled = true
 [node name="Work" type="Node3D" parent="." unique_id=622417747]
 script = ExtResource("work_script")
 anim_name = "day"
-sequence = [SubResource("Resource_8ool0"), SubResource("Resource_pr1ej"), SubResource("Resource_05nbr"), NodePath("Pochtalion"), SubResource("Resource_oaba0"), SubResource("Resource_0sl42"), NodePath("Oligarh"), NodePath("Gik"), SubResource("Resource_65ua2")]
+sequence = [SubResource("Resource_8ool0"), NodePath("Pochtalion"), NodePath("Oligarh"), NodePath("Gik")]
 metadata/_custom_type_script = "uid://rfq1ncy2ix6k"
 
 [node name="Pochtalion" type="Node3D" parent="Work" unique_id=1745959341 node_paths=PackedStringArray("anim")]
@@ -4713,7 +4661,7 @@ libraries/ = SubResource("AnimationLibrary_qxs4e")
 [node name="Work2" type="Node3D" parent="." unique_id=1595405582]
 script = ExtResource("work_script")
 anim_name = "evening"
-sequence = [SubResource("Resource_mmvbu"), NodePath("Glasha"), NodePath("ValeraZKH"), NodePath("Doctor"), SubResource("Resource_mowrl")]
+sequence = [NodePath("Glasha"), NodePath("ValeraZKH"), NodePath("Doctor")]
 metadata/_custom_type_script = "uid://rfq1ncy2ix6k"
 
 [node name="Glasha" type="Node3D" parent="Work2" unique_id=2064079001 node_paths=PackedStringArray("anim")]
@@ -5555,7 +5503,7 @@ libraries/ = SubResource("AnimationLibrary_qxs4e")
 [node name="Work3" type="Node3D" parent="." unique_id=855339034]
 script = ExtResource("work_script")
 anim_name = "day"
-sequence = [SubResource("Resource_g3qou"), NodePath("Oligarh"), NodePath("Pochtalion"), NodePath("ValeraZKH"), SubResource("Resource_kpl5h")]
+sequence = [NodePath("Oligarh"), NodePath("Pochtalion"), NodePath("ValeraZKH")]
 metadata/_custom_type_script = "uid://rfq1ncy2ix6k"
 
 [node name="Oligarh" type="Node3D" parent="Work3" unique_id=452998586 node_paths=PackedStringArray("anim")]
@@ -7565,7 +7513,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Panel" type="Panel" parent="UI" unique_id=467885109]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -8234,6 +8181,7 @@ metadata/_edit_use_anchors_ = true
 [node name="Button" type="Button" parent="notebook/PanelContainer/Control/HBoxContainer" unique_id=1994814681]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/outline_size = 3
 theme_override_fonts/font = SubResource("FontFile_l0ny2")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_d0u6y")
@@ -8245,6 +8193,7 @@ metadata/_edit_use_anchors_ = true
 [node name="Button2" type="Button" parent="notebook/PanelContainer/Control/HBoxContainer" unique_id=1247442172]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/outline_size = 3
 theme_override_fonts/font = SubResource("FontFile_l0ny2")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_d0u6y")
@@ -8276,6 +8225,7 @@ anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 0.15497077
 size_flags_vertical = 3
+theme_override_constants/outline_size = 3
 theme_override_fonts/normal_font = ExtResource("47_8qswn")
 bbcode_enabled = true
 text = "Внуку"
@@ -8290,6 +8240,7 @@ anchor_top = 0.15497077
 anchor_right = 1.0
 anchor_bottom = 1.0
 size_flags_vertical = 3
+theme_override_constants/outline_size = 3
 theme_override_fonts/normal_font = SubResource("FontVariation_57qmd")
 theme_override_fonts/italics_font = SubResource("FontVariation_d0u6y")
 bbcode_enabled = true
@@ -8319,6 +8270,7 @@ anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 0.15497077
 size_flags_vertical = 3
+theme_override_constants/outline_size = 3
 theme_override_fonts/normal_font = ExtResource("47_8qswn")
 bbcode_enabled = true
 text = "Рабочие пространства"
@@ -8333,6 +8285,7 @@ anchor_top = 0.15497077
 anchor_right = 1.0
 anchor_bottom = 1.0
 size_flags_vertical = 3
+theme_override_constants/outline_size = 3
 theme_override_fonts/normal_font = SubResource("FontVariation_57qmd")
 theme_override_fonts/italics_font = SubResource("FontVariation_d0u6y")
 bbcode_enabled = true
@@ -8362,6 +8315,7 @@ anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 0.15497077
 size_flags_vertical = 3
+theme_override_constants/outline_size = 3
 theme_override_fonts/normal_font = ExtResource("47_8qswn")
 bbcode_enabled = true
 text = "Мой тебе подарок"
@@ -8376,6 +8330,7 @@ anchor_top = 0.15497077
 anchor_right = 1.0
 anchor_bottom = 1.0
 size_flags_vertical = 3
+theme_override_constants/outline_size = 3
 theme_override_fonts/normal_font = SubResource("FontVariation_57qmd")
 theme_override_fonts/italics_font = SubResource("FontVariation_d0u6y")
 bbcode_enabled = true
@@ -8405,6 +8360,7 @@ anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 0.15497077
 size_flags_vertical = 3
+theme_override_constants/outline_size = 3
 theme_override_fonts/normal_font = ExtResource("47_8qswn")
 bbcode_enabled = true
 text = "Работа с посетителями"
@@ -8419,6 +8375,7 @@ anchor_top = 0.15497077
 anchor_right = 1.0
 anchor_bottom = 1.0
 size_flags_vertical = 3
+theme_override_constants/outline_size = 3
 theme_override_fonts/normal_font = SubResource("FontVariation_57qmd")
 theme_override_fonts/italics_font = SubResource("FontVariation_d0u6y")
 bbcode_enabled = true
@@ -8456,6 +8413,7 @@ anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 0.15497077
 size_flags_vertical = 3
+theme_override_constants/outline_size = 3
 theme_override_fonts/normal_font = ExtResource("47_8qswn")
 bbcode_enabled = true
 text = "Главные правила смены"
@@ -8470,6 +8428,7 @@ anchor_top = 0.15497077
 anchor_right = 1.0
 anchor_bottom = 1.0
 size_flags_vertical = 3
+theme_override_constants/outline_size = 3
 theme_override_fonts/normal_font = SubResource("FontVariation_57qmd")
 theme_override_fonts/italics_font = SubResource("FontVariation_d0u6y")
 bbcode_enabled = true
@@ -8485,6 +8444,7 @@ anchor_left = 0.28965518
 anchor_top = 0.860687
 anchor_right = 0.63793105
 anchor_bottom = 0.9961832
+theme_override_constants/outline_size = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_g4v7s")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fcnqv")
