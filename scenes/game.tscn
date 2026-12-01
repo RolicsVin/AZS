@@ -4902,7 +4902,7 @@ mesh = SubResource("BoxMesh_oq1mk")
 surface_material_override/0 = SubResource("StandardMaterial3D_pr1ej")
 
 [node name="SocialNetworks" type="Area3D" parent="Buttons" unique_id=1920646718]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.12147084, 0.48607916, -2.1953263)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.12147084, 0.47008818, -2.1953263)
 script = ExtResource("4_u5sy4")
 metadata/_custom_type_script = "uid://bgmdgnweoav8o"
 
@@ -4915,7 +4915,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0
 script = ExtResource("3_iywne")
 
 [node name="Label3D" type="Label3D" parent="Resume" unique_id=246045015]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10980798, -0.0039560795, 0.051884502)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10980798, -0.0039560795, 0.06560585)
 pixel_size = 0.0003
 text = "Привет! Немного обо мне
 
@@ -4954,7 +4954,7 @@ transform = Transform3D(-2.9505188e-08, -0.675, 2.9505188e-08, -0.675, 2.950519e
 [node name="tablet_optimized" type="Node3D" parent="Resume/Tablet" unique_id=1113412331]
 
 [node name="Tablet_low" type="MeshInstance3D" parent="Resume/Tablet/tablet_optimized" unique_id=270808556]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0010093021, -0.003656082, 1.1920929e-09)
+transform = Transform3D(0.9999999, -3.5527137e-15, 4.2351647e-22, 3.5527137e-15, 0.9999999, -3.5527137e-15, 2.1175824e-22, 3.5527137e-15, 0.9999999, 0.0010092258, -0.0036560744, -0.021630764)
 mesh = ExtResource("108_7kwaa")
 
 [node name="Screen_low" type="MeshInstance3D" parent="Resume/Tablet/tablet_optimized" unique_id=816126909]

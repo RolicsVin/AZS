@@ -14,7 +14,7 @@ config/name="ASZ"
 config/tags=PackedStringArray("3д", "геймджем", "козий_жанр")
 run/main_scene="uid://dg03p4ulwdij3"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://bwj1qa33txx1w"
 
 [autoload]
 
