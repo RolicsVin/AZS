@@ -1,6 +1,12 @@
 
 extends Camera3D
 
+## Камера перешла в нижнее положение.
+signal lowered
+
+## Камера вернулась в верхнее положение.
+signal raised
+
 @export_category("Hold Points")
 @export var rotation_point: Node3D
 @export var position_point: Node3D
@@ -34,8 +40,10 @@ var mode_switching_enabled: bool = true
 
 ## Принудительно переводит камеру в верхний (Rotation) режим.
 func force_rotation_mode() -> void:
-	position_mode = false
-	position_mouse_offset = Vector2.ZERO
+	if position_mode:
+		position_mode = false
+		position_mouse_offset = Vector2.ZERO
+		raised.emit()
 
 
 
@@ -83,11 +91,13 @@ func _process(delta: float) -> void:
 			if mouse_ratio <= dead_zone:
 				position_mode = false
 				position_mouse_offset = Vector2.ZERO
+				raised.emit()
 		else:
 			# В Position переходим только через нижнюю зону.
 			if mouse_ratio >= 1.0 - dead_zone:
 				position_mode = true
 				position_mouse_offset = Vector2.ZERO
+				lowered.emit()
 
 	var target_point: Node3D
 
