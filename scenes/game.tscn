@@ -1423,24 +1423,10 @@ tracks/3/keys = {
 tracks/4/type = "method"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Work2/Glasha/base/AnimationPlayer")
+tracks/4/path = NodePath("Work2/Doctor/base/AnimationPlayer")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [&"Арматура|speak", -1, 1.0, false],
-"method": &"play"
-}]
-}
-tracks/5/type = "method"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Work2/Doctor/base/AnimationPlayer")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
@@ -1646,7 +1632,7 @@ shadow_enabled = true
 [node name="Work" type="Node3D" parent="." unique_id=622417747]
 script = ExtResource("work_script")
 anim_name = "day"
-sequence = [NodePath("Pochtalion"), SubResource("Resource_oaba0"), SubResource("Resource_0sl42"), NodePath("Oligarh"), NodePath("Gik"), ExtResource("84_fuel_warning"), SubResource("Resource_65ua2")]
+sequence = [NodePath("Pause"), NodePath("Pochtalion"), SubResource("Resource_oaba0"), SubResource("Resource_0sl42"), NodePath("Oligarh"), NodePath("Gik"), ExtResource("84_fuel_warning"), SubResource("Resource_65ua2")]
 metadata/_custom_type_script = "uid://rfq1ncy2ix6k"
 
 [node name="Pause" type="Node" parent="Work" unique_id=668723383]
@@ -5989,6 +5975,7 @@ libraries/ = SubResource("AnimationLibrary_o3ulk")
 autoplay = &"not_look"
 
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=2087642190]
+visible = false
 
 [node name="TransitionOverlay" type="ColorRect" parent="TransitionLayer" unique_id=2087642191]
 visible = false
@@ -6007,6 +5994,7 @@ visible = false
 script = ExtResource("46_fedci")
 
 [node name="Control" type="Control" parent="Pause" unique_id=1652302047]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
