@@ -1526,8 +1526,8 @@ font_size = 23
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_65ua2"]
 shader = ExtResource("128_65ua2")
-shader_parameter/block_size = 6
-shader_parameter/color_levels = 12
+shader_parameter/block_size = 2
+shader_parameter/color_levels = 32
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g3qou"]
 bg_color = Color(0.105882354, 0.105882354, 0.105882354, 0.7019608)
@@ -7662,11 +7662,12 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Pause" type="CanvasLayer" parent="." unique_id=1683573541]
+[node name="Pause" type="CanvasLayer" parent="." unique_id=1683573541 node_paths=PackedStringArray("shader_rect")]
 process_mode = 3
 layer = 15
 visible = false
 script = ExtResource("46_fedci")
+shader_rect = NodePath("ColorRect")
 
 [node name="Control" type="Control" parent="Pause" unique_id=1652302047]
 layout_mode = 3
