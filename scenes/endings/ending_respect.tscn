@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://uh54ypokhle3"]
 
+[ext_resource type="Script" uid="uid://jgk4is06ddm0" path="res://scenes/endings/ending_rich.gd" id="1_2ik26"]
+[ext_resource type="Texture2D" uid="uid://ctyheyj0lfv37" path="res://assets/images/житель.jpeg" id="1_cr8hw"]
+
 [node name="EndingRespect" type="Control" unique_id=902172283]
 layout_mode = 3
 anchors_preset = 15
@@ -7,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_2ik26")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1397113542]
 layout_mode = 1
@@ -40,3 +44,31 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Вы заслужили доверие и уважение людей, даже если не достигли финансовой цели."
 horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2008016850]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_cr8hw")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Button" type="Button" parent="." unique_id=225637132]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -93.0
+offset_top = -91.0
+offset_right = 93.0
+offset_bottom = -29.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Закончить игру"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

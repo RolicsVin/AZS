@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://cyieecn00ur8j"]
 
+[ext_resource type="Script" uid="uid://jgk4is06ddm0" path="res://scenes/endings/ending_rich.gd" id="1_fmnh8"]
+[ext_resource type="Texture2D" uid="uid://dmnxmtrbwbwyv" path="res://assets/images/олигарх.jpeg" id="1_hqvwq"]
+
 [node name="EndingRich" type="Control" unique_id=790355722]
 layout_mode = 3
 anchors_preset = 15
@@ -7,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_fmnh8")
 
 [node name="Background" type="ColorRect" parent="." unique_id=633755626]
 layout_mode = 1
@@ -40,3 +44,31 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Вы сумели заработать достаточно денег и превратить АЗС в прибыльный бизнес."
 horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1576190642]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_hqvwq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Button" type="Button" parent="." unique_id=1186205008]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -93.0
+offset_top = -91.0
+offset_right = 93.0
+offset_bottom = -29.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Закончить игру"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
