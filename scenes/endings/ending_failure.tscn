@@ -1,5 +1,11 @@
 [gd_scene format=3 uid="uid://b20pe0ymukrtb"]
 
+[ext_resource type="Texture2D" uid="uid://dptadnoixoxre" path="res://assets/images/бензин закончился.jpeg" id="1_n2i2n"]
+[ext_resource type="Script" uid="uid://cf1swyui41s5t" path="res://scenes/endings/ending_reputation.gd" id="1_ytn1m"]
+[ext_resource type="Texture2D" uid="uid://cvdjstfpe3vej" path="res://assets/images/дверь.jpeg" id="2_ag3qt"]
+[ext_resource type="Texture2D" uid="uid://dfrvqr1gvgci" path="res://assets/images/конец.jpeg" id="3_73gl4"]
+[ext_resource type="Texture2D" uid="uid://dbif00f6asliw" path="res://assets/images/конец2.jpeg" id="4_5cn5a"]
+
 [node name="EndingFailure" type="Control" unique_id=428517126]
 layout_mode = 3
 anchors_preset = 15
@@ -7,6 +13,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ytn1m")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1346207349]
 layout_mode = 1
@@ -17,26 +24,78 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.035, 0.04, 0.05, 1)
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1843361431]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1801567594]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("1_n2i2n")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1243392354]
-layout_mode = 2
-theme_override_constants/separation = 18
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1393887471]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ag3qt")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1921713302]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "Неудачный финал"
-horizontal_alignment = 1
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=237603557]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_73gl4")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Description" type="Label" parent="CenterContainer/VBoxContainer" unique_id=370412782]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Вы завершили все смены, но не достигли ни финансовой цели, ни цели по репутации."
-horizontal_alignment = 1
+[node name="TextureRect4" type="TextureRect" parent="." unique_id=647163279]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_5cn5a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect5" type="TextureRect" parent="." unique_id=132315201]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_5cn5a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Button" type="Button" parent="." unique_id=760369324]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -93.0
+offset_top = -91.0
+offset_right = 93.0
+offset_bottom = -29.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Далее"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

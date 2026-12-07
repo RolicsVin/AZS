@@ -37,6 +37,9 @@ var position_mode: bool = false
 ## Разрешает автоматическое переключение между режимами камеры.
 var mode_switching_enabled: bool = true
 
+## Разрешает движение камеры.
+var camera_enabled: bool = true
+
 
 ## Принудительно переводит камеру в верхний (Rotation) режим.
 func force_rotation_mode() -> void:
@@ -46,12 +49,14 @@ func force_rotation_mode() -> void:
 		raised.emit()
 
 
-
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	
+
 
 func _input(event: InputEvent) -> void:
+	if not camera_enabled:
+		return
+
 	if event is InputEventMouseMotion:
 
 		if not position_mode:
@@ -62,7 +67,6 @@ func _input(event: InputEvent) -> void:
 			mouse_rotation.y = clampf(mouse_rotation.y, -limit, limit)
 
 		else:
-			# Движение камеры за мышью без инверсии.
 			position_mouse_offset.x += event.relative.x * position_mouse_sensitivity
 			position_mouse_offset.y -= event.relative.y * position_mouse_sensitivity
 
@@ -80,6 +84,10 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	# Пока камера заблокирована, полностью сохраняем её положение и поворот.
+	if not camera_enabled:
+		return
+
 	var viewport_size := get_viewport().get_visible_rect().size
 	var mouse_y := get_viewport().get_mouse_position().y
 	var mouse_ratio := mouse_y / viewport_size.y
@@ -87,13 +95,11 @@ func _process(delta: float) -> void:
 	# Переключение режимов можно временно отключить извне.
 	if mode_switching_enabled:
 		if position_mode:
-			# Из Position выходим только через верхнюю зону.
 			if mouse_ratio <= dead_zone:
 				position_mode = false
 				position_mouse_offset = Vector2.ZERO
 				raised.emit()
 		else:
-			# В Position переходим только через нижнюю зону.
 			if mouse_ratio >= 1.0 - dead_zone:
 				position_mode = true
 				position_mouse_offset = Vector2.ZERO
@@ -113,7 +119,6 @@ func _process(delta: float) -> void:
 	var target_position := target_point.global_position
 
 	if position_mode:
-		# Смещение относительно локальных осей Hold Point.
 		var right := target_point.global_transform.basis.x
 		var up := target_point.global_transform.basis.y
 
