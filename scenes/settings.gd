@@ -66,6 +66,11 @@ func _on_back_2_pressed() -> void:
 	tween.tween_property($Control, "global_position", Vector2(-1155, 0), 0.5)
 
 
+func _on_about_pressed() -> void:
+	var tween = create_tween().set_trans(Tween.TRANS_CIRC)
+	tween.tween_property($Control, "global_position", Vector2(-2310, 0), 0.5)
+
+
 func _on_back_3_pressed() -> void:
 	Data.apply_graphic(mode, resolution1, resolution2, graphics, anti_alasing)
 
