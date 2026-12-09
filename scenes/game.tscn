@@ -3860,6 +3860,13 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yf5fn"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_57qmd"]
+size = Vector3(0.135, 0.055, 0.11)
+
+[sub_resource type="Skin" id="Skin_d0u6y"]
+
 [node name="Game" type="Node3D" unique_id=383884584 node_paths=PackedStringArray("works", "ui", "resume", "web", "event_panel", "dialog", "back_button", "anim", "transition_overlay")]
 editor_description = "корень сцены"
 script = ExtResource("1_uwrxv")
@@ -9119,6 +9126,15 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_g4v7s")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fcnqv")
 text = "Назад"
 metadata/_edit_use_anchors_ = true
+
+[node name="particles" type="Node3D" parent="." unique_id=1898144707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1920929e-07, 1.1589257, -2.3665097)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="particles" unique_id=1748630840]
+collision_base_size = 1.0
+process_material = SubResource("ParticleProcessMaterial_yf5fn")
+draw_pass_1 = SubResource("BoxMesh_57qmd")
+draw_skin = SubResource("Skin_d0u6y")
 
 [connection signal="pressed" from="Buttons/Accert" to="." method="accert"]
 [connection signal="pressed" from="Buttons/Deny" to="." method="deny"]
