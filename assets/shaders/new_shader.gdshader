@@ -1,16 +1,74 @@
+
 shader_type canvas_item;
 
-uniform float escala_pixel : hint_range(1.0, 100.0) = 15.0;
+uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_linear;
 
-uniform sampler2D screen_texture : hint_screen_texture, filter_nearest;
+// Цветокоррекция
+uniform float saturation : hint_range(0.0, 2.0) = 0.68;
+uniform float contrast : hint_range(0.5, 1.5) = 1.12;
+uniform float brightness : hint_range(0.0, 2.0) = 0.94;
+
+// Тёплый оттенок
+uniform vec3 tint_color = vec3(1.0, 0.91, 0.78);
+uniform float tint_strength : hint_range(0.0, 1.0) = 0.22;
+
+// Виньетка
+uniform float vignette_strength : hint_range(0.0, 1.0) = 0.48;
+uniform float vignette_size : hint_range(0.0, 1.0) = 0.72;
+
+// Зерно
+uniform float grain_strength : hint_range(0.0, 0.2) = 0.065;
+uniform float grain_speed : hint_range(0.0, 30.0) = 12.0;
+
+// Затемнение
+uniform float darkening : hint_range(0.0, 1.0) = 0.20;
+
+
+float random(vec2 uv) {
+    return fract(
+        sin(dot(uv, vec2(12.9898, 78.233)))
+        * 43758.5453
+    );
+}
+
 
 void fragment() {
     vec2 uv = SCREEN_UV;
-    
-    vec2 screen_size = vec2(textureSize(screen_texture, 0));
-    
-    vec2 grid = screen_size / escala_pixel;
-    uv = floor(uv * grid) / grid;
-    
-    COLOR = texture(screen_texture, uv);
+    vec4 screen = textureLod(screen_texture, uv, 0.0);
+
+    vec3 color = screen.rgb;
+
+    // Насыщенность
+    float gray = dot(color, vec3(0.299, 0.587, 0.114));
+    color = mix(vec3(gray), color, saturation);
+
+    // Контраст и яркость
+    color = (color - 0.5) * contrast + 0.5;
+    color *= brightness;
+
+    // Тёплая цветокоррекция
+    color = mix(color, color * tint_color, tint_strength);
+
+    // Виньетка
+    vec2 centered_uv = uv - 0.5;
+    float vignette = smoothstep(
+        vignette_size,
+        0.95,
+        length(centered_uv)
+    );
+
+    color *= 1.0 - vignette * vignette_strength;
+
+    // Зерно
+    float noise = random(
+        floor(uv * vec2(1152.0, 648.0))
+        + vec2(TIME * grain_speed)
+    );
+
+    color += (noise - 0.5) * grain_strength;
+
+    // Общее затемнение
+    color *= 1.0 - darkening;
+
+    COLOR = vec4(color, screen.a);
 }
